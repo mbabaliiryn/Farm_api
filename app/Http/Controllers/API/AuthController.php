@@ -8,8 +8,26 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
 
+/**
+ * @group Authentication
+ *
+ * APIs for user authentication
+ */
 class AuthController extends Controller
 {
+    /**
+     * Register a new user
+     *
+     * @bodyParam name string required The user's full name. Example: John Doe
+     * @bodyParam email string required The user's email address. Example: john@example.com
+     * @bodyParam password string required The user's password (min 8 chars). Example: secret123
+     * @bodyParam role string The user role (admin, manager, worker). Default: worker. Example: manager
+     *
+     * @response 201 {
+     *   "message": "User created successfully",
+     *   "user_id": 3
+     * }
+     */
     public function register(Request $request)
     {
         $request->validate([
@@ -32,6 +50,25 @@ class AuthController extends Controller
         ], 201);
     }
 
+    /**
+     * Login user and get token
+     *
+     * @bodyParam email string required The user's email address. Example: john@example.com
+     * @bodyParam password string required The user's password. Example: secret123
+     *
+     * @response 200 {
+     *   "token": "1|abc123...",
+     *   "user": {
+     *     "id": 1,
+     *     "name": "John Doe",
+     *     "email": "john@example.com",
+     *     "role": "worker"
+     *   }
+     * }
+     * @response 422 {
+     *   "message": "Invalid credentials"
+     * }
+     */
     public function login(Request $request)
     {
         $request->validate([
@@ -60,10 +97,17 @@ class AuthController extends Controller
         ]);
     }
 
+    /**
+     * Logout user
+     *
+     * @authenticated
+     * @response 200 {
+     *   "message": "Logged out successfully"
+     * }
+     */
     public function logout(Request $request)
     {
         $request->user()->currentAccessToken()->delete();
         return response()->json(['message' => 'Logged out successfully']);
     }
 }
-
