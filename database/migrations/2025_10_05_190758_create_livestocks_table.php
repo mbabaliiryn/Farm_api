@@ -21,7 +21,7 @@ return new class extends Migration
             $table->date('birth_date')->nullable();
             $table->decimal('weight', 8, 2)->nullable();
             $table->enum('status', ['active', 'sold', 'deceased'])->default('active');
-            $table->foreignId('location_id')->nullable()->constrained('locations');
+            $table->foreignId('location_id')->nullable();
             $table->string('mother_id')->nullable();
             $table->string('father_id')->nullable();
             $table->date('purchase_date')->nullable();

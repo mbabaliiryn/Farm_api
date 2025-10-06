@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('animal_records', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('animal_id')->constrained('livestock')->onDelete('cascade');
+            $table->foreignId('animal_id')->nullable()->constrained('livestocks')->onDelete('cascade');
             $table->enum('type', ['health', 'breeding', 'growth', 'weight']);
             $table->date('date');
             $table->json('details')->nullable();

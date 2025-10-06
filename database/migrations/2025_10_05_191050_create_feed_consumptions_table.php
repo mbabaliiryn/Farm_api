@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('feed_consumptions', function (Blueprint $table) {
             $table->id();
             $table->date('date');
-            $table->foreignId('feed_id')->constrained('feed');
+            $table->foreignId('feed_id')->nullable()->constrained('feeds')->onDelete('set null');
             $table->decimal('quantity', 10, 2);
             $table->string('animal_group')->nullable();
             $table->json('animal_ids')->nullable();
