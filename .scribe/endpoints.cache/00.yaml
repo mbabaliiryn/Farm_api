@@ -11,13 +11,11 @@ endpoints:
     uri: api/auth/register
     metadata:
       groupName: Authentication
-      groupDescription: |-
-
-        APIs for user authentication
+      groupDescription: ''
       subgroup: ''
       subgroupDescription: ''
       title: 'Register a new user'
-      description: ''
+      description: 'Registers a user with first name, last name, email, password, and role.'
       authenticated: false
       deprecated: false
       custom: []
@@ -29,11 +27,21 @@ endpoints:
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters:
-      name:
-        name: name
-        description: "The user's full name."
+      first_name:
+        name: first_name
+        description: "The user's first name."
         required: true
-        example: 'John Doe'
+        example: John
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      last_name:
+        name: last_name
+        description: "The user's last name."
+        required: true
+        example: Doe
         type: string
         enumValues: []
         exampleWasSpecified: true
@@ -51,7 +59,7 @@ endpoints:
         custom: []
       password:
         name: password
-        description: "The user's password (min 8 chars)."
+        description: "The user's password (min 8 characters)."
         required: true
         example: secret123
         type: string
@@ -61,7 +69,7 @@ endpoints:
         custom: []
       role:
         name: role
-        description: 'The user role (admin, manager, worker). Default: worker.'
+        description: 'The user role. Must be one of: admin, manager, worker. Default: worker.'
         required: false
         example: manager
         type: string
@@ -70,7 +78,8 @@ endpoints:
         nullable: false
         custom: []
     cleanBodyParameters:
-      name: 'John Doe'
+      first_name: John
+      last_name: Doe
       email: john@example.com
       password: secret123
       role: manager
@@ -81,7 +90,27 @@ endpoints:
         content: |-
           {
             "message": "User created successfully",
-            "user_id": 3
+            "user": {
+                "id": 3,
+                "first_name": "John",
+                "last_name": "Doe",
+                "email": "john@example.com",
+                "role": "worker",
+                "created_at": "2025-10-06T10:00:00.000000Z",
+                "updated_at": "2025-10-06T10:00:00.000000Z"
+            }
+          }
+        headers: []
+        description: ''
+        custom: []
+      -
+        status: 422
+        content: |-
+          {
+            "message": "The given data was invalid.",
+            "errors": {
+                "email": ["The email has already been taken."]
+            }
           }
         headers: []
         description: ''
@@ -148,7 +177,8 @@ endpoints:
             "token": "1|abc123...",
             "user": {
               "id": 1,
-              "name": "John Doe",
+              "first_name": "John",
+              "last_name": "Doe",
               "email": "john@example.com",
               "role": "worker"
             }

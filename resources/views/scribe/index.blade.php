@@ -212,7 +212,7 @@
     </ul>
 
     <ul class="toc-footer" id="last-updated">
-        <li>Last updated: October 5, 2025</li>
+        <li>Last updated: October 6, 2025</li>
     </ul>
 </div>
 
@@ -240,7 +240,7 @@ You can switch the language used with the tabs at the top right (or from the nav
 <p>
 </p>
 
-
+<p>Registers a user with first name, last name, email, password, and role.</p>
 
 <span id="example-requests-POSTapi-auth-register">
 <blockquote>Example request:</blockquote>
@@ -252,7 +252,8 @@ You can switch the language used with the tabs at the top right (or from the nav
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"name\": \"John Doe\",
+    \"first_name\": \"John\",
+    \"last_name\": \"Doe\",
     \"email\": \"john@example.com\",
     \"password\": \"secret123\",
     \"role\": \"manager\"
@@ -271,7 +272,8 @@ const headers = {
 };
 
 let body = {
-    "name": "John Doe",
+    "first_name": "John",
+    "last_name": "Doe",
     "email": "john@example.com",
     "password": "secret123",
     "role": "manager"
@@ -293,7 +295,29 @@ fetch(url, {
 
 <code class="language-json" style="max-height: 300px;">{
     &quot;message&quot;: &quot;User created successfully&quot;,
-    &quot;user_id&quot;: 3
+    &quot;user&quot;: {
+        &quot;id&quot;: 3,
+        &quot;first_name&quot;: &quot;John&quot;,
+        &quot;last_name&quot;: &quot;Doe&quot;,
+        &quot;email&quot;: &quot;john@example.com&quot;,
+        &quot;role&quot;: &quot;worker&quot;,
+        &quot;created_at&quot;: &quot;2025-10-06T10:00:00.000000Z&quot;,
+        &quot;updated_at&quot;: &quot;2025-10-06T10:00:00.000000Z&quot;
+    }
+}</code>
+ </pre>
+            <blockquote>
+            <p>Example response (422):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;The given data was invalid.&quot;,
+    &quot;errors&quot;: {
+        &quot;email&quot;: [
+            &quot;The email has already been taken.&quot;
+        ]
+    }
 }</code>
  </pre>
     </span>
@@ -368,15 +392,26 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </div>
                                 <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
         <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>name</code></b>&nbsp;&nbsp;
+            <b style="line-height: 2;"><code>first_name</code></b>&nbsp;&nbsp;
 <small>string</small>&nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="name"                data-endpoint="POSTapi-auth-register"
-               value="John Doe"
+                              name="first_name"                data-endpoint="POSTapi-auth-register"
+               value="John"
                data-component="body">
     <br>
-<p>The user's full name. Example: <code>John Doe</code></p>
+<p>The user's first name. Example: <code>John</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>last_name</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="last_name"                data-endpoint="POSTapi-auth-register"
+               value="Doe"
+               data-component="body">
+    <br>
+<p>The user's last name. Example: <code>Doe</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>email</code></b>&nbsp;&nbsp;
@@ -398,7 +433,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                value="secret123"
                data-component="body">
     <br>
-<p>The user's password (min 8 chars). Example: <code>secret123</code></p>
+<p>The user's password (min 8 characters). Example: <code>secret123</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>role</code></b>&nbsp;&nbsp;
@@ -409,7 +444,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
                value="manager"
                data-component="body">
     <br>
-<p>The user role (admin, manager, worker). Default: worker. Example: <code>manager</code></p>
+<p>The user role. Must be one of: admin, manager, worker. Default: worker. Example: <code>manager</code></p>
         </div>
         </form>
 
@@ -469,7 +504,8 @@ fetch(url, {
     &quot;token&quot;: &quot;1|abc123...&quot;,
     &quot;user&quot;: {
         &quot;id&quot;: 1,
-        &quot;name&quot;: &quot;John Doe&quot;,
+        &quot;first_name&quot;: &quot;John&quot;,
+        &quot;last_name&quot;: &quot;Doe&quot;,
         &quot;email&quot;: &quot;john@example.com&quot;,
         &quot;role&quot;: &quot;worker&quot;
     }
@@ -1104,7 +1140,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --data "{
     \"tag_id\": \"architecto\",
     \"species\": \"architecto\",
-    \"gender\": \"female\"
+    \"gender\": \"male\"
 }"
 </code></pre></div>
 
@@ -1122,7 +1158,7 @@ const headers = {
 let body = {
     "tag_id": "architecto",
     "species": "architecto",
-    "gender": "female"
+    "gender": "male"
 };
 
 fetch(url, {
@@ -1233,10 +1269,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="gender"                data-endpoint="POSTapi-livestock"
-               value="female"
+               value="male"
                data-component="body">
     <br>
-<p>Example: <code>female</code></p>
+<p>Example: <code>male</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>male</code></li> <li><code>female</code></li></ul>
         </div>
@@ -1635,8 +1671,8 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"type\": \"weight\",
-    \"date\": \"2025-10-05T19:52:40\"
+    \"type\": \"breeding\",
+    \"date\": \"2025-10-06T08:32:59\"
 }"
 </code></pre></div>
 
@@ -1652,8 +1688,8 @@ const headers = {
 };
 
 let body = {
-    "type": "weight",
-    "date": "2025-10-05T19:52:40"
+    "type": "breeding",
+    "date": "2025-10-06T08:32:59"
 };
 
 fetch(url, {
@@ -1754,10 +1790,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="type"                data-endpoint="POSTapi-livestock--id--records"
-               value="weight"
+               value="breeding"
                data-component="body">
     <br>
-<p>Example: <code>weight</code></p>
+<p>Example: <code>breeding</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>health</code></li> <li><code>breeding</code></li> <li><code>growth</code></li> <li><code>weight</code></li></ul>
         </div>
@@ -1767,10 +1803,10 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="date"                data-endpoint="POSTapi-livestock--id--records"
-               value="2025-10-05T19:52:40"
+               value="2025-10-06T08:32:59"
                data-component="body">
     <br>
-<p>Must be a valid date. Example: <code>2025-10-05T19:52:40</code></p>
+<p>Must be a valid date. Example: <code>2025-10-06T08:32:59</code></p>
         </div>
         </form>
 
@@ -2426,7 +2462,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Accept: application/json" \
     --data "{
     \"type\": \"vaccination\",
-    \"scheduled_date\": \"2025-10-05T19:52:40\",
+    \"scheduled_date\": \"2025-10-06T08:32:59\",
     \"animal_ids\": []
 }"
 </code></pre></div>
@@ -2444,7 +2480,7 @@ const headers = {
 
 let body = {
     "type": "vaccination",
-    "scheduled_date": "2025-10-05T19:52:40",
+    "scheduled_date": "2025-10-06T08:32:59",
     "animal_ids": []
 };
 
@@ -2547,10 +2583,10 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="scheduled_date"                data-endpoint="POSTapi-health-schedules"
-               value="2025-10-05T19:52:40"
+               value="2025-10-06T08:32:59"
                data-component="body">
     <br>
-<p>Must be a valid date. Example: <code>2025-10-05T19:52:40</code></p>
+<p>Must be a valid date. Example: <code>2025-10-06T08:32:59</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>animal_ids</code></b>&nbsp;&nbsp;
@@ -2708,7 +2744,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --data "{
     \"animal_id\": \"architecto\",
     \"treatment\": \"architecto\",
-    \"date\": \"2025-10-05T19:52:40\"
+    \"date\": \"2025-10-06T08:32:59\"
 }"
 </code></pre></div>
 
@@ -2726,7 +2762,7 @@ const headers = {
 let body = {
     "animal_id": "architecto",
     "treatment": "architecto",
-    "date": "2025-10-05T19:52:40"
+    "date": "2025-10-06T08:32:59"
 };
 
 fetch(url, {
@@ -2837,10 +2873,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="date"                data-endpoint="POSTapi-health-treatments"
-               value="2025-10-05T19:52:40"
+               value="2025-10-06T08:32:59"
                data-component="body">
     <br>
-<p>Must be a valid date. Example: <code>2025-10-05T19:52:40</code></p>
+<p>Must be a valid date. Example: <code>2025-10-06T08:32:59</code></p>
         </div>
         </form>
 
@@ -3774,8 +3810,8 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Accept: application/json" \
     --data "{
     \"title\": \"architecto\",
-    \"priority\": \"high\",
-    \"status\": \"cancelled\"
+    \"priority\": \"low\",
+    \"status\": \"completed\"
 }"
 </code></pre></div>
 
@@ -3792,8 +3828,8 @@ const headers = {
 
 let body = {
     "title": "architecto",
-    "priority": "high",
-    "status": "cancelled"
+    "priority": "low",
+    "status": "completed"
 };
 
 fetch(url, {
@@ -3893,10 +3929,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <i>optional</i> &nbsp;
                 <input type="text" style="display: none"
                               name="priority"                data-endpoint="POSTapi-tasks"
-               value="high"
+               value="low"
                data-component="body">
     <br>
-<p>Example: <code>high</code></p>
+<p>Example: <code>low</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>low</code></li> <li><code>medium</code></li> <li><code>high</code></li> <li><code>urgent</code></li></ul>
         </div>
@@ -3906,10 +3942,10 @@ Must be one of:
 <i>optional</i> &nbsp;
                 <input type="text" style="display: none"
                               name="status"                data-endpoint="POSTapi-tasks"
-               value="cancelled"
+               value="completed"
                data-component="body">
     <br>
-<p>Example: <code>cancelled</code></p>
+<p>Example: <code>completed</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>pending</code></li> <li><code>in-progress</code></li> <li><code>completed</code></li> <li><code>cancelled</code></li></ul>
         </div>
@@ -4296,9 +4332,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"first_name\": \"architecto\",
-    \"last_name\": \"architecto\",
-    \"hire_date\": \"2025-10-05T19:52:40\"
+    \"first_name\": \"b\",
+    \"last_name\": \"n\",
+    \"hire_date\": \"2025-10-06T08:32:59\",
+    \"role\": \"admin\"
 }"
 </code></pre></div>
 
@@ -4314,9 +4351,10 @@ const headers = {
 };
 
 let body = {
-    "first_name": "architecto",
-    "last_name": "architecto",
-    "hire_date": "2025-10-05T19:52:40"
+    "first_name": "b",
+    "last_name": "n",
+    "hire_date": "2025-10-06T08:32:59",
+    "role": "admin"
 };
 
 fetch(url, {
@@ -4405,10 +4443,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="first_name"                data-endpoint="POSTapi-employees"
-               value="architecto"
+               value="b"
                data-component="body">
     <br>
-<p>Example: <code>architecto</code></p>
+<p>Must not be greater than 255 characters. Example: <code>b</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>last_name</code></b>&nbsp;&nbsp;
@@ -4416,10 +4454,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="last_name"                data-endpoint="POSTapi-employees"
-               value="architecto"
+               value="n"
                data-component="body">
     <br>
-<p>Example: <code>architecto</code></p>
+<p>Must not be greater than 255 characters. Example: <code>n</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>hire_date</code></b>&nbsp;&nbsp;
@@ -4427,10 +4465,23 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="hire_date"                data-endpoint="POSTapi-employees"
-               value="2025-10-05T19:52:40"
+               value="2025-10-06T08:32:59"
                data-component="body">
     <br>
-<p>Must be a valid date. Example: <code>2025-10-05T19:52:40</code></p>
+<p>Must be a valid date. Example: <code>2025-10-06T08:32:59</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>role</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="role"                data-endpoint="POSTapi-employees"
+               value="admin"
+               data-component="body">
+    <br>
+<p>Example: <code>admin</code></p>
+Must be one of:
+<ul style="list-style-type: square;"><li><code>admin</code></li> <li><code>manager</code></li> <li><code>worker</code></li></ul>
         </div>
         </form>
 
@@ -4449,7 +4500,14 @@ You can check the Dev Tools console for debugging information.</code></pre>
     <pre><code class="language-bash">curl --request PUT \
     "http://localhost/api/employees/architecto" \
     --header "Content-Type: application/json" \
-    --header "Accept: application/json"</code></pre></div>
+    --header "Accept: application/json" \
+    --data "{
+    \"first_name\": \"b\",
+    \"last_name\": \"n\",
+    \"hire_date\": \"2025-10-06T08:32:59\",
+    \"role\": \"manager\"
+}"
+</code></pre></div>
 
 
 <div class="javascript-example">
@@ -4462,9 +4520,17 @@ const headers = {
     "Accept": "application/json",
 };
 
+let body = {
+    "first_name": "b",
+    "last_name": "n",
+    "hire_date": "2025-10-06T08:32:59",
+    "role": "manager"
+};
+
 fetch(url, {
     method: "PUT",
     headers,
+    body: JSON.stringify(body),
 }).then(response =&gt; response.json());</code></pre></div>
 
 </span>
@@ -4552,7 +4618,54 @@ You can check the Dev Tools console for debugging information.</code></pre>
     <br>
 <p>The ID of the employee. Example: <code>architecto</code></p>
             </div>
-                    </form>
+                            <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>first_name</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="first_name"                data-endpoint="PUTapi-employees--id-"
+               value="b"
+               data-component="body">
+    <br>
+<p>Must not be greater than 255 characters. Example: <code>b</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>last_name</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="last_name"                data-endpoint="PUTapi-employees--id-"
+               value="n"
+               data-component="body">
+    <br>
+<p>Must not be greater than 255 characters. Example: <code>n</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>hire_date</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="hire_date"                data-endpoint="PUTapi-employees--id-"
+               value="2025-10-06T08:32:59"
+               data-component="body">
+    <br>
+<p>Must be a valid date. Example: <code>2025-10-06T08:32:59</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>role</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="role"                data-endpoint="PUTapi-employees--id-"
+               value="manager"
+               data-component="body">
+    <br>
+<p>Example: <code>manager</code></p>
+Must be one of:
+<ul style="list-style-type: square;"><li><code>admin</code></li> <li><code>manager</code></li> <li><code>worker</code></li></ul>
+        </div>
+        </form>
 
                     <h2 id="endpoints-GETapi-payroll">GET api/payroll</h2>
 
@@ -4696,8 +4809,8 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Accept: application/json" \
     --data "{
     \"employee_id\": \"architecto\",
-    \"period_start\": \"2025-10-05T19:52:40\",
-    \"period_end\": \"2025-10-05T19:52:40\",
+    \"period_start\": \"2025-10-06T08:32:59\",
+    \"period_end\": \"2025-10-06T08:32:59\",
     \"base_salary\": 4326.41688,
     \"net_pay\": 4326.41688
 }"
@@ -4716,8 +4829,8 @@ const headers = {
 
 let body = {
     "employee_id": "architecto",
-    "period_start": "2025-10-05T19:52:40",
-    "period_end": "2025-10-05T19:52:40",
+    "period_start": "2025-10-06T08:32:59",
+    "period_end": "2025-10-06T08:32:59",
     "base_salary": 4326.41688,
     "net_pay": 4326.41688
 };
@@ -4819,10 +4932,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="period_start"                data-endpoint="POSTapi-payroll"
-               value="2025-10-05T19:52:40"
+               value="2025-10-06T08:32:59"
                data-component="body">
     <br>
-<p>Must be a valid date. Example: <code>2025-10-05T19:52:40</code></p>
+<p>Must be a valid date. Example: <code>2025-10-06T08:32:59</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>period_end</code></b>&nbsp;&nbsp;
@@ -4830,10 +4943,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="period_end"                data-endpoint="POSTapi-payroll"
-               value="2025-10-05T19:52:40"
+               value="2025-10-06T08:32:59"
                data-component="body">
     <br>
-<p>Must be a valid date. Example: <code>2025-10-05T19:52:40</code></p>
+<p>Must be a valid date. Example: <code>2025-10-06T08:32:59</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>base_salary</code></b>&nbsp;&nbsp;
@@ -5136,10 +5249,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"type\": \"income\",
+    \"type\": \"expense\",
     \"category\": \"architecto\",
     \"amount\": 4326.41688,
-    \"date\": \"2025-10-05T19:52:40\"
+    \"date\": \"2025-10-06T08:32:59\"
 }"
 </code></pre></div>
 
@@ -5155,10 +5268,10 @@ const headers = {
 };
 
 let body = {
-    "type": "income",
+    "type": "expense",
     "category": "architecto",
     "amount": 4326.41688,
-    "date": "2025-10-05T19:52:40"
+    "date": "2025-10-06T08:32:59"
 };
 
 fetch(url, {
@@ -5247,10 +5360,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="type"                data-endpoint="POSTapi-financials-transactions"
-               value="income"
+               value="expense"
                data-component="body">
     <br>
-<p>Example: <code>income</code></p>
+<p>Example: <code>expense</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>income</code></li> <li><code>expense</code></li></ul>
         </div>
@@ -5282,10 +5395,10 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="date"                data-endpoint="POSTapi-financials-transactions"
-               value="2025-10-05T19:52:40"
+               value="2025-10-06T08:32:59"
                data-component="body">
     <br>
-<p>Must be a valid date. Example: <code>2025-10-05T19:52:40</code></p>
+<p>Must be a valid date. Example: <code>2025-10-06T08:32:59</code></p>
         </div>
         </form>
 

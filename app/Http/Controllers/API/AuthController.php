@@ -16,43 +16,62 @@ use Illuminate\Validation\ValidationException;
 class AuthController extends Controller
 {
     /**
-     * Register a new user
-     *
-     * @bodyParam first_name string required The user's first name. Example: John
-     * @bodyParam last_name string required The user's last name. Example: Doe
-     * @bodyParam email string required The user's email address. Example: john@example.com
-     * @bodyParam password string required The user's password (min 8 chars). Example: secret123
-     * @bodyParam role string The user role (admin, manager, worker). Default: worker. Example: manager
-     *
-     * @response 201 {
-     *   "message": "User created successfully",
-     *   "user_id": 3
-     * }
-     */
-    public function register(Request $request)
-    {
-        $request->validate([
-            'first_name' => 'required|string|max:255',
-            'last_name' => 'required|string|max:255',
-            'email' => 'required|string|email|unique:users',
-            'password' => 'required|string|min:8',
-            'role' => 'in:admin,manager,worker'
-        ]);
+ * Register a new user
+ *
+ * Registers a user with first name, last name, email, password, and role.
+ *
+ * @group Authentication
+ *
+ * @bodyParam first_name string required The user's first name. Example: John
+ * @bodyParam last_name string required The user's last name. Example: Doe
+ * @bodyParam email string required The user's email address. Example: john@example.com
+ * @bodyParam password string required The user's password (min 8 characters). Example: secret123
+ * @bodyParam role string The user role. Must be one of: admin, manager, worker. Default: worker. Example: manager
+ *
+ * @response 201 {
+ *   "message": "User created successfully",
+ *   "user": {
+ *       "id": 3,
+ *       "first_name": "John",
+ *       "last_name": "Doe",
+ *       "email": "john@example.com",
+ *       "role": "worker",
+ *       "created_at": "2025-10-06T10:00:00.000000Z",
+ *       "updated_at": "2025-10-06T10:00:00.000000Z"
+ *   }
+ * }
+ *
+ * @response 422 {
+ *   "message": "The given data was invalid.",
+ *   "errors": {
+ *       "email": ["The email has already been taken."]
+ *   }
+ * }
+ */
+public function register(Request $request)
+{
+    $request->validate([
+        'first_name' => 'required|string|max:255',
+        'last_name'  => 'required|string|max:255',
+        'email'      => 'required|string|email|unique:users',
+        'password'   => 'required|string|min:8',
+        'role'       => 'in:admin,manager,worker'
+    ]);
 
-        $user = User::create([
-            'first_name' => $request->first_name,
-            'last_name' => $request->last_name,
-            'name' => $request->first_name . ' ' . $request->last_name, // optional if your users table still has `name`
-            'email' => $request->email,
-            'password' => Hash::make($request->password),
-            'role' => $request->role ?? 'worker'
-        ]);
+    $user = User::create([
+        'first_name' => $request->first_name,
+        'last_name'  => $request->last_name,
+        'email'      => $request->email,
+        'password'   => Hash::make($request->password),
+        'role'       => $request->role ?? 'worker'
+    ]);
 
-        return response()->json([
-            'message' => 'User created successfully',
-            'user_id' => $user->id
-        ], 201);
-    }
+    return response()->json([
+        'message' => 'User created successfully',
+        'user'    => $user
+    ], 201);
+}
+
 
     /**
      * Login user and get token
