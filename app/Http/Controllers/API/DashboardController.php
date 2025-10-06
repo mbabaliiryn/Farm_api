@@ -11,6 +11,28 @@ use Carbon\Carbon;
 
 class DashboardController extends Controller
 {
+    /**
+     * Get dashboard summary
+     *
+     * Returns counts of active livestock, low stock feed, pending tasks, and upcoming health schedules.
+     *
+     * @group Dashboard
+     *
+     * @response 200 {
+     *   "livestock": {
+     *       "total": 25
+     *   },
+     *   "feed": {
+     *       "low_stock": 3
+     *   },
+     *   "tasks": {
+     *       "pending": 5
+     *   },
+     *   "health": {
+     *       "upcoming_schedules": 2
+     *   }
+     * }
+     */
     public function summary()
     {
         $livestockCount = Livestock::where('status', 'active')->count();
@@ -29,4 +51,3 @@ class DashboardController extends Controller
         ]);
     }
 }
-

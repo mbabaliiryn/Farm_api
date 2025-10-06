@@ -15,6 +15,37 @@ use Carbon\Carbon;
 
 class ReportController extends Controller
 {
+    /**
+     * Generate a report
+     *
+     * Generates various reports such as financial summary, livestock performance, health report,
+     * feed consumption, and inventory status.
+     *
+     * @group Reports
+     * @urlParam reportName string required The report type. Must be one of: financial-summary, livestock-performance, health-report, feed-consumption, inventory-status. Example: financial-summary
+     * @queryParam start_date date Optional start date for the report. Defaults to 1 month ago. Example: 2025-09-06
+     * @queryParam end_date date Optional end date for the report. Defaults to today. Example: 2025-10-06
+     *
+     * @response 200 {
+     *   "report_name": "financial-summary",
+     *   "period": {
+     *     "start_date": "2025-09-06",
+     *     "end_date": "2025-10-06"
+     *   },
+     *   "data": {
+     *     "income": 5000,
+     *     "expenses": 2000,
+     *     "net_profit": 3000,
+     *     "transactions": [
+     *       {"id":1,"type":"income","category":"sales","amount":1000,"date":"2025-10-01"}
+     *     ]
+     *   }
+     * }
+     *
+     * @response 400 {
+     *   "error": "Invalid report name"
+     * }
+     */
     public function generate($reportName, Request $request)
     {
         $startDate = $request->get('start_date', Carbon::now()->subMonth());
@@ -43,9 +74,7 @@ class ReportController extends Controller
                     ->whereBetween('date', [$startDate, $endDate])
                     ->get();
 
-                $avgWeight = $weightRecords->avg(function($record) {
-                    return $record->details['weight'] ?? 0;
-                });
+                $avgWeight = $weightRecords->avg(fn($record) => $record->details['weight'] ?? 0);
 
                 $reportData = [
                     'total_animals' => $animals->count(),
@@ -81,12 +110,8 @@ class ReportController extends Controller
 
             case 'inventory-status':
                 $inventory = Inventory::all();
-                $lowStock = $inventory->filter(function($item) {
-                    return $item->quantity <= $item->reorder_level;
-                });
-                $expired = $inventory->filter(function($item) {
-                    return $item->expiry_date && $item->expiry_date < Carbon::now();
-                });
+                $lowStock = $inventory->filter(fn($item) => $item->quantity <= $item->reorder_level);
+                $expired = $inventory->filter(fn($item) => $item->expiry_date && $item->expiry_date < Carbon::now());
 
                 $reportData = [
                     'total_items' => $inventory->count(),
@@ -110,4 +135,3 @@ class ReportController extends Controller
         ]);
     }
 }
-

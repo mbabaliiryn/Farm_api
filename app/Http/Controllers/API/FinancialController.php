@@ -9,6 +9,35 @@ use Illuminate\Http\Request;
 
 class FinancialController extends Controller
 {
+    /**
+     * List transactions with summary
+     *
+     * Returns a paginated list of transactions and a summary including income, expenses, and balance.
+     *
+     * @group Financial Management
+     * @queryParam type string Filter by transaction type (income or expense). Example: income
+     * @queryParam category string Filter by transaction category. Example: sales
+     * @queryParam start_date date Filter transactions from this date. Example: 2025-10-01
+     * @queryParam end_date date Filter transactions up to this date. Example: 2025-10-31
+     * @queryParam limit integer Number of transactions per page. Default: 50
+     *
+     * @response 200 {
+     *   "transactions": [
+     *     {
+     *       "id": 1,
+     *       "type": "income",
+     *       "category": "sales",
+     *       "amount": 1000,
+     *       "date": "2025-10-06"
+     *     }
+     *   ],
+     *   "summary": {
+     *     "income": 5000,
+     *     "expenses": 2000,
+     *     "balance": 3000
+     *   }
+     * }
+     */
     public function transactions(Request $request)
     {
         $query = Transaction::query();
@@ -45,11 +74,30 @@ class FinancialController extends Controller
         ]);
     }
 
+    /**
+     * Store a transaction
+     *
+     * Adds a new financial transaction.
+     *
+     * @group Financial Management
+     * @bodyParam type string required Type of transaction. Must be either income or expense. Example: income
+     * @bodyParam category string required Transaction category. Example: sales
+     * @bodyParam amount numeric required Transaction amount. Example: 1000
+     * @bodyParam date date required Transaction date. Example: 2025-10-06
+     *
+     * @response 201 {
+     *   "id": 1,
+     *   "type": "income",
+     *   "category": "sales",
+     *   "amount": 1000,
+     *   "date": "2025-10-06"
+     * }
+     */
     public function storeTransaction(Request $request)
     {
         $request->validate([
             'type' => 'required|in:income,expense',
-            'category' => 'required',
+            'category' => 'required|string|max:255',
             'amount' => 'required|numeric',
             'date' => 'required|date'
         ]);
@@ -58,6 +106,29 @@ class FinancialController extends Controller
         return response()->json($transaction, 201);
     }
 
+    /**
+     * List invoices
+     *
+     * Returns a list of invoices, optionally filtered by status or date range.
+     *
+     * @group Financial Management
+     * @queryParam status string Filter by invoice status. Example: paid
+     * @queryParam start_date date Filter invoices from this date. Example: 2025-10-01
+     * @queryParam end_date date Filter invoices up to this date. Example: 2025-10-31
+     *
+     * @response 200 [
+     *   {
+     *     "id": 1,
+     *     "invoice_number": "INV-000001",
+     *     "customer_name": "John Doe",
+     *     "items": [{"name": "Feed", "quantity": 10, "price": 50}],
+     *     "subtotal": 500,
+     *     "total": 500,
+     *     "status": "paid",
+     *     "date": "2025-10-06"
+     *   }
+     * ]
+     */
     public function invoices(Request $request)
     {
         $query = Invoice::query();
@@ -73,10 +144,33 @@ class FinancialController extends Controller
         return response()->json($invoices);
     }
 
+    /**
+     * Store an invoice
+     *
+     * Creates a new invoice record.
+     *
+     * @group Financial Management
+     * @bodyParam customer_name string required Customer name. Example: John Doe
+     * @bodyParam items array required List of items in the invoice. Example: [{"name": "Feed", "quantity": 10, "price": 50}]
+     * @bodyParam subtotal numeric required Subtotal amount. Example: 500
+     * @bodyParam total numeric required Total amount. Example: 500
+     * @bodyParam invoice_number string Optional invoice number. Auto-generated if not provided. Example: INV-000001
+     *
+     * @response 201 {
+     *   "id": 1,
+     *   "invoice_number": "INV-000001",
+     *   "customer_name": "John Doe",
+     *   "items": [{"name": "Feed", "quantity": 10, "price": 50}],
+     *   "subtotal": 500,
+     *   "total": 500,
+     *   "status": "pending",
+     *   "date": "2025-10-06"
+     * }
+     */
     public function storeInvoice(Request $request)
     {
         $request->validate([
-            'customer_name' => 'required',
+            'customer_name' => 'required|string|max:255',
             'items' => 'required|array',
             'subtotal' => 'required|numeric',
             'total' => 'required|numeric'
@@ -93,4 +187,3 @@ class FinancialController extends Controller
         return response()->json($invoice, 201);
     }
 }
-

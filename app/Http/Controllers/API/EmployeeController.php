@@ -9,6 +9,25 @@ use Illuminate\Http\Request;
 
 class EmployeeController extends Controller
 {
+    /**
+     * List employees
+     *
+     * Returns a list of employees. You can filter by status.
+     *
+     * @group Employee Management
+     * @queryParam status string Filter employees by status. Example: active
+     *
+     * @response 200 [
+     *   {
+     *     "id": 1,
+     *     "first_name": "John",
+     *     "last_name": "Doe",
+     *     "hire_date": "2025-10-01",
+     *     "role": "manager",
+     *     "status": "active"
+     *   }
+     * ]
+     */
     public function index(Request $request)
     {
         $query = Employee::query();
@@ -21,6 +40,26 @@ class EmployeeController extends Controller
         return response()->json($employees);
     }
 
+    /**
+     * Store a new employee
+     *
+     * Adds a new employee to the system.
+     *
+     * @group Employee Management
+     * @bodyParam first_name string required Employee's first name. Example: John
+     * @bodyParam last_name string required Employee's last name. Example: Doe
+     * @bodyParam hire_date date required Date of hire. Example: 2025-10-01
+     * @bodyParam role string required Employee role. Must be one of: admin, manager, worker. Example: manager
+     *
+     * @response 201 {
+     *   "id": 1,
+     *   "first_name": "John",
+     *   "last_name": "Doe",
+     *   "hire_date": "2025-10-01",
+     *   "role": "manager",
+     *   "status": "active"
+     * }
+     */
     public function store(Request $request)
     {
         $request->validate([
@@ -34,6 +73,26 @@ class EmployeeController extends Controller
         return response()->json($employee, 201);
     }
 
+    /**
+     * Update an employee
+     *
+     * Updates an existing employee's details.
+     *
+     * @group Employee Management
+     * @bodyParam first_name string Employee's first name. Example: John
+     * @bodyParam last_name string Employee's last name. Example: Doe
+     * @bodyParam hire_date date Date of hire. Example: 2025-10-01
+     * @bodyParam role string Employee role. Must be one of: admin, manager, worker. Example: manager
+     *
+     * @response 200 {
+     *   "id": 1,
+     *   "first_name": "John",
+     *   "last_name": "Doe",
+     *   "hire_date": "2025-10-01",
+     *   "role": "manager",
+     *   "status": "active"
+     * }
+     */
     public function update(Request $request, $id)
     {
         $request->validate([
@@ -48,6 +107,32 @@ class EmployeeController extends Controller
         return response()->json($employee);
     }
 
+    /**
+     * Get payroll records
+     *
+     * Returns payroll records, optionally filtered by employee or date range.
+     *
+     * @group Payroll Management
+     * @queryParam employee_id integer Filter payroll by employee ID. Example: 1
+     * @queryParam start_date date Filter payroll from this date. Example: 2025-10-01
+     * @queryParam end_date date Filter payroll up to this date. Example: 2025-10-31
+     *
+     * @response 200 [
+     *   {
+     *     "id": 1,
+     *     "employee_id": 1,
+     *     "period_start": "2025-10-01",
+     *     "period_end": "2025-10-15",
+     *     "base_salary": 2000,
+     *     "net_pay": 1800,
+     *     "employee": {
+     *       "id": 1,
+     *       "first_name": "John",
+     *       "last_name": "Doe"
+     *     }
+     *   }
+     * ]
+     */
     public function payroll(Request $request)
     {
         $query = Payroll::with('employee');
@@ -64,6 +149,27 @@ class EmployeeController extends Controller
         return response()->json($payroll);
     }
 
+    /**
+     * Process payroll
+     *
+     * Creates a new payroll record for an employee.
+     *
+     * @group Payroll Management
+     * @bodyParam employee_id integer required Employee ID. Example: 1
+     * @bodyParam period_start date required Payroll period start date. Example: 2025-10-01
+     * @bodyParam period_end date required Payroll period end date. Example: 2025-10-15
+     * @bodyParam base_salary numeric required Base salary amount. Example: 2000
+     * @bodyParam net_pay numeric required Net pay amount. Example: 1800
+     *
+     * @response 201 {
+     *   "id": 1,
+     *   "employee_id": 1,
+     *   "period_start": "2025-10-01",
+     *   "period_end": "2025-10-15",
+     *   "base_salary": 2000,
+     *   "net_pay": 1800
+     * }
+     */
     public function processPayroll(Request $request)
     {
         $request->validate([
