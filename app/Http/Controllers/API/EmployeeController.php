@@ -24,9 +24,10 @@ class EmployeeController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'first_name' => 'required',
-            'last_name' => 'required',
-            'hire_date' => 'required|date'
+            'first_name' => 'required|string|max:255',
+            'last_name' => 'required|string|max:255',
+            'hire_date' => 'required|date',
+            'role' => 'required|in:admin,manager,worker'
         ]);
 
         $employee = Employee::create($request->all());
@@ -35,6 +36,13 @@ class EmployeeController extends Controller
 
     public function update(Request $request, $id)
     {
+        $request->validate([
+            'first_name' => 'sometimes|required|string|max:255',
+            'last_name' => 'sometimes|required|string|max:255',
+            'hire_date' => 'sometimes|required|date',
+            'role' => 'sometimes|required|in:admin,manager,worker'
+        ]);
+
         $employee = Employee::findOrFail($id);
         $employee->update($request->all());
         return response()->json($employee);
@@ -70,4 +78,3 @@ class EmployeeController extends Controller
         return response()->json($payroll, 201);
     }
 }
-

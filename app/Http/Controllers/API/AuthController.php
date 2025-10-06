@@ -18,7 +18,8 @@ class AuthController extends Controller
     /**
      * Register a new user
      *
-     * @bodyParam name string required The user's full name. Example: John Doe
+     * @bodyParam first_name string required The user's first name. Example: John
+     * @bodyParam last_name string required The user's last name. Example: Doe
      * @bodyParam email string required The user's email address. Example: john@example.com
      * @bodyParam password string required The user's password (min 8 chars). Example: secret123
      * @bodyParam role string The user role (admin, manager, worker). Default: worker. Example: manager
@@ -39,7 +40,9 @@ class AuthController extends Controller
         ]);
 
         $user = User::create([
-            'name' => $request->name,
+            'first_name' => $request->first_name,
+            'last_name' => $request->last_name,
+            'name' => $request->first_name . ' ' . $request->last_name, // optional if your users table still has `name`
             'email' => $request->email,
             'password' => Hash::make($request->password),
             'role' => $request->role ?? 'worker'
@@ -61,7 +64,8 @@ class AuthController extends Controller
      *   "token": "1|abc123...",
      *   "user": {
      *     "id": 1,
-     *     "name": "John Doe",
+     *     "first_name": "John",
+     *     "last_name": "Doe",
      *     "email": "john@example.com",
      *     "role": "worker"
      *   }
@@ -91,7 +95,8 @@ class AuthController extends Controller
             'token' => $token,
             'user' => [
                 'id' => $user->id,
-                'name' => $user->name,
+                'first_name' => $user->first_name,
+                'last_name' => $user->last_name,
                 'email' => $user->email,
                 'role' => $user->role
             ]
