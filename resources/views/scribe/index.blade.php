@@ -72,10 +72,10 @@
                 </li>
                                     <ul id="tocify-subheader-authentication" class="tocify-subheader">
                                                     <li class="tocify-item level-2" data-unique="authentication-POSTapi-auth-register">
-                                <a href="#authentication-POSTapi-auth-register">Register a new user</a>
+                                <a href="#authentication-POSTapi-auth-register">Register a new user and get token</a>
                             </li>
                                                                                 <li class="tocify-item level-2" data-unique="authentication-POSTapi-auth-login">
-                                <a href="#authentication-POSTapi-auth-login">Login user and get token</a>
+                                <a href="#authentication-POSTapi-auth-login">Login and get token</a>
                             </li>
                                                                                 <li class="tocify-item level-2" data-unique="authentication-POSTapi-auth-logout">
                                 <a href="#authentication-POSTapi-auth-logout">Logout user</a>
@@ -303,14 +303,15 @@ You can switch the language used with the tabs at the top right (or from the nav
 
         <h1 id="authentication">Authentication</h1>
 
-    <p>APIs for user authentication</p>
+    <p>APIs for user authentication and authorization.</p>
 
-                                <h2 id="authentication-POSTapi-auth-register">Register a new user</h2>
+                                <h2 id="authentication-POSTapi-auth-register">Register a new user and get token</h2>
 
 <p>
 </p>
 
-<p>Registers a user with first name, last name, email, password, and role.</p>
+<p>Registers a user with first name, last name, email, password, and role.
+Returns an authentication token upon successful registration.</p>
 
 <span id="example-requests-POSTapi-auth-register">
 <blockquote>Example request:</blockquote>
@@ -365,14 +366,13 @@ fetch(url, {
 
 <code class="language-json" style="max-height: 300px;">{
     &quot;message&quot;: &quot;User created successfully&quot;,
+    &quot;token&quot;: &quot;1|abc123xyz456...&quot;,
     &quot;user&quot;: {
         &quot;id&quot;: 3,
         &quot;first_name&quot;: &quot;John&quot;,
         &quot;last_name&quot;: &quot;Doe&quot;,
         &quot;email&quot;: &quot;john@example.com&quot;,
-        &quot;role&quot;: &quot;worker&quot;,
-        &quot;created_at&quot;: &quot;2025-10-06T10:00:00.000000Z&quot;,
-        &quot;updated_at&quot;: &quot;2025-10-06T10:00:00.000000Z&quot;
+        &quot;role&quot;: &quot;worker&quot;
     }
 }</code>
  </pre>
@@ -518,12 +518,12 @@ You can check the Dev Tools console for debugging information.</code></pre>
         </div>
         </form>
 
-                    <h2 id="authentication-POSTapi-auth-login">Login user and get token</h2>
+                    <h2 id="authentication-POSTapi-auth-login">Login and get token</h2>
 
 <p>
 </p>
 
-
+<p>Authenticates a user and returns a new API token.</p>
 
 <span id="example-requests-POSTapi-auth-login">
 <blockquote>Example request:</blockquote>
@@ -571,7 +571,7 @@ fetch(url, {
                 <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;token&quot;: &quot;1|abc123...&quot;,
+    &quot;token&quot;: &quot;1|abc123xyz456...&quot;,
     &quot;user&quot;: {
         &quot;id&quot;: 1,
         &quot;first_name&quot;: &quot;John&quot;,
@@ -691,7 +691,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <small class="badge badge-darkred">requires authentication</small>
 </p>
 
-
+<p>Revokes the current access token.</p>
 
 <span id="example-requests-POSTapi-auth-logout">
 <blockquote>Example request:</blockquote>

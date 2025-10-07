@@ -1,7 +1,7 @@
 name: Authentication
 description: |-
 
-  APIs for user authentication
+  APIs for user authentication and authorization.
 endpoints:
   -
     httpMethods:
@@ -9,11 +9,15 @@ endpoints:
     uri: api/auth/register
     metadata:
       groupName: Authentication
-      groupDescription: ''
+      groupDescription: |-
+
+        APIs for user authentication and authorization.
       subgroup: ''
       subgroupDescription: ''
-      title: 'Register a new user'
-      description: 'Registers a user with first name, last name, email, password, and role.'
+      title: 'Register a new user and get token'
+      description: |-
+        Registers a user with first name, last name, email, password, and role.
+        Returns an authentication token upon successful registration.
       authenticated: false
       deprecated: false
       custom: []
@@ -88,14 +92,13 @@ endpoints:
         content: |-
           {
             "message": "User created successfully",
+            "token": "1|abc123xyz456...",
             "user": {
-                "id": 3,
-                "first_name": "John",
-                "last_name": "Doe",
-                "email": "john@example.com",
-                "role": "worker",
-                "created_at": "2025-10-06T10:00:00.000000Z",
-                "updated_at": "2025-10-06T10:00:00.000000Z"
+              "id": 3,
+              "first_name": "John",
+              "last_name": "Doe",
+              "email": "john@example.com",
+              "role": "worker"
             }
           }
         headers: []
@@ -107,7 +110,7 @@ endpoints:
           {
             "message": "The given data was invalid.",
             "errors": {
-                "email": ["The email has already been taken."]
+              "email": ["The email has already been taken."]
             }
           }
         headers: []
@@ -127,11 +130,11 @@ endpoints:
       groupName: Authentication
       groupDescription: |-
 
-        APIs for user authentication
+        APIs for user authentication and authorization.
       subgroup: ''
       subgroupDescription: ''
-      title: 'Login user and get token'
-      description: ''
+      title: 'Login and get token'
+      description: 'Authenticates a user and returns a new API token.'
       authenticated: false
       deprecated: false
       custom: []
@@ -172,7 +175,7 @@ endpoints:
         status: 200
         content: |-
           {
-            "token": "1|abc123...",
+            "token": "1|abc123xyz456...",
             "user": {
               "id": 1,
               "first_name": "John",
@@ -207,11 +210,11 @@ endpoints:
       groupName: Authentication
       groupDescription: |-
 
-        APIs for user authentication
+        APIs for user authentication and authorization.
       subgroup: ''
       subgroupDescription: ''
       title: 'Logout user'
-      description: ''
+      description: 'Revokes the current access token.'
       authenticated: true
       deprecated: false
       custom: []

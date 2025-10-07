@@ -11,76 +11,84 @@ use Illuminate\Validation\ValidationException;
 /**
  * @group Authentication
  *
- * APIs for user authentication
+ * APIs for user authentication and authorization.
  */
 class AuthController extends Controller
 {
     /**
- * Register a new user
- *
- * Registers a user with first name, last name, email, password, and role.
- *
- * @group Authentication
- *
- * @bodyParam first_name string required The user's first name. Example: John
- * @bodyParam last_name string required The user's last name. Example: Doe
- * @bodyParam email string required The user's email address. Example: john@example.com
- * @bodyParam password string required The user's password (min 8 characters). Example: secret123
- * @bodyParam role string The user role. Must be one of: admin, manager, worker. Default: worker. Example: manager
- *
- * @response 201 {
- *   "message": "User created successfully",
- *   "user": {
- *       "id": 3,
- *       "first_name": "John",
- *       "last_name": "Doe",
- *       "email": "john@example.com",
- *       "role": "worker",
- *       "created_at": "2025-10-06T10:00:00.000000Z",
- *       "updated_at": "2025-10-06T10:00:00.000000Z"
- *   }
- * }
- *
- * @response 422 {
- *   "message": "The given data was invalid.",
- *   "errors": {
- *       "email": ["The email has already been taken."]
- *   }
- * }
- */
-public function register(Request $request)
-{
-    $request->validate([
-        'first_name' => 'required|string|max:255',
-        'last_name'  => 'required|string|max:255',
-        'email'      => 'required|string|email|unique:users',
-        'password'   => 'required|string|min:8',
-        'role'       => 'in:admin,manager,worker'
-    ]);
+     * Register a new user and get token
+     *
+     * Registers a user with first name, last name, email, password, and role.
+     * Returns an authentication token upon successful registration.
+     *
+     * @bodyParam first_name string required The user's first name. Example: John
+     * @bodyParam last_name string required The user's last name. Example: Doe
+     * @bodyParam email string required The user's email address. Example: john@example.com
+     * @bodyParam password string required The user's password (min 8 characters). Example: secret123
+     * @bodyParam role string The user role. Must be one of: admin, manager, worker. Default: worker. Example: manager
+     *
+     * @response 201 {
+     *   "message": "User created successfully",
+     *   "token": "1|abc123xyz456...",
+     *   "user": {
+     *     "id": 3,
+     *     "first_name": "John",
+     *     "last_name": "Doe",
+     *     "email": "john@example.com",
+     *     "role": "worker"
+     *   }
+     * }
+     *
+     * @response 422 {
+     *   "message": "The given data was invalid.",
+     *   "errors": {
+     *     "email": ["The email has already been taken."]
+     *   }
+     * }
+     */
+    public function register(Request $request)
+    {
+        $request->validate([
+            'first_name' => 'required|string|max:255',
+            'last_name'  => 'required|string|max:255',
+            'email'      => 'required|string|email|unique:users',
+            'password'   => 'required|string|min:8',
+            'role'       => 'in:admin,manager,worker',
+        ]);
 
-    $user = User::create([
-        'first_name' => $request->first_name,
-        'last_name'  => $request->last_name,
-        'email'      => $request->email,
-        'password'   => Hash::make($request->password),
-        'role'       => $request->role ?? 'worker'
-    ]);
+        $user = User::create([
+            'first_name' => $request->first_name,
+            'last_name'  => $request->last_name,
+            'email'      => $request->email,
+            'password'   => Hash::make($request->password),
+            'role'       => $request->role ?? 'worker',
+        ]);
 
-    return response()->json([
-        'message' => 'User created successfully',
-        'user'    => $user
-    ], 201);
-}
+        $token = $user->createToken('api-token')->plainTextToken;
 
+        return response()->json([
+            'message' => 'User created successfully',
+            'token'   => $token,
+            'user'    => [
+                'id'         => $user->id,
+                'first_name' => $user->first_name,
+                'last_name'  => $user->last_name,
+                'email'      => $user->email,
+                'role'       => $user->role,
+            ],
+        ], 201);
+    }
 
     /**
-     * Login user and get token
+     * Login and get token
+     *
+     * Authenticates a user and returns a new API token.
      *
      * @bodyParam email string required The user's email address. Example: john@example.com
      * @bodyParam password string required The user's password. Example: secret123
      *
      * @response 200 {
-     *   "token": "1|abc123...",
+     *   "token": "1|abc123xyz456...",
      *   "user": {
      *     "id": 1,
      *     "first_name": "John",
@@ -89,6 +97,7 @@ public function register(Request $request)
      *     "role": "worker"
      *   }
      * }
+     *
      * @response 422 {
      *   "message": "Invalid credentials"
      * }
@@ -96,15 +105,15 @@ public function register(Request $request)
     public function login(Request $request)
     {
         $request->validate([
-            'email' => 'required|email',
-            'password' => 'required'
+            'email'    => 'required|email',
+            'password' => 'required',
         ]);
 
         $user = User::where('email', $request->email)->first();
 
         if (!$user || !Hash::check($request->password, $user->password)) {
             throw ValidationException::withMessages([
-                'email' => ['Invalid credentials']
+                'email' => ['Invalid credentials'],
             ]);
         }
 
@@ -112,20 +121,23 @@ public function register(Request $request)
 
         return response()->json([
             'token' => $token,
-            'user' => [
-                'id' => $user->id,
+            'user'  => [
+                'id'         => $user->id,
                 'first_name' => $user->first_name,
-                'last_name' => $user->last_name,
-                'email' => $user->email,
-                'role' => $user->role
-            ]
+                'last_name'  => $user->last_name,
+                'email'      => $user->email,
+                'role'       => $user->role,
+            ],
         ]);
     }
 
     /**
      * Logout user
      *
+     * Revokes the current access token.
+     *
      * @authenticated
+     *
      * @response 200 {
      *   "message": "Logged out successfully"
      * }
@@ -133,6 +145,9 @@ public function register(Request $request)
     public function logout(Request $request)
     {
         $request->user()->currentAccessToken()->delete();
-        return response()->json(['message' => 'Logged out successfully']);
+
+        return response()->json([
+            'message' => 'Logged out successfully',
+        ]);
     }
 }
