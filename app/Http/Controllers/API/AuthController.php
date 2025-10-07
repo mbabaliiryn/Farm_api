@@ -18,7 +18,7 @@ class AuthController extends Controller
     /**
      * Register a new user and get token
      *
-     * Registers a user with first name, last name, email, password, and role.
+     * Registers a user with first name, last name, email, password, role, and optional status.
      * Returns an authentication token upon successful registration.
      *
      * @bodyParam first_name string required The user's first name. Example: John
@@ -26,6 +26,7 @@ class AuthController extends Controller
      * @bodyParam email string required The user's email address. Example: john@example.com
      * @bodyParam password string required The user's password (min 8 characters). Example: secret123
      * @bodyParam role string The user role. Must be one of: admin, manager, worker. Default: worker. Example: manager
+     * @bodyParam status string The user account status. Must be one of: active, inactive, suspended. Default: active. Example: active
      *
      * @response 201 {
      *   "message": "User created successfully",
@@ -35,7 +36,8 @@ class AuthController extends Controller
      *     "first_name": "John",
      *     "last_name": "Doe",
      *     "email": "john@example.com",
-     *     "role": "worker"
+     *     "role": "worker",
+     *     "status": "inactive"
      *   }
      * }
      *
@@ -54,6 +56,7 @@ class AuthController extends Controller
             'email'      => 'required|string|email|unique:users',
             'password'   => 'required|string|min:8',
             'role'       => 'in:admin,manager,worker',
+            // 'status'     => 'in:active,inactive,suspended',
         ]);
 
         $user = User::create([
@@ -62,6 +65,7 @@ class AuthController extends Controller
             'email'      => $request->email,
             'password'   => Hash::make($request->password),
             'role'       => $request->role ?? 'worker',
+            'status'     => $request->status ?? 'active',
         ]);
 
         $token = $user->createToken('api-token')->plainTextToken;
@@ -75,6 +79,7 @@ class AuthController extends Controller
                 'last_name'  => $user->last_name,
                 'email'      => $user->email,
                 'role'       => $user->role,
+                'status'     => $user->status
             ],
         ], 201);
     }
@@ -94,7 +99,8 @@ class AuthController extends Controller
      *     "first_name": "John",
      *     "last_name": "Doe",
      *     "email": "john@example.com",
-     *     "role": "worker"
+     *     "role": "worker",
+     *     "status": "active"
      *   }
      * }
      *
@@ -127,6 +133,7 @@ class AuthController extends Controller
                 'last_name'  => $user->last_name,
                 'email'      => $user->email,
                 'role'       => $user->role,
+                'status'     => $user->status
             ],
         ]);
     }

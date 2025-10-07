@@ -16,7 +16,7 @@ endpoints:
       subgroupDescription: ''
       title: 'Register a new user and get token'
       description: |-
-        Registers a user with first name, last name, email, password, and role.
+        Registers a user with first name, last name, email, password, role, and optional status.
         Returns an authentication token upon successful registration.
       authenticated: false
       deprecated: false
@@ -79,12 +79,23 @@ endpoints:
         exampleWasSpecified: true
         nullable: false
         custom: []
+      status:
+        name: status
+        description: 'The user account status. Must be one of: active, inactive, suspended. Default: active.'
+        required: false
+        example: active
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
     cleanBodyParameters:
       first_name: John
       last_name: Doe
       email: john@example.com
       password: secret123
       role: manager
+      status: active
     fileParameters: []
     responses:
       -
@@ -98,7 +109,8 @@ endpoints:
               "first_name": "John",
               "last_name": "Doe",
               "email": "john@example.com",
-              "role": "worker"
+              "role": "worker",
+              "status": "inactive"
             }
           }
         headers: []
@@ -181,7 +193,8 @@ endpoints:
               "first_name": "John",
               "last_name": "Doe",
               "email": "john@example.com",
-              "role": "worker"
+              "role": "worker",
+              "status": "active"
             }
           }
         headers: []

@@ -310,7 +310,7 @@ You can switch the language used with the tabs at the top right (or from the nav
 <p>
 </p>
 
-<p>Registers a user with first name, last name, email, password, and role.
+<p>Registers a user with first name, last name, email, password, role, and optional status.
 Returns an authentication token upon successful registration.</p>
 
 <span id="example-requests-POSTapi-auth-register">
@@ -327,7 +327,8 @@ Returns an authentication token upon successful registration.</p>
     \"last_name\": \"Doe\",
     \"email\": \"john@example.com\",
     \"password\": \"secret123\",
-    \"role\": \"manager\"
+    \"role\": \"manager\",
+    \"status\": \"active\"
 }"
 </code></pre></div>
 
@@ -347,7 +348,8 @@ let body = {
     "last_name": "Doe",
     "email": "john@example.com",
     "password": "secret123",
-    "role": "manager"
+    "role": "manager",
+    "status": "active"
 };
 
 fetch(url, {
@@ -372,7 +374,8 @@ fetch(url, {
         &quot;first_name&quot;: &quot;John&quot;,
         &quot;last_name&quot;: &quot;Doe&quot;,
         &quot;email&quot;: &quot;john@example.com&quot;,
-        &quot;role&quot;: &quot;worker&quot;
+        &quot;role&quot;: &quot;worker&quot;,
+        &quot;status&quot;: &quot;inactive&quot;
     }
 }</code>
  </pre>
@@ -516,6 +519,17 @@ You can check the Dev Tools console for debugging information.</code></pre>
     <br>
 <p>The user role. Must be one of: admin, manager, worker. Default: worker. Example: <code>manager</code></p>
         </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>status</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="text" style="display: none"
+                              name="status"                data-endpoint="POSTapi-auth-register"
+               value="active"
+               data-component="body">
+    <br>
+<p>The user account status. Must be one of: active, inactive, suspended. Default: active. Example: <code>active</code></p>
+        </div>
         </form>
 
                     <h2 id="authentication-POSTapi-auth-login">Login and get token</h2>
@@ -577,7 +591,8 @@ fetch(url, {
         &quot;first_name&quot;: &quot;John&quot;,
         &quot;last_name&quot;: &quot;Doe&quot;,
         &quot;email&quot;: &quot;john@example.com&quot;,
-        &quot;role&quot;: &quot;worker&quot;
+        &quot;role&quot;: &quot;worker&quot;,
+        &quot;status&quot;: &quot;active&quot;
     }
 }</code>
  </pre>
