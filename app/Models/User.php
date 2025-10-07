@@ -10,7 +10,7 @@ class User extends Authenticatable
 {
     use HasApiTokens, Notifiable;
 
-    protected $fillable = ['first_name','last_name', 'email', 'password', 'role'];
+    protected $fillable = ['first_name','last_name', 'email', 'password', 'role','status'];
     protected $hidden = ['password', 'remember_token'];
 
     public function isAdmin() { return $this->role === 'admin'; }
