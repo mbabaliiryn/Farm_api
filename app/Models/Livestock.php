@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Livestock extends Model
 {
-    protected $table = 'livestock';
+    protected $table = 'livestocks';
     protected $fillable = [
         'tag_id', 'name', 'species', 'breed', 'gender', 'birth_date',
         'weight', 'status', 'location_id', 'mother_id', 'father_id',

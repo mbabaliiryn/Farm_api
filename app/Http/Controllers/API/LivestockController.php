@@ -101,7 +101,7 @@ class LivestockController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'tag_id' => 'required|unique:livestock',
+            'tag_id' => 'required|unique:livestocks',
             'species' => 'required',
             'gender' => 'required|in:male,female'
         ]);
