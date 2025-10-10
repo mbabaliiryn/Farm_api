@@ -24,13 +24,13 @@ Route::post('/auth/login', [AuthController::class, 'login']);
 
 // Protected Routes
 Route::middleware('auth:sanctum')->group(function () {
-    
+
     // Authentication
     Route::post('/auth/logout', [AuthController::class, 'logout']);
-    
+
     // Dashboard
     Route::get('/dashboard/summary', [DashboardController::class, 'summary']);
-    
+
     // Livestock Management
     Route::get('/livestock', [LivestockController::class, 'index']);
     Route::get('/livestock/{id}', [LivestockController::class, 'show']);
@@ -39,51 +39,73 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::delete('/livestock/{id}', [LivestockController::class, 'destroy']);
     Route::get('/livestock/{id}/records', [LivestockController::class, 'getRecords']);
     Route::post('/livestock/{id}/records', [LivestockController::class, 'storeRecord']);
-    
+
     // Feed & Nutrition
     Route::get('/feed', [FeedController::class, 'index']);
     Route::post('/feed', [FeedController::class, 'store']);
     Route::put('/feed/{id}', [FeedController::class, 'update']);
     Route::get('/feed/consumption', [FeedController::class, 'consumption']);
-    
+
     // Health Management
     Route::get('/health/schedules', [HealthController::class, 'schedules']);
     Route::post('/health/schedules', [HealthController::class, 'storeSchedule']);
     Route::get('/health/treatments', [HealthController::class, 'treatments']);
     Route::post('/health/treatments', [HealthController::class, 'storeTreatment']);
-    
+
     // Inventory
     Route::get('/inventory', [InventoryController::class, 'index']);
     Route::post('/inventory', [InventoryController::class, 'store']);
     Route::put('/inventory/{id}', [InventoryController::class, 'update']);
-    
+
     // Locations
     Route::get('/locations', [LocationController::class, 'index']);
     Route::get('/locations/{id}', [LocationController::class, 'show']);
     Route::post('/locations/assign', [LocationController::class, 'assign']);
-    
+
     // Tasks
     Route::get('/tasks', [TaskController::class, 'index']);
     Route::post('/tasks', [TaskController::class, 'store']);
     Route::put('/tasks/{id}', [TaskController::class, 'update']);
     Route::delete('/tasks/{id}', [TaskController::class, 'destroy']);
-    
+
+    // Employees & Payroll
     // Employees & Payroll
     Route::get('/employees', [EmployeeController::class, 'index']);
     Route::post('/employees', [EmployeeController::class, 'store']);
     Route::put('/employees/{id}', [EmployeeController::class, 'update']);
     Route::get('/payroll', [EmployeeController::class, 'payroll']);
     Route::post('/payroll', [EmployeeController::class, 'processPayroll']);
-    
+
+    // Staff Management
+    Route::get('/staff', [EmployeeController::class, 'staff']);
+    Route::post('/staff', [EmployeeController::class, 'addStaff']);
+    Route::put('/staff/{id}', [EmployeeController::class, 'updateStaff']);
+
+    // Staff Positions
+    Route::get('/staff-positions', [EmployeeController::class, 'staffPositions']);
+    Route::post('/staff-positions', [EmployeeController::class, 'createStaffPosition']);
+    Route::put('/staff-positions/{id}', [EmployeeController::class, 'updateStaffPosition']);
+
+    // Staff Salaries
+    Route::get('/staff-salaries', [EmployeeController::class, 'staffSalaries']);
+    Route::post('/staff-salaries', [EmployeeController::class, 'createStaffSalary']);
+
+    // Staff Advances
+    Route::get('/staff-advances', [EmployeeController::class, 'staffAdvances']);
+    Route::post('/staff-advances', [EmployeeController::class, 'createStaffAdvance']);
+
+    // Staff Payroll
+    Route::post('/staff-payroll/process', [EmployeeController::class, 'processStaffPayroll']);
+
     // Reports
     Route::get('/reports/{reportName}', [ReportController::class, 'generate']);
-    
+
     // Financials
     Route::get('/financials/transactions', [FinancialController::class, 'transactions']);
     Route::post('/financials/transactions', [FinancialController::class, 'storeTransaction']);
     Route::get('/financials/invoices', [FinancialController::class, 'invoices']);
     Route::post('/financials/invoices', [FinancialController::class, 'storeInvoice']);
-    
+
     // Settings
     Route::get('/settings', [SettingsController::class, 'show']);
     Route::put('/settings', [SettingsController::class, 'update']);
