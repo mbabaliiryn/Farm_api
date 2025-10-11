@@ -83,15 +83,38 @@ class EmployeeController extends Controller
     public function addStaff(Request $request)
     {
         $request->validate([
-            'employee_id' => 'required|exists:employees,id',
+            // Employee details
+            'first_name' => 'required|string|max:255',
+            'last_name' => 'required|string|max:255',
+            'hire_date' => 'required|date',
+            'role' => 'required|in:admin,manager,worker',
+
+            // Staff details
             'position_id' => 'required|exists:staff_positions,id',
-            'join_date' => 'required|date',
-            'status' => 'required|in:active,inactive,suspended'
+            'status' => 'required|in:active,inactive,suspended',
         ]);
 
-        $staff = Staff::create($request->all());
-        return response()->json($staff, 201);
+        // Create the employee
+        $employee = Employee::create([
+            'first_name' => $request->first_name,
+            'last_name' => $request->last_name,
+            'hire_date' => $request->hire_date,
+            'role' => $request->role,
+        ]);
+
+        // Create the staff record linked to the employee
+        Staff::create([
+            'employee_id' => $employee->id,
+            'position_id' => $request->position_id,
+            'status' => $request->status,
+        ]);
+
+        // Return only the employee in the response
+        return response()->json([
+            'employee' => $employee,
+        ], 201);
     }
+
 
     /**
      * Update staff member
@@ -446,12 +469,12 @@ class EmployeeController extends Controller
             foreach ($activeStaff as $staff) {
                 // Calculate basic salary from position
                 $basicSalary = $staff->position->base_salary;
-                
+
                 // Calculate deductions (advances, etc.)
                 $monthlyDeductions = StaffAdvance::where('staff_id', $staff->id)
                     ->where('status', 'approved')
                     ->sum('monthly_deduction');
-                
+
                 $netSalary = $basicSalary - $monthlyDeductions;
 
                 // Create salary record
@@ -477,7 +500,6 @@ class EmployeeController extends Controller
                 'total_amount' => $totalAmount,
                 'payroll_records' => $processedRecords
             ]);
-
         } catch (\Exception $e) {
             DB::rollBack();
             return response()->json([
