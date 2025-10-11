@@ -80,6 +80,8 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/staff', [EmployeeController::class, 'staff']);
     Route::post('/staff', [EmployeeController::class, 'addStaff']);
     Route::put('/staff/{id}', [EmployeeController::class, 'updateStaff']);
+    Route::delete('/staff/{id}', [EmployeeController::class, 'deleteStaff']);
+
 
     // Staff Positions
     Route::get('/staff-positions', [EmployeeController::class, 'staffPositions']);

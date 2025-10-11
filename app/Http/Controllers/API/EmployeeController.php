@@ -30,6 +30,7 @@ class EmployeeController extends Controller
     $staff = $query->orderBy('join_date', 'desc')->get();
 
     // ✅ Flatten nested employee + position info
+    
     $formatted = $staff->map(function ($s) {
         return [
             'id' => $s->id,
@@ -94,15 +95,51 @@ class EmployeeController extends Controller
     
     public function updateStaff(Request $request, $id)
     {
+        /* ---------- validate everything that can come in ---------- */
         $request->validate([
+            // employee table
+            'first_name' => 'sometimes|required|string|max:255',
+            'last_name'  => 'sometimes|required|string|max:255',
+            'hire_date'  => 'sometimes|required|date',
+            'role'       => 'sometimes|required|string|max:255',
+            'contact'    => 'nullable|string|max:255',
+
+            // staff table
             'position_id' => 'sometimes|required|exists:staff_positions,id',
-            'join_date' => 'sometimes|required|date',
-            'status' => 'sometimes|required|in:active,inactive,suspended'
+            'join_date'   => 'sometimes|required|date',
+            'status'      => 'sometimes|required|in:active,inactive,suspended',
         ]);
 
-        $staff = Staff::findOrFail($id);
-        $staff->update($request->all());
-        return response()->json($staff);
+        /* ---------- update staff + its employee ---------- */
+        $staff = Staff::with('employee')->findOrFail($id);
+
+        // update employee if any employee field was sent
+        if ($request->hasAny(['first_name','last_name','hire_date','role','contact'])) {
+            $staff->employee->update($request->only([
+                'first_name','last_name','hire_date','role','contact'
+            ]));
+        }
+
+        // update staff itself
+        $staff->update($request->only([
+            'position_id','join_date','status'
+        ]));
+
+        /* ---------- fresh load with employee ---------- */
+        return response()->json($staff->load('employee'));
+    }
+
+    public function deleteStaff($id)
+    {
+        $staff = Staff::with('employee')->findOrFail($id);
+
+        /* optional: also delete the employee row */
+        // $staff->employee()->delete();
+
+        /* delete the staff row */
+        $staff->delete();
+
+        return response()->json(['message' => 'Staff deleted successfully']);
     }
 
    
