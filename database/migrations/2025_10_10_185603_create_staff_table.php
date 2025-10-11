@@ -11,7 +11,7 @@ return new class extends Migration
         Schema::create('staff', function (Blueprint $table) {
             $table->id();
             $table->foreignId('employee_id')->constrained()->onDelete('cascade');
-            $table->foreignId('position_id')->constrained('staff_positions')->onDelete('cascade');
+            $table->foreignId('position_id')->nullable()->constrained('staff_positions')->onDelete('cascade');
             $table->date('join_date');
             $table->enum('status', ['active', 'inactive', 'suspended'])->default('active');
             $table->timestamps();

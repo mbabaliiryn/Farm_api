@@ -5,6 +5,7 @@ namespace App\Http\Controllers\API;
 use App\Http\Controllers\Controller;
 use App\Models\Employee;
 use App\Models\Staff;
+use App\Models\StaffPosition;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -51,67 +52,68 @@ class AuthController extends Controller
      *   }
      * }
      */
- public function register(Request $request)
-{
-    $request->validate([
-        // User fields
-        'first_name' => 'required|string|max:255',
-        'last_name'  => 'required|string|max:255',
-        'email'      => 'required|string|email|unique:users',
-        'password'   => 'required|string|min:8',
-        'role'       => 'nullable|in:admin,manager,worker',
-    ]);
-
-    DB::beginTransaction();
-    try {
-        // 1️⃣ Create User
-        $user = User::create([
-            'first_name' => $request->first_name,
-            'last_name'  => $request->last_name,
-            'email'      => $request->email,
-            'password'   => Hash::make($request->password),
-            'role'       => $request->role ?? 'worker',
-            'status'     => 'active', // user is active by default
+    public function register(Request $request)
+    {
+        $request->validate([
+            // User fields
+            'first_name' => 'required|string|max:255',
+            'last_name'  => 'required|string|max:255',
+            'email'      => 'required|string|email|unique:users',
+            'password'   => 'required|string|min:8',
+            'role'       => 'nullable|in:admin,manager,worker',
         ]);
 
-        // 2️⃣ Create associated Employee
-        $employee = Employee::create([
-            'first_name' => $request->first_name,
-            'last_name'  => $request->last_name,
-            'hire_date'  => now(), // default join date
-            'role'       => $user->role,
-        ]);
+        DB::beginTransaction();
+        try {
+            // 1️⃣ Create User
+            $user = User::create([
+                'first_name' => $request->first_name,
+                'last_name'  => $request->last_name,
+                'email'      => $request->email,
+                'password'   => Hash::make($request->password),
+                'role'       => $request->role ?? 'worker',
+                'status'     => 'active', // user is active by default
+            ]);
 
-        // 3️⃣ Create Staff with default inactive status
-        Staff::create([
-            'employee_id' => $employee->id,
-            'position_id' => $request->position_id ?? 1, // default position_id
-            'status'      => 'inactive', // default staff status
-            'join_date'   => now(),   
-        ]);
-
-        // 4️⃣ Generate API token
-        $token = $user->createToken('api-token')->plainTextToken;
-
-        DB::commit();
-
-        return response()->json([
-            'user' => [
-                'id'         => $user->id,
-                'first_name' => $user->first_name,
-                'last_name'  => $user->last_name,
-                'email'      => $user->email,
+            // 2️⃣ Create associated Employee
+            $employee = Employee::create([
+                'first_name' => $request->first_name,
+                'last_name'  => $request->last_name,
+                'hire_date'  => now(), // default join date
                 'role'       => $user->role,
-                'status'     => $user->status,
-            ],
-            'token' => $token,
-        ], 201);
+            ]);
 
-    } catch (\Exception $e) {
-        DB::rollBack();
-        return response()->json(['error' => 'Registration failed', 'message' => $e->getMessage()], 500);
+            // 3️⃣ Create Staff with default inactive status
+            
+
+            Staff::create([
+                'employee_id' => $employee->id,
+                // 'position_id' => $position->id,
+                'status'      => 'inactive',
+                'join_date'   => now(),
+            ]);
+
+            // 4️⃣ Generate API token
+            $token = $user->createToken('api-token')->plainTextToken;
+
+            DB::commit();
+
+            return response()->json([
+                'user' => [
+                    'id'         => $user->id,
+                    'first_name' => $user->first_name,
+                    'last_name'  => $user->last_name,
+                    'email'      => $user->email,
+                    'role'       => $user->role,
+                    'status'     => $user->status,
+                ],
+                'token' => $token,
+            ], 201);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json(['error' => 'Registration failed', 'message' => $e->getMessage()], 500);
+        }
     }
-}
 
 
 
