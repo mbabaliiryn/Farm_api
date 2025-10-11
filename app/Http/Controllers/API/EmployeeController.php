@@ -37,6 +37,7 @@ class EmployeeController extends Controller
             'first_name' => $s->employee?->first_name,
             'last_name' => $s->employee?->last_name,
             'role' => $s->employee?->role,
+            'contact' => $s->contact,
             'hire_date' => $s->employee?->hire_date,
             'status' => $s->status ?? $s->employee?->status,
             'position' => $s->position?->title ?? null,
@@ -78,6 +79,8 @@ class EmployeeController extends Controller
             'employee_id' => $employee->id,
             'position_id' => $request->position_id,
             'status' => $request->status,
+            'role'=>$request->role,
+            'contact'=>$request->contact,
             'join_date'   => now(),   
         ]);
 
