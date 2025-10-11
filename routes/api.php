@@ -69,12 +69,12 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::delete('/tasks/{id}', [TaskController::class, 'destroy']);
 
     // Employees & Payroll
-    // Employees & Payroll
-    Route::get('/employees', [EmployeeController::class, 'index']);
-    Route::post('/employees', [EmployeeController::class, 'store']);
-    Route::put('/employees/{id}', [EmployeeController::class, 'update']);
-    Route::get('/payroll', [EmployeeController::class, 'payroll']);
-    Route::post('/payroll', [EmployeeController::class, 'processPayroll']);
+    // // Employees & Payroll
+    // Route::get('/employees', [EmployeeController::class, 'index']);
+    // Route::post('/employees', [EmployeeController::class, 'store']);
+    // Route::put('/employees/{id}', [EmployeeController::class, 'update']);
+    // Route::get('/payroll', [EmployeeController::class, 'payroll']);
+    // Route::post('/payroll', [EmployeeController::class, 'processPayroll']);
 
     // Staff Management
     Route::get('/staff', [EmployeeController::class, 'staff']);
