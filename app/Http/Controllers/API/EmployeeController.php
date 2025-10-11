@@ -14,72 +14,43 @@ use Illuminate\Support\Facades\DB;
 
 class EmployeeController extends Controller
 {
-    // ... existing index, store, update methods ...
 
-    /**
-     * List staff members
-     *
-     * Returns a list of all staff members with their positions.
-     *
-     * @group Staff Management
-     * @queryParam position_id integer Filter staff by position ID. Example: 1
-     * @queryParam status string Filter staff by status. Example: active
-     *
-     * @response 200 [
-     *   {
-     *     "id": 1,
-     *     "employee_id": 1,
-     *     "position_id": 1,
-     *     "join_date": "2025-10-01",
-     *     "status": "active",
-     *     "employee": {
-     *       "id": 1,
-     *       "first_name": "John",
-     *       "last_name": "Doe"
-     *     },
-     *     "position": {
-     *       "id": 1,
-     *       "title": "Software Developer",
-     *       "department": "IT"
-     *     }
-     *   }
-     * ]
-     */
     public function staff(Request $request)
-    {
-        $query = Staff::with(['employee', 'position']);
+{
+    $query = Staff::with(['employee', 'position']);
 
-        if ($request->has('position_id')) {
-            $query->where('position_id', $request->position_id);
-        }
-
-        if ($request->has('status')) {
-            $query->where('status', $request->status);
-        }
-
-        $staff = $query->orderBy('join_date', 'desc')->get();
-        return response()->json($staff);
+    if ($request->has('position_id')) {
+        $query->where('position_id', $request->position_id);
     }
 
-    /**
-     * Add staff member
-     *
-     * Assigns an employee to a staff position.
-     *
-     * @group Staff Management
-     * @bodyParam employee_id integer required Employee ID. Example: 1
-     * @bodyParam position_id integer required Position ID. Example: 1
-     * @bodyParam join_date date required Date when staff joined the position. Example: 2025-10-01
-     * @bodyParam status string required Staff status. Must be one of: active, inactive, suspended. Example: active
-     *
-     * @response 201 {
-     *   "id": 1,
-     *   "employee_id": 1,
-     *   "position_id": 1,
-     *   "join_date": "2025-10-01",
-     *   "status": "active"
-     * }
-     */
+    if ($request->has('status')) {
+        $query->where('status', $request->status);
+    }
+
+    $staff = $query->orderBy('join_date', 'desc')->get();
+
+    // ✅ Flatten nested employee + position info
+    $formatted = $staff->map(function ($s) {
+        return [
+            'id' => $s->id,
+            'employee_id' => $s->employee_id,
+            'first_name' => $s->employee?->first_name,
+            'last_name' => $s->employee?->last_name,
+            'role' => $s->employee?->role,
+            'hire_date' => $s->employee?->hire_date,
+            'status' => $s->status ?? $s->employee?->status,
+            'position' => $s->position?->title ?? null,
+            'join_date' => $s->join_date,
+        ];
+    });
+
+    return response()->json([
+        'data' => $formatted,
+    ]);
+}
+
+
+   
     public function addStaff(Request $request)
     {
         $request->validate([
@@ -90,7 +61,7 @@ class EmployeeController extends Controller
             'role' => 'required|in:admin,manager,worker',
 
             // Staff details
-            'position_id' => 'required|exists:staff_positions,id',
+            'position_id' => 'nullable|exists:staff_positions,id',
             'status' => 'required|in:active,inactive,suspended',
         ]);
 
@@ -117,24 +88,7 @@ class EmployeeController extends Controller
     }
 
 
-    /**
-     * Update staff member
-     *
-     * Updates staff member details.
-     *
-     * @group Staff Management
-     * @bodyParam position_id integer Position ID. Example: 1
-     * @bodyParam join_date date Date when staff joined the position. Example: 2025-10-01
-     * @bodyParam status string Staff status. Must be one of: active, inactive, suspended. Example: active
-     *
-     * @response 200 {
-     *   "id": 1,
-     *   "employee_id": 1,
-     *   "position_id": 1,
-     *   "join_date": "2025-10-01",
-     *   "status": "active"
-     * }
-     */
+    
     public function updateStaff(Request $request, $id)
     {
         $request->validate([
@@ -148,25 +102,7 @@ class EmployeeController extends Controller
         return response()->json($staff);
     }
 
-    /**
-     * List staff positions
-     *
-     * Returns a list of all staff positions.
-     *
-     * @group Staff Management
-     * @queryParam department string Filter positions by department. Example: IT
-     *
-     * @response 200 [
-     *   {
-     *     "id": 1,
-     *     "title": "Software Developer",
-     *     "department": "IT",
-     *     "description": "Develops software applications",
-     *     "base_salary": 5000,
-     *     "status": "active"
-     *   }
-     * ]
-     */
+   
     public function staffPositions(Request $request)
     {
         $query = StaffPosition::query();
@@ -179,27 +115,7 @@ class EmployeeController extends Controller
         return response()->json($positions);
     }
 
-    /**
-     * Create staff position
-     *
-     * Creates a new staff position.
-     *
-     * @group Staff Management
-     * @bodyParam title string required Position title. Example: Software Developer
-     * @bodyParam department string required Department name. Example: IT
-     * @bodyParam description string Position description. Example: Develops software applications
-     * @bodyParam base_salary numeric required Base salary for this position. Example: 5000
-     * @bodyParam status string required Position status. Must be one of: active, inactive. Example: active
-     *
-     * @response 201 {
-     *   "id": 1,
-     *   "title": "Software Developer",
-     *   "department": "IT",
-     *   "description": "Develops software applications",
-     *   "base_salary": 5000,
-     *   "status": "active"
-     * }
-     */
+   
     public function createStaffPosition(Request $request)
     {
         $request->validate([
@@ -214,27 +130,7 @@ class EmployeeController extends Controller
         return response()->json($position, 201);
     }
 
-    /**
-     * Update staff position
-     *
-     * Updates an existing staff position.
-     *
-     * @group Staff Management
-     * @bodyParam title string Position title. Example: Senior Software Developer
-     * @bodyParam department string Department name. Example: IT
-     * @bodyParam description string Position description. Example: Develops complex software applications
-     * @bodyParam base_salary numeric Base salary for this position. Example: 7000
-     * @bodyParam status string Position status. Must be one of: active, inactive. Example: active
-     *
-     * @response 200 {
-     *   "id": 1,
-     *   "title": "Senior Software Developer",
-     *   "department": "IT",
-     *   "description": "Develops complex software applications",
-     *   "base_salary": 7000,
-     *   "status": "active"
-     * }
-     */
+
     public function updateStaffPosition(Request $request, $id)
     {
         $request->validate([
@@ -250,38 +146,7 @@ class EmployeeController extends Controller
         return response()->json($position);
     }
 
-    /**
-     * Get staff salaries
-     *
-     * Returns salary records for staff members.
-     *
-     * @group Staff Management
-     * @queryParam staff_id integer Filter salaries by staff ID. Example: 1
-     * @queryParam month string Filter by month (YYYY-MM). Example: 2025-10
-     *
-     * @response 200 [
-     *   {
-     *     "id": 1,
-     *     "staff_id": 1,
-     *     "basic_salary": 5000,
-     *     "allowances": 1000,
-     *     "deductions": 500,
-     *     "net_salary": 5500,
-     *     "month": "2025-10",
-     *     "status": "paid",
-     *     "staff": {
-     *       "id": 1,
-     *       "employee": {
-     *         "first_name": "John",
-     *         "last_name": "Doe"
-     *       },
-     *       "position": {
-     *         "title": "Software Developer"
-     *       }
-     *     }
-     *   }
-     * ]
-     */
+   
     public function staffSalaries(Request $request)
     {
         $query = StaffSalary::with(['staff.employee', 'staff.position']);
@@ -298,31 +163,6 @@ class EmployeeController extends Controller
         return response()->json($salaries);
     }
 
-    /**
-     * Create staff salary
-     *
-     * Creates a new salary record for a staff member.
-     *
-     * @group Staff Management
-     * @bodyParam staff_id integer required Staff ID. Example: 1
-     * @bodyParam basic_salary numeric required Basic salary amount. Example: 5000
-     * @bodyParam allowances numeric Allowances amount. Example: 1000
-     * @bodyParam deductions numeric Deductions amount. Example: 500
-     * @bodyParam net_salary numeric required Net salary amount. Example: 5500
-     * @bodyParam month string required Month (YYYY-MM). Example: 2025-10
-     * @bodyParam status string required Salary status. Must be one of: pending, paid, cancelled. Example: paid
-     *
-     * @response 201 {
-     *   "id": 1,
-     *   "staff_id": 1,
-     *   "basic_salary": 5000,
-     *   "allowances": 1000,
-     *   "deductions": 500,
-     *   "net_salary": 5500,
-     *   "month": "2025-10",
-     *   "status": "paid"
-     * }
-     */
     public function createStaffSalary(Request $request)
     {
         $request->validate([
@@ -339,35 +179,7 @@ class EmployeeController extends Controller
         return response()->json($salary, 201);
     }
 
-    /**
-     * Get staff advances
-     *
-     * Returns advance records for staff members.
-     *
-     * @group Staff Management
-     * @queryParam staff_id integer Filter advances by staff ID. Example: 1
-     * @queryParam status string Filter by status. Example: pending
-     *
-     * @response 200 [
-     *   {
-     *     "id": 1,
-     *     "staff_id": 1,
-     *     "amount": 1000,
-     *     "advance_date": "2025-10-15",
-     *     "reason": "Emergency expenses",
-     *     "repayment_months": 5,
-     *     "monthly_deduction": 200,
-     *     "status": "approved",
-     *     "staff": {
-     *       "id": 1,
-     *       "employee": {
-     *         "first_name": "John",
-     *         "last_name": "Doe"
-     *       }
-     *     }
-     *   }
-     * ]
-     */
+
     public function staffAdvances(Request $request)
     {
         $query = StaffAdvance::with(['staff.employee']);
@@ -384,31 +196,7 @@ class EmployeeController extends Controller
         return response()->json($advances);
     }
 
-    /**
-     * Create staff advance
-     *
-     * Creates a new advance record for a staff member.
-     *
-     * @group Staff Management
-     * @bodyParam staff_id integer required Staff ID. Example: 1
-     * @bodyParam amount numeric required Advance amount. Example: 1000
-     * @bodyParam advance_date date required Advance date. Example: 2025-10-15
-     * @bodyParam reason string Reason for advance. Example: Emergency expenses
-     * @bodyParam repayment_months integer Number of months for repayment. Example: 5
-     * @bodyParam monthly_deduction numeric Monthly deduction amount. Example: 200
-     * @bodyParam status string required Advance status. Must be one of: pending, approved, rejected, completed. Example: approved
-     *
-     * @response 201 {
-     *   "id": 1,
-     *   "staff_id": 1,
-     *   "amount": 1000,
-     *   "advance_date": "2025-10-15",
-     *   "reason": "Emergency expenses",
-     *   "repayment_months": 5,
-     *   "monthly_deduction": 200,
-     *   "status": "approved"
-     * }
-     */
+
     public function createStaffAdvance(Request $request)
     {
         $request->validate([
@@ -425,31 +213,7 @@ class EmployeeController extends Controller
         return response()->json($advance, 201);
     }
 
-    /**
-     * Process staff payroll
-     *
-     * Processes payroll for all active staff members for a given month.
-     *
-     * @group Staff Management
-     * @bodyParam month string required Month to process payroll for (YYYY-MM). Example: 2025-10
-     * @bodyParam process_date date required Date when payroll is processed. Example: 2025-10-31
-     *
-     * @response 200 {
-     *   "message": "Payroll processed successfully",
-     *   "processed_records": 15,
-     *   "total_amount": 75000,
-     *   "payroll_records": [
-     *     {
-     *       "id": 1,
-     *       "staff_id": 1,
-     *       "basic_salary": 5000,
-     *       "net_salary": 4800,
-     *       "month": "2025-10",
-     *       "status": "paid"
-     *     }
-     *   ]
-     * }
-     */
+
     public function processStaffPayroll(Request $request)
     {
         $request->validate([
