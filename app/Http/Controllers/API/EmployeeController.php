@@ -107,6 +107,7 @@ class EmployeeController extends Controller
             'employee_id' => $employee->id,
             'position_id' => $request->position_id,
             'status' => $request->status,
+            'join_date'   => now(),   
         ]);
 
         // Return only the employee in the response

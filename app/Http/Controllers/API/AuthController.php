@@ -87,6 +87,7 @@ class AuthController extends Controller
             'employee_id' => $employee->id,
             'position_id' => $request->position_id ?? 1, // default position_id
             'status'      => 'inactive', // default staff status
+            'join_date'   => now(),   
         ]);
 
         // 4️⃣ Generate API token
