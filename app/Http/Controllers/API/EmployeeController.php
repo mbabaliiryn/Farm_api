@@ -15,6 +15,8 @@ use Illuminate\Support\Facades\DB;
 class EmployeeController extends Controller
 {
 
+    
+
     public function staff(Request $request)
 {
     $query = Staff::with(['employee', 'position']);
@@ -184,6 +186,16 @@ class EmployeeController extends Controller
         $position = StaffPosition::findOrFail($id);
         $position->update($request->all());
         return response()->json($position);
+    }
+
+    public function deleteStaffPosition($id)
+    {
+        $position = StaffPosition::findOrFail($id);
+        $position->delete();
+
+        return response()->json([
+            'message' => 'Staff position deleted successfully.'
+        ], 200);
     }
 
    
