@@ -971,7 +971,7 @@ class EmployeeController extends Controller
      * @bodyParam period_end date required Period end date. Example: 2024-12-31
      * @bodyParam base_salary numeric required Base salary amount. Example: 720000
      * @bodyParam gross_pay numeric required Gross pay amount. Example: 960000
-     * @bodyParam payee numeric required PAYEE (tax) amount. Example: 190000
+     * @bodyParam payee numeric PAYEE (tax) amount. Example: 190000
      * @bodyParam nssf numeric NSSF amount. Example: 48000
      * @bodyParam bonuses numeric Bonuses amount. Example: 0
      * @bodyParam deductions numeric Deductions amount. Example: 0
@@ -1000,7 +1000,7 @@ class EmployeeController extends Controller
             'period_end' => 'required|date|after:period_start',
             'base_salary' => 'required|numeric|min:0',
             'gross_pay' => 'required|numeric|min:0',
-            'payee' => 'required|numeric|min:0',
+            'payee' => 'nullable|numeric|min:0',
             'nssf' => 'nullable|numeric|min:0',
             'bonuses' => 'nullable|numeric|min:0',
             'deductions' => 'nullable|numeric|min:0',
@@ -1016,7 +1016,7 @@ class EmployeeController extends Controller
             'period_end' => $request->period_end,
             'base_salary' => $request->base_salary,
             'gross_pay' => $request->gross_pay,
-            'payee' => $request->payee,
+            'payee' => $request->payee ?? 0,
             'nssf' => $request->nssf ?? 0,
             'bonuses' => $request->bonuses ?? 0,
             'deductions' => $request->deductions ?? 0,
@@ -1067,7 +1067,7 @@ class EmployeeController extends Controller
             'period_end' => 'sometimes|required|date',
             'base_salary' => 'sometimes|required|numeric|min:0',
             'gross_pay' => 'sometimes|required|numeric|min:0',
-            'payee' => 'sometimes|required|numeric|min:0',
+            'payee' => 'nullable|numeric|min:0',
             'nssf' => 'nullable|numeric|min:0',
             'bonuses' => 'nullable|numeric|min:0',
             'deductions' => 'nullable|numeric|min:0',
