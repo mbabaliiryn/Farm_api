@@ -27,4 +27,19 @@ class Staff extends Model
     {
         return $this->hasMany(StaffAdvance::class);
     }
+
+    public function allowancePayments()
+    {
+        return $this->hasMany(AllowancePayment::class);
+    }
+
+    public function salaryAdvancePayments()
+    {
+        return $this->hasMany(SalaryAdvancePayment::class);
+    }
+
+    public function salaryPayments()
+    {
+        return $this->hasMany(SalaryPayment::class);
+    }
 }

@@ -97,6 +97,31 @@ Route::middleware('auth:sanctum')->group(function () {
     // Staff Payroll
     Route::post('/staff-payroll/process', [EmployeeController::class, 'processStaffPayroll']);
 
+    // Allowance Payments
+    Route::get('/allowance-payments', [EmployeeController::class, 'allowancePayments']);
+    Route::post('/allowance-payments', [EmployeeController::class, 'createAllowancePayment']);
+    Route::put('/allowance-payments/{id}', [EmployeeController::class, 'updateAllowancePayment']);
+    Route::delete('/allowance-payments/{id}', [EmployeeController::class, 'deleteAllowancePayment']);
+
+    // Salary Advance Payments
+    Route::get('/salary-advance-payments', [EmployeeController::class, 'salaryAdvancePayments']);
+    Route::post('/salary-advance-payments', [EmployeeController::class, 'createSalaryAdvancePayment']);
+    Route::put('/salary-advance-payments/{id}', [EmployeeController::class, 'updateSalaryAdvancePayment']);
+    Route::delete('/salary-advance-payments/{id}', [EmployeeController::class, 'deleteSalaryAdvancePayment']);
+
+    // Salary Payments
+    Route::get('/salary-payments', [EmployeeController::class, 'salaryPayments']);
+    Route::post('/salary-payments', [EmployeeController::class, 'createSalaryPayment']);
+    Route::put('/salary-payments/{id}', [EmployeeController::class, 'updateSalaryPayment']);
+    Route::delete('/salary-payments/{id}', [EmployeeController::class, 'deleteSalaryPayment']);
+    Route::delete('/salary-payments/batch/{batchId}', [EmployeeController::class, 'deleteSalaryPaymentBatch']);
+
+    // Payroll Management
+    Route::get('/payrolls', [EmployeeController::class, 'payrolls']);
+    Route::post('/payrolls', [EmployeeController::class, 'createPayroll']);
+    Route::put('/payrolls/{id}', [EmployeeController::class, 'updatePayroll']);
+    Route::delete('/payrolls/{id}', [EmployeeController::class, 'deletePayroll']);
+
     // Reports
     Route::get('/reports/{reportName}', [ReportController::class, 'generate']);
 

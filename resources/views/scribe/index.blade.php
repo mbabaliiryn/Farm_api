@@ -66,6 +66,25 @@
                     <a href="#authenticating-requests">Authenticating requests</a>
                 </li>
                             </ul>
+                    <ul id="tocify-header-allowance-payments" class="tocify-header">
+                <li class="tocify-item level-1" data-unique="allowance-payments">
+                    <a href="#allowance-payments">Allowance Payments</a>
+                </li>
+                                    <ul id="tocify-subheader-allowance-payments" class="tocify-subheader">
+                                                    <li class="tocify-item level-2" data-unique="allowance-payments-GETapi-allowance-payments">
+                                <a href="#allowance-payments-GETapi-allowance-payments">Get allowance payments</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="allowance-payments-POSTapi-allowance-payments">
+                                <a href="#allowance-payments-POSTapi-allowance-payments">Create allowance payment</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="allowance-payments-PUTapi-allowance-payments--id-">
+                                <a href="#allowance-payments-PUTapi-allowance-payments--id-">Update allowance payment</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="allowance-payments-DELETEapi-allowance-payments--id-">
+                                <a href="#allowance-payments-DELETEapi-allowance-payments--id-">Delete allowance payment</a>
+                            </li>
+                                                                        </ul>
+                            </ul>
                     <ul id="tocify-header-authentication" class="tocify-header">
                 <li class="tocify-item level-1" data-unique="authentication">
                     <a href="#authentication">Authentication</a>
@@ -105,6 +124,39 @@
                             </li>
                                                                                 <li class="tocify-item level-2" data-unique="endpoints-POSTapi-locations-assign">
                                 <a href="#endpoints-POSTapi-locations-assign">POST api/locations/assign</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="endpoints-GETapi-staff">
+                                <a href="#endpoints-GETapi-staff">GET api/staff</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="endpoints-POSTapi-staff">
+                                <a href="#endpoints-POSTapi-staff">POST api/staff</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="endpoints-PUTapi-staff--id-">
+                                <a href="#endpoints-PUTapi-staff--id-">PUT api/staff/{id}</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="endpoints-GETapi-staff-positions">
+                                <a href="#endpoints-GETapi-staff-positions">GET api/staff-positions</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="endpoints-POSTapi-staff-positions">
+                                <a href="#endpoints-POSTapi-staff-positions">POST api/staff-positions</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="endpoints-PUTapi-staff-positions--id-">
+                                <a href="#endpoints-PUTapi-staff-positions--id-">PUT api/staff-positions/{id}</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="endpoints-GETapi-staff-salaries">
+                                <a href="#endpoints-GETapi-staff-salaries">GET api/staff-salaries</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="endpoints-POSTapi-staff-salaries">
+                                <a href="#endpoints-POSTapi-staff-salaries">POST api/staff-salaries</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="endpoints-GETapi-staff-advances">
+                                <a href="#endpoints-GETapi-staff-advances">GET api/staff-advances</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="endpoints-POSTapi-staff-advances">
+                                <a href="#endpoints-POSTapi-staff-advances">POST api/staff-advances</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="endpoints-POSTapi-staff-payroll-process">
+                                <a href="#endpoints-POSTapi-staff-payroll-process">POST api/staff-payroll/process</a>
                             </li>
                                                                                 <li class="tocify-item level-2" data-unique="endpoints-GETapi-settings">
                                 <a href="#endpoints-GETapi-settings">GET api/settings</a>
@@ -215,6 +267,25 @@
                             </li>
                                                                         </ul>
                             </ul>
+                    <ul id="tocify-header-payroll-management" class="tocify-header">
+                <li class="tocify-item level-1" data-unique="payroll-management">
+                    <a href="#payroll-management">Payroll Management</a>
+                </li>
+                                    <ul id="tocify-subheader-payroll-management" class="tocify-subheader">
+                                                    <li class="tocify-item level-2" data-unique="payroll-management-GETapi-payrolls">
+                                <a href="#payroll-management-GETapi-payrolls">Get payroll records</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="payroll-management-POSTapi-payrolls">
+                                <a href="#payroll-management-POSTapi-payrolls">Create payroll record</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="payroll-management-PUTapi-payrolls--id-">
+                                <a href="#payroll-management-PUTapi-payrolls--id-">Update payroll record</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="payroll-management-DELETEapi-payrolls--id-">
+                                <a href="#payroll-management-DELETEapi-payrolls--id-">Delete payroll record</a>
+                            </li>
+                                                                        </ul>
+                            </ul>
                     <ul id="tocify-header-reports" class="tocify-header">
                 <li class="tocify-item level-1" data-unique="reports">
                     <a href="#reports">Reports</a>
@@ -225,43 +296,44 @@
                             </li>
                                                                         </ul>
                             </ul>
-                    <ul id="tocify-header-staff-management" class="tocify-header">
-                <li class="tocify-item level-1" data-unique="staff-management">
-                    <a href="#staff-management">Staff Management</a>
+                    <ul id="tocify-header-salary-advance-payments" class="tocify-header">
+                <li class="tocify-item level-1" data-unique="salary-advance-payments">
+                    <a href="#salary-advance-payments">Salary Advance Payments</a>
                 </li>
-                                    <ul id="tocify-subheader-staff-management" class="tocify-subheader">
-                                                    <li class="tocify-item level-2" data-unique="staff-management-GETapi-staff">
-                                <a href="#staff-management-GETapi-staff">List staff members</a>
+                                    <ul id="tocify-subheader-salary-advance-payments" class="tocify-subheader">
+                                                    <li class="tocify-item level-2" data-unique="salary-advance-payments-GETapi-salary-advance-payments">
+                                <a href="#salary-advance-payments-GETapi-salary-advance-payments">Get salary advance payments</a>
                             </li>
-                                                                                <li class="tocify-item level-2" data-unique="staff-management-POSTapi-staff">
-                                <a href="#staff-management-POSTapi-staff">Add staff member</a>
+                                                                                <li class="tocify-item level-2" data-unique="salary-advance-payments-POSTapi-salary-advance-payments">
+                                <a href="#salary-advance-payments-POSTapi-salary-advance-payments">Create salary advance payment</a>
                             </li>
-                                                                                <li class="tocify-item level-2" data-unique="staff-management-PUTapi-staff--id-">
-                                <a href="#staff-management-PUTapi-staff--id-">Update staff member</a>
+                                                                                <li class="tocify-item level-2" data-unique="salary-advance-payments-PUTapi-salary-advance-payments--id-">
+                                <a href="#salary-advance-payments-PUTapi-salary-advance-payments--id-">Update salary advance payment</a>
                             </li>
-                                                                                <li class="tocify-item level-2" data-unique="staff-management-GETapi-staff-positions">
-                                <a href="#staff-management-GETapi-staff-positions">List staff positions</a>
+                                                                                <li class="tocify-item level-2" data-unique="salary-advance-payments-DELETEapi-salary-advance-payments--id-">
+                                <a href="#salary-advance-payments-DELETEapi-salary-advance-payments--id-">Delete salary advance payment</a>
                             </li>
-                                                                                <li class="tocify-item level-2" data-unique="staff-management-POSTapi-staff-positions">
-                                <a href="#staff-management-POSTapi-staff-positions">Create staff position</a>
+                                                                        </ul>
+                            </ul>
+                    <ul id="tocify-header-salary-payments" class="tocify-header">
+                <li class="tocify-item level-1" data-unique="salary-payments">
+                    <a href="#salary-payments">Salary Payments</a>
+                </li>
+                                    <ul id="tocify-subheader-salary-payments" class="tocify-subheader">
+                                                    <li class="tocify-item level-2" data-unique="salary-payments-GETapi-salary-payments">
+                                <a href="#salary-payments-GETapi-salary-payments">Get salary payments</a>
                             </li>
-                                                                                <li class="tocify-item level-2" data-unique="staff-management-PUTapi-staff-positions--id-">
-                                <a href="#staff-management-PUTapi-staff-positions--id-">Update staff position</a>
+                                                                                <li class="tocify-item level-2" data-unique="salary-payments-POSTapi-salary-payments">
+                                <a href="#salary-payments-POSTapi-salary-payments">Create salary payment</a>
                             </li>
-                                                                                <li class="tocify-item level-2" data-unique="staff-management-GETapi-staff-salaries">
-                                <a href="#staff-management-GETapi-staff-salaries">Get staff salaries</a>
+                                                                                <li class="tocify-item level-2" data-unique="salary-payments-PUTapi-salary-payments--id-">
+                                <a href="#salary-payments-PUTapi-salary-payments--id-">Update salary payment</a>
                             </li>
-                                                                                <li class="tocify-item level-2" data-unique="staff-management-POSTapi-staff-salaries">
-                                <a href="#staff-management-POSTapi-staff-salaries">Create staff salary</a>
+                                                                                <li class="tocify-item level-2" data-unique="salary-payments-DELETEapi-salary-payments--id-">
+                                <a href="#salary-payments-DELETEapi-salary-payments--id-">Delete salary payment</a>
                             </li>
-                                                                                <li class="tocify-item level-2" data-unique="staff-management-GETapi-staff-advances">
-                                <a href="#staff-management-GETapi-staff-advances">Get staff advances</a>
-                            </li>
-                                                                                <li class="tocify-item level-2" data-unique="staff-management-POSTapi-staff-advances">
-                                <a href="#staff-management-POSTapi-staff-advances">Create staff advance</a>
-                            </li>
-                                                                                <li class="tocify-item level-2" data-unique="staff-management-POSTapi-staff-payroll-process">
-                                <a href="#staff-management-POSTapi-staff-payroll-process">Process staff payroll</a>
+                                                                                <li class="tocify-item level-2" data-unique="salary-payments-DELETEapi-salary-payments-batch--batchId-">
+                                <a href="#salary-payments-DELETEapi-salary-payments-batch--batchId-">Delete salary payment batch</a>
                             </li>
                                                                         </ul>
                             </ul>
@@ -293,7 +365,7 @@
     </ul>
 
     <ul class="toc-footer" id="last-updated">
-        <li>Last updated: October 11, 2025</li>
+        <li>Last updated: October 18, 2025</li>
     </ul>
 </div>
 
@@ -312,7 +384,715 @@ You can switch the language used with the tabs at the top right (or from the nav
         <h1 id="authenticating-requests">Authenticating requests</h1>
 <p>This API is not authenticated.</p>
 
-        <h1 id="authentication">Authentication</h1>
+        <h1 id="allowance-payments">Allowance Payments</h1>
+
+    
+
+                                <h2 id="allowance-payments-GETapi-allowance-payments">Get allowance payments</h2>
+
+<p>
+</p>
+
+<p>Retrieve a list of all allowance payments with optional filtering.</p>
+
+<span id="example-requests-GETapi-allowance-payments">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request GET \
+    --get "http://localhost/api/allowance-payments?staff_id=1&amp;month_year=2025-10&amp;payment_method=Bank+Transfer" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json"</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost/api/allowance-payments"
+);
+
+const params = {
+    "staff_id": "1",
+    "month_year": "2025-10",
+    "payment_method": "Bank Transfer",
+};
+Object.keys(params)
+    .forEach(key =&gt; url.searchParams.append(key, params[key]));
+
+const headers = {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+fetch(url, {
+    method: "GET",
+    headers,
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-GETapi-allowance-payments">
+            <blockquote>
+            <p>Example response (200):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;data&quot;: [
+        {
+            &quot;id&quot;: 1,
+            &quot;staff_id&quot;: 1,
+            &quot;staff_name&quot;: &quot;John Doe&quot;,
+            &quot;amount_disbursed&quot;: &quot;5000.00&quot;,
+            &quot;month_year&quot;: &quot;2025-10&quot;,
+            &quot;disbursed_on&quot;: &quot;2025-10-18&quot;,
+            &quot;payment_method&quot;: &quot;Bank Transfer&quot;,
+            &quot;created_at&quot;: &quot;2025-10-18 10:30:00&quot;
+        }
+    ]
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-allowance-payments" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-GETapi-allowance-payments"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-allowance-payments"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-GETapi-allowance-payments" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-GETapi-allowance-payments">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-GETapi-allowance-payments" data-method="GET"
+      data-path="api/allowance-payments"
+      data-authed="0"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-allowance-payments', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-allowance-payments"
+                    onclick="tryItOut('GETapi-allowance-payments');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-allowance-payments"
+                    onclick="cancelTryOut('GETapi-allowance-payments');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-allowance-payments"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/allowance-payments</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="GETapi-allowance-payments"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="GETapi-allowance-payments"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                            <h4 class="fancy-heading-panel"><b>Query Parameters</b></h4>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>staff_id</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="staff_id"                data-endpoint="GETapi-allowance-payments"
+               value="1"
+               data-component="query">
+    <br>
+<p>Filter by staff ID. Example: <code>1</code></p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>month_year</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="text" style="display: none"
+                              name="month_year"                data-endpoint="GETapi-allowance-payments"
+               value="2025-10"
+               data-component="query">
+    <br>
+<p>Filter by month and year. Example: <code>2025-10</code></p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>payment_method</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="text" style="display: none"
+                              name="payment_method"                data-endpoint="GETapi-allowance-payments"
+               value="Bank Transfer"
+               data-component="query">
+    <br>
+<p>Filter by payment method. Example: <code>Bank Transfer</code></p>
+            </div>
+                </form>
+
+                    <h2 id="allowance-payments-POSTapi-allowance-payments">Create allowance payment</h2>
+
+<p>
+</p>
+
+<p>Create a new allowance payment record.</p>
+
+<span id="example-requests-POSTapi-allowance-payments">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request POST \
+    "http://localhost/api/allowance-payments" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json" \
+    --data "{
+    \"staff_id\": 1,
+    \"amount_disbursed\": \"5000.00\",
+    \"month_year\": \"2025-10\",
+    \"disbursed_on\": \"2025-10-18\",
+    \"payment_method\": \"Bank Transfer\"
+}"
+</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost/api/allowance-payments"
+);
+
+const headers = {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+let body = {
+    "staff_id": 1,
+    "amount_disbursed": "5000.00",
+    "month_year": "2025-10",
+    "disbursed_on": "2025-10-18",
+    "payment_method": "Bank Transfer"
+};
+
+fetch(url, {
+    method: "POST",
+    headers,
+    body: JSON.stringify(body),
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-POSTapi-allowance-payments">
+            <blockquote>
+            <p>Example response (201):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;Allowance payment created successfully&quot;,
+    &quot;data&quot;: {
+        &quot;id&quot;: 1,
+        &quot;staff_id&quot;: 1,
+        &quot;amount_disbursed&quot;: &quot;5000.00&quot;,
+        &quot;month_year&quot;: &quot;2025-10&quot;,
+        &quot;disbursed_on&quot;: &quot;2025-10-18&quot;,
+        &quot;payment_method&quot;: &quot;Bank Transfer&quot;
+    }
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-POSTapi-allowance-payments" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-POSTapi-allowance-payments"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-POSTapi-allowance-payments"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-POSTapi-allowance-payments" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-POSTapi-allowance-payments">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-POSTapi-allowance-payments" data-method="POST"
+      data-path="api/allowance-payments"
+      data-authed="0"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('POSTapi-allowance-payments', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-POSTapi-allowance-payments"
+                    onclick="tryItOut('POSTapi-allowance-payments');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-POSTapi-allowance-payments"
+                    onclick="cancelTryOut('POSTapi-allowance-payments');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-POSTapi-allowance-payments"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-black">POST</small>
+            <b><code>api/allowance-payments</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="POSTapi-allowance-payments"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="POSTapi-allowance-payments"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>staff_id</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="staff_id"                data-endpoint="POSTapi-allowance-payments"
+               value="1"
+               data-component="body">
+    <br>
+<p>The staff ID. Example: <code>1</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>amount_disbursed</code></b>&nbsp;&nbsp;
+<small>numeric</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="amount_disbursed"                data-endpoint="POSTapi-allowance-payments"
+               value="5000.00"
+               data-component="body">
+    <br>
+<p>The amount disbursed. Example: <code>5000.00</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>month_year</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="month_year"                data-endpoint="POSTapi-allowance-payments"
+               value="2025-10"
+               data-component="body">
+    <br>
+<p>Month and year. Example: <code>2025-10</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>disbursed_on</code></b>&nbsp;&nbsp;
+<small>date</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="disbursed_on"                data-endpoint="POSTapi-allowance-payments"
+               value="2025-10-18"
+               data-component="body">
+    <br>
+<p>Date of disbursement. Example: <code>2025-10-18</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>payment_method</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="payment_method"                data-endpoint="POSTapi-allowance-payments"
+               value="Bank Transfer"
+               data-component="body">
+    <br>
+<p>Payment method. Example: <code>Bank Transfer</code></p>
+        </div>
+        </form>
+
+                    <h2 id="allowance-payments-PUTapi-allowance-payments--id-">Update allowance payment</h2>
+
+<p>
+</p>
+
+<p>Update an existing allowance payment record.</p>
+
+<span id="example-requests-PUTapi-allowance-payments--id-">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request PUT \
+    "http://localhost/api/allowance-payments/1" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json" \
+    --data "{
+    \"staff_id\": 1,
+    \"amount_disbursed\": \"5500.00\",
+    \"month_year\": \"2025-10\",
+    \"disbursed_on\": \"2025-10-18\",
+    \"payment_method\": \"Cash\"
+}"
+</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost/api/allowance-payments/1"
+);
+
+const headers = {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+let body = {
+    "staff_id": 1,
+    "amount_disbursed": "5500.00",
+    "month_year": "2025-10",
+    "disbursed_on": "2025-10-18",
+    "payment_method": "Cash"
+};
+
+fetch(url, {
+    method: "PUT",
+    headers,
+    body: JSON.stringify(body),
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-PUTapi-allowance-payments--id-">
+            <blockquote>
+            <p>Example response (200):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;Allowance payment updated successfully&quot;,
+    &quot;data&quot;: {
+        &quot;id&quot;: 1,
+        &quot;staff_id&quot;: 1,
+        &quot;amount_disbursed&quot;: &quot;5500.00&quot;
+    }
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-PUTapi-allowance-payments--id-" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-PUTapi-allowance-payments--id-"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-PUTapi-allowance-payments--id-"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-PUTapi-allowance-payments--id-" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-PUTapi-allowance-payments--id-">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-PUTapi-allowance-payments--id-" data-method="PUT"
+      data-path="api/allowance-payments/{id}"
+      data-authed="0"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('PUTapi-allowance-payments--id-', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-PUTapi-allowance-payments--id-"
+                    onclick="tryItOut('PUTapi-allowance-payments--id-');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-PUTapi-allowance-payments--id-"
+                    onclick="cancelTryOut('PUTapi-allowance-payments--id-');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-PUTapi-allowance-payments--id-"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-darkblue">PUT</small>
+            <b><code>api/allowance-payments/{id}</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="PUTapi-allowance-payments--id-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="PUTapi-allowance-payments--id-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>id</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="id"                data-endpoint="PUTapi-allowance-payments--id-"
+               value="1"
+               data-component="url">
+    <br>
+<p>The allowance payment ID. Example: <code>1</code></p>
+            </div>
+                            <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>staff_id</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="staff_id"                data-endpoint="PUTapi-allowance-payments--id-"
+               value="1"
+               data-component="body">
+    <br>
+<p>The staff ID. Example: <code>1</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>amount_disbursed</code></b>&nbsp;&nbsp;
+<small>numeric</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="text" style="display: none"
+                              name="amount_disbursed"                data-endpoint="PUTapi-allowance-payments--id-"
+               value="5500.00"
+               data-component="body">
+    <br>
+<p>The amount disbursed. Example: <code>5500.00</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>month_year</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="text" style="display: none"
+                              name="month_year"                data-endpoint="PUTapi-allowance-payments--id-"
+               value="2025-10"
+               data-component="body">
+    <br>
+<p>Month and year. Example: <code>2025-10</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>disbursed_on</code></b>&nbsp;&nbsp;
+<small>date</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="text" style="display: none"
+                              name="disbursed_on"                data-endpoint="PUTapi-allowance-payments--id-"
+               value="2025-10-18"
+               data-component="body">
+    <br>
+<p>Date of disbursement. Example: <code>2025-10-18</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>payment_method</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="text" style="display: none"
+                              name="payment_method"                data-endpoint="PUTapi-allowance-payments--id-"
+               value="Cash"
+               data-component="body">
+    <br>
+<p>Payment method. Example: <code>Cash</code></p>
+        </div>
+        </form>
+
+                    <h2 id="allowance-payments-DELETEapi-allowance-payments--id-">Delete allowance payment</h2>
+
+<p>
+</p>
+
+<p>Delete an allowance payment record.</p>
+
+<span id="example-requests-DELETEapi-allowance-payments--id-">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request DELETE \
+    "http://localhost/api/allowance-payments/1" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json"</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost/api/allowance-payments/1"
+);
+
+const headers = {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+fetch(url, {
+    method: "DELETE",
+    headers,
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-DELETEapi-allowance-payments--id-">
+            <blockquote>
+            <p>Example response (200):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;Allowance payment deleted successfully&quot;
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-DELETEapi-allowance-payments--id-" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-DELETEapi-allowance-payments--id-"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-DELETEapi-allowance-payments--id-"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-DELETEapi-allowance-payments--id-" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-DELETEapi-allowance-payments--id-">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-DELETEapi-allowance-payments--id-" data-method="DELETE"
+      data-path="api/allowance-payments/{id}"
+      data-authed="0"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('DELETEapi-allowance-payments--id-', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-DELETEapi-allowance-payments--id-"
+                    onclick="tryItOut('DELETEapi-allowance-payments--id-');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-DELETEapi-allowance-payments--id-"
+                    onclick="cancelTryOut('DELETEapi-allowance-payments--id-');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-DELETEapi-allowance-payments--id-"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-red">DELETE</small>
+            <b><code>api/allowance-payments/{id}</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="DELETEapi-allowance-payments--id-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="DELETEapi-allowance-payments--id-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>id</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="id"                data-endpoint="DELETEapi-allowance-payments--id-"
+               value="1"
+               data-component="url">
+    <br>
+<p>The allowance payment ID. Example: <code>1</code></p>
+            </div>
+                    </form>
+
+                <h1 id="authentication">Authentication</h1>
 
     <p>APIs for user authentication and authorization.</p>
 
@@ -1364,6 +2144,1805 @@ You can check the Dev Tools console for debugging information.</code></pre>
                data-component="body">
     <br>
 <p>The <code>id</code> of an existing record in the locations table. Example: <code>architecto</code></p>
+        </div>
+        </form>
+
+                    <h2 id="endpoints-GETapi-staff">GET api/staff</h2>
+
+<p>
+</p>
+
+
+
+<span id="example-requests-GETapi-staff">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request GET \
+    --get "http://localhost/api/staff" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json"</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost/api/staff"
+);
+
+const headers = {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+fetch(url, {
+    method: "GET",
+    headers,
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-GETapi-staff">
+            <blockquote>
+            <p>Example response (401):</p>
+        </blockquote>
+                <details class="annotation">
+            <summary style="cursor: pointer;">
+                <small onclick="textContent = parentElement.parentElement.open ? 'Show headers' : 'Hide headers'">Show headers</small>
+            </summary>
+            <pre><code class="language-http">cache-control: no-cache, private
+content-type: application/json
+access-control-allow-origin: *
+ </code></pre></details>         <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;Unauthenticated.&quot;
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-staff" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-GETapi-staff"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-staff"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-GETapi-staff" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-GETapi-staff">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-GETapi-staff" data-method="GET"
+      data-path="api/staff"
+      data-authed="0"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-staff', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-staff"
+                    onclick="tryItOut('GETapi-staff');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-staff"
+                    onclick="cancelTryOut('GETapi-staff');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-staff"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/staff</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="GETapi-staff"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="GETapi-staff"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        </form>
+
+                    <h2 id="endpoints-POSTapi-staff">POST api/staff</h2>
+
+<p>
+</p>
+
+
+
+<span id="example-requests-POSTapi-staff">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request POST \
+    "http://localhost/api/staff" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json" \
+    --data "{
+    \"first_name\": \"b\",
+    \"last_name\": \"n\",
+    \"hire_date\": \"2025-10-18T07:47:40\",
+    \"role\": \"manager\",
+    \"status\": \"inactive\"
+}"
+</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost/api/staff"
+);
+
+const headers = {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+let body = {
+    "first_name": "b",
+    "last_name": "n",
+    "hire_date": "2025-10-18T07:47:40",
+    "role": "manager",
+    "status": "inactive"
+};
+
+fetch(url, {
+    method: "POST",
+    headers,
+    body: JSON.stringify(body),
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-POSTapi-staff">
+</span>
+<span id="execution-results-POSTapi-staff" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-POSTapi-staff"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-POSTapi-staff"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-POSTapi-staff" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-POSTapi-staff">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-POSTapi-staff" data-method="POST"
+      data-path="api/staff"
+      data-authed="0"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('POSTapi-staff', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-POSTapi-staff"
+                    onclick="tryItOut('POSTapi-staff');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-POSTapi-staff"
+                    onclick="cancelTryOut('POSTapi-staff');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-POSTapi-staff"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-black">POST</small>
+            <b><code>api/staff</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="POSTapi-staff"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="POSTapi-staff"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>first_name</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="first_name"                data-endpoint="POSTapi-staff"
+               value="b"
+               data-component="body">
+    <br>
+<p>Employee details. Must not be greater than 255 characters. Example: <code>b</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>last_name</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="last_name"                data-endpoint="POSTapi-staff"
+               value="n"
+               data-component="body">
+    <br>
+<p>Must not be greater than 255 characters. Example: <code>n</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>hire_date</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="hire_date"                data-endpoint="POSTapi-staff"
+               value="2025-10-18T07:47:40"
+               data-component="body">
+    <br>
+<p>Must be a valid date. Example: <code>2025-10-18T07:47:40</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>role</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="role"                data-endpoint="POSTapi-staff"
+               value="manager"
+               data-component="body">
+    <br>
+<p>Example: <code>manager</code></p>
+Must be one of:
+<ul style="list-style-type: square;"><li><code>admin</code></li> <li><code>manager</code></li> <li><code>worker</code></li></ul>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>position_id</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="text" style="display: none"
+                              name="position_id"                data-endpoint="POSTapi-staff"
+               value=""
+               data-component="body">
+    <br>
+<p>Staff details. The <code>id</code> of an existing record in the staff_positions table.</p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>status</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="status"                data-endpoint="POSTapi-staff"
+               value="inactive"
+               data-component="body">
+    <br>
+<p>Example: <code>inactive</code></p>
+Must be one of:
+<ul style="list-style-type: square;"><li><code>active</code></li> <li><code>inactive</code></li> <li><code>suspended</code></li></ul>
+        </div>
+        </form>
+
+                    <h2 id="endpoints-PUTapi-staff--id-">PUT api/staff/{id}</h2>
+
+<p>
+</p>
+
+
+
+<span id="example-requests-PUTapi-staff--id-">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request PUT \
+    "http://localhost/api/staff/architecto" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json" \
+    --data "{
+    \"position_id\": \"architecto\",
+    \"join_date\": \"2025-10-18T07:47:40\",
+    \"status\": \"active\"
+}"
+</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost/api/staff/architecto"
+);
+
+const headers = {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+let body = {
+    "position_id": "architecto",
+    "join_date": "2025-10-18T07:47:40",
+    "status": "active"
+};
+
+fetch(url, {
+    method: "PUT",
+    headers,
+    body: JSON.stringify(body),
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-PUTapi-staff--id-">
+</span>
+<span id="execution-results-PUTapi-staff--id-" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-PUTapi-staff--id-"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-PUTapi-staff--id-"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-PUTapi-staff--id-" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-PUTapi-staff--id-">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-PUTapi-staff--id-" data-method="PUT"
+      data-path="api/staff/{id}"
+      data-authed="0"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('PUTapi-staff--id-', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-PUTapi-staff--id-"
+                    onclick="tryItOut('PUTapi-staff--id-');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-PUTapi-staff--id-"
+                    onclick="cancelTryOut('PUTapi-staff--id-');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-PUTapi-staff--id-"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-darkblue">PUT</small>
+            <b><code>api/staff/{id}</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="PUTapi-staff--id-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="PUTapi-staff--id-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>id</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="id"                data-endpoint="PUTapi-staff--id-"
+               value="architecto"
+               data-component="url">
+    <br>
+<p>The ID of the staff. Example: <code>architecto</code></p>
+            </div>
+                            <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>position_id</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="position_id"                data-endpoint="PUTapi-staff--id-"
+               value="architecto"
+               data-component="body">
+    <br>
+<p>The <code>id</code> of an existing record in the staff_positions table. Example: <code>architecto</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>join_date</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="join_date"                data-endpoint="PUTapi-staff--id-"
+               value="2025-10-18T07:47:40"
+               data-component="body">
+    <br>
+<p>Must be a valid date. Example: <code>2025-10-18T07:47:40</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>status</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="status"                data-endpoint="PUTapi-staff--id-"
+               value="active"
+               data-component="body">
+    <br>
+<p>Example: <code>active</code></p>
+Must be one of:
+<ul style="list-style-type: square;"><li><code>active</code></li> <li><code>inactive</code></li> <li><code>suspended</code></li></ul>
+        </div>
+        </form>
+
+                    <h2 id="endpoints-GETapi-staff-positions">GET api/staff-positions</h2>
+
+<p>
+</p>
+
+
+
+<span id="example-requests-GETapi-staff-positions">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request GET \
+    --get "http://localhost/api/staff-positions" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json"</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost/api/staff-positions"
+);
+
+const headers = {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+fetch(url, {
+    method: "GET",
+    headers,
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-GETapi-staff-positions">
+            <blockquote>
+            <p>Example response (401):</p>
+        </blockquote>
+                <details class="annotation">
+            <summary style="cursor: pointer;">
+                <small onclick="textContent = parentElement.parentElement.open ? 'Show headers' : 'Hide headers'">Show headers</small>
+            </summary>
+            <pre><code class="language-http">cache-control: no-cache, private
+content-type: application/json
+access-control-allow-origin: *
+ </code></pre></details>         <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;Unauthenticated.&quot;
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-staff-positions" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-GETapi-staff-positions"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-staff-positions"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-GETapi-staff-positions" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-GETapi-staff-positions">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-GETapi-staff-positions" data-method="GET"
+      data-path="api/staff-positions"
+      data-authed="0"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-staff-positions', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-staff-positions"
+                    onclick="tryItOut('GETapi-staff-positions');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-staff-positions"
+                    onclick="cancelTryOut('GETapi-staff-positions');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-staff-positions"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/staff-positions</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="GETapi-staff-positions"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="GETapi-staff-positions"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        </form>
+
+                    <h2 id="endpoints-POSTapi-staff-positions">POST api/staff-positions</h2>
+
+<p>
+</p>
+
+
+
+<span id="example-requests-POSTapi-staff-positions">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request POST \
+    "http://localhost/api/staff-positions" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json" \
+    --data "{
+    \"title\": \"b\",
+    \"department\": \"n\",
+    \"description\": \"Eius et animi quos velit et.\",
+    \"base_salary\": 4326.41688,
+    \"status\": \"inactive\"
+}"
+</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost/api/staff-positions"
+);
+
+const headers = {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+let body = {
+    "title": "b",
+    "department": "n",
+    "description": "Eius et animi quos velit et.",
+    "base_salary": 4326.41688,
+    "status": "inactive"
+};
+
+fetch(url, {
+    method: "POST",
+    headers,
+    body: JSON.stringify(body),
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-POSTapi-staff-positions">
+</span>
+<span id="execution-results-POSTapi-staff-positions" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-POSTapi-staff-positions"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-POSTapi-staff-positions"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-POSTapi-staff-positions" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-POSTapi-staff-positions">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-POSTapi-staff-positions" data-method="POST"
+      data-path="api/staff-positions"
+      data-authed="0"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('POSTapi-staff-positions', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-POSTapi-staff-positions"
+                    onclick="tryItOut('POSTapi-staff-positions');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-POSTapi-staff-positions"
+                    onclick="cancelTryOut('POSTapi-staff-positions');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-POSTapi-staff-positions"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-black">POST</small>
+            <b><code>api/staff-positions</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="POSTapi-staff-positions"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="POSTapi-staff-positions"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>title</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="title"                data-endpoint="POSTapi-staff-positions"
+               value="b"
+               data-component="body">
+    <br>
+<p>Must not be greater than 255 characters. Example: <code>b</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>department</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="department"                data-endpoint="POSTapi-staff-positions"
+               value="n"
+               data-component="body">
+    <br>
+<p>Must not be greater than 255 characters. Example: <code>n</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>description</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="text" style="display: none"
+                              name="description"                data-endpoint="POSTapi-staff-positions"
+               value="Eius et animi quos velit et."
+               data-component="body">
+    <br>
+<p>Example: <code>Eius et animi quos velit et.</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>base_salary</code></b>&nbsp;&nbsp;
+<small>number</small>&nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="base_salary"                data-endpoint="POSTapi-staff-positions"
+               value="4326.41688"
+               data-component="body">
+    <br>
+<p>Example: <code>4326.41688</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>status</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="status"                data-endpoint="POSTapi-staff-positions"
+               value="inactive"
+               data-component="body">
+    <br>
+<p>Example: <code>inactive</code></p>
+Must be one of:
+<ul style="list-style-type: square;"><li><code>active</code></li> <li><code>inactive</code></li></ul>
+        </div>
+        </form>
+
+                    <h2 id="endpoints-PUTapi-staff-positions--id-">PUT api/staff-positions/{id}</h2>
+
+<p>
+</p>
+
+
+
+<span id="example-requests-PUTapi-staff-positions--id-">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request PUT \
+    "http://localhost/api/staff-positions/architecto" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json" \
+    --data "{
+    \"title\": \"b\",
+    \"department\": \"n\",
+    \"description\": \"Eius et animi quos velit et.\",
+    \"base_salary\": 4326.41688,
+    \"status\": \"inactive\"
+}"
+</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost/api/staff-positions/architecto"
+);
+
+const headers = {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+let body = {
+    "title": "b",
+    "department": "n",
+    "description": "Eius et animi quos velit et.",
+    "base_salary": 4326.41688,
+    "status": "inactive"
+};
+
+fetch(url, {
+    method: "PUT",
+    headers,
+    body: JSON.stringify(body),
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-PUTapi-staff-positions--id-">
+</span>
+<span id="execution-results-PUTapi-staff-positions--id-" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-PUTapi-staff-positions--id-"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-PUTapi-staff-positions--id-"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-PUTapi-staff-positions--id-" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-PUTapi-staff-positions--id-">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-PUTapi-staff-positions--id-" data-method="PUT"
+      data-path="api/staff-positions/{id}"
+      data-authed="0"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('PUTapi-staff-positions--id-', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-PUTapi-staff-positions--id-"
+                    onclick="tryItOut('PUTapi-staff-positions--id-');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-PUTapi-staff-positions--id-"
+                    onclick="cancelTryOut('PUTapi-staff-positions--id-');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-PUTapi-staff-positions--id-"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-darkblue">PUT</small>
+            <b><code>api/staff-positions/{id}</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="PUTapi-staff-positions--id-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="PUTapi-staff-positions--id-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>id</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="id"                data-endpoint="PUTapi-staff-positions--id-"
+               value="architecto"
+               data-component="url">
+    <br>
+<p>The ID of the staff position. Example: <code>architecto</code></p>
+            </div>
+                            <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>title</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="title"                data-endpoint="PUTapi-staff-positions--id-"
+               value="b"
+               data-component="body">
+    <br>
+<p>Must not be greater than 255 characters. Example: <code>b</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>department</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="department"                data-endpoint="PUTapi-staff-positions--id-"
+               value="n"
+               data-component="body">
+    <br>
+<p>Must not be greater than 255 characters. Example: <code>n</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>description</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="text" style="display: none"
+                              name="description"                data-endpoint="PUTapi-staff-positions--id-"
+               value="Eius et animi quos velit et."
+               data-component="body">
+    <br>
+<p>Example: <code>Eius et animi quos velit et.</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>base_salary</code></b>&nbsp;&nbsp;
+<small>number</small>&nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="base_salary"                data-endpoint="PUTapi-staff-positions--id-"
+               value="4326.41688"
+               data-component="body">
+    <br>
+<p>Example: <code>4326.41688</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>status</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="status"                data-endpoint="PUTapi-staff-positions--id-"
+               value="inactive"
+               data-component="body">
+    <br>
+<p>Example: <code>inactive</code></p>
+Must be one of:
+<ul style="list-style-type: square;"><li><code>active</code></li> <li><code>inactive</code></li></ul>
+        </div>
+        </form>
+
+                    <h2 id="endpoints-GETapi-staff-salaries">GET api/staff-salaries</h2>
+
+<p>
+</p>
+
+
+
+<span id="example-requests-GETapi-staff-salaries">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request GET \
+    --get "http://localhost/api/staff-salaries" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json"</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost/api/staff-salaries"
+);
+
+const headers = {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+fetch(url, {
+    method: "GET",
+    headers,
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-GETapi-staff-salaries">
+            <blockquote>
+            <p>Example response (401):</p>
+        </blockquote>
+                <details class="annotation">
+            <summary style="cursor: pointer;">
+                <small onclick="textContent = parentElement.parentElement.open ? 'Show headers' : 'Hide headers'">Show headers</small>
+            </summary>
+            <pre><code class="language-http">cache-control: no-cache, private
+content-type: application/json
+access-control-allow-origin: *
+ </code></pre></details>         <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;Unauthenticated.&quot;
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-staff-salaries" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-GETapi-staff-salaries"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-staff-salaries"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-GETapi-staff-salaries" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-GETapi-staff-salaries">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-GETapi-staff-salaries" data-method="GET"
+      data-path="api/staff-salaries"
+      data-authed="0"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-staff-salaries', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-staff-salaries"
+                    onclick="tryItOut('GETapi-staff-salaries');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-staff-salaries"
+                    onclick="cancelTryOut('GETapi-staff-salaries');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-staff-salaries"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/staff-salaries</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="GETapi-staff-salaries"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="GETapi-staff-salaries"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        </form>
+
+                    <h2 id="endpoints-POSTapi-staff-salaries">POST api/staff-salaries</h2>
+
+<p>
+</p>
+
+
+
+<span id="example-requests-POSTapi-staff-salaries">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request POST \
+    "http://localhost/api/staff-salaries" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json" \
+    --data "{
+    \"staff_id\": \"architecto\",
+    \"basic_salary\": 4326.41688,
+    \"allowances\": 4326.41688,
+    \"deductions\": 4326.41688,
+    \"net_salary\": 4326.41688,
+    \"month\": \"2025-10\",
+    \"status\": \"pending\"
+}"
+</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost/api/staff-salaries"
+);
+
+const headers = {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+let body = {
+    "staff_id": "architecto",
+    "basic_salary": 4326.41688,
+    "allowances": 4326.41688,
+    "deductions": 4326.41688,
+    "net_salary": 4326.41688,
+    "month": "2025-10",
+    "status": "pending"
+};
+
+fetch(url, {
+    method: "POST",
+    headers,
+    body: JSON.stringify(body),
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-POSTapi-staff-salaries">
+</span>
+<span id="execution-results-POSTapi-staff-salaries" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-POSTapi-staff-salaries"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-POSTapi-staff-salaries"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-POSTapi-staff-salaries" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-POSTapi-staff-salaries">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-POSTapi-staff-salaries" data-method="POST"
+      data-path="api/staff-salaries"
+      data-authed="0"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('POSTapi-staff-salaries', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-POSTapi-staff-salaries"
+                    onclick="tryItOut('POSTapi-staff-salaries');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-POSTapi-staff-salaries"
+                    onclick="cancelTryOut('POSTapi-staff-salaries');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-POSTapi-staff-salaries"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-black">POST</small>
+            <b><code>api/staff-salaries</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="POSTapi-staff-salaries"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="POSTapi-staff-salaries"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>staff_id</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="staff_id"                data-endpoint="POSTapi-staff-salaries"
+               value="architecto"
+               data-component="body">
+    <br>
+<p>The <code>id</code> of an existing record in the staff table. Example: <code>architecto</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>basic_salary</code></b>&nbsp;&nbsp;
+<small>number</small>&nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="basic_salary"                data-endpoint="POSTapi-staff-salaries"
+               value="4326.41688"
+               data-component="body">
+    <br>
+<p>Example: <code>4326.41688</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>allowances</code></b>&nbsp;&nbsp;
+<small>number</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="allowances"                data-endpoint="POSTapi-staff-salaries"
+               value="4326.41688"
+               data-component="body">
+    <br>
+<p>Example: <code>4326.41688</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>deductions</code></b>&nbsp;&nbsp;
+<small>number</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="deductions"                data-endpoint="POSTapi-staff-salaries"
+               value="4326.41688"
+               data-component="body">
+    <br>
+<p>Example: <code>4326.41688</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>net_salary</code></b>&nbsp;&nbsp;
+<small>number</small>&nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="net_salary"                data-endpoint="POSTapi-staff-salaries"
+               value="4326.41688"
+               data-component="body">
+    <br>
+<p>Example: <code>4326.41688</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>month</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="month"                data-endpoint="POSTapi-staff-salaries"
+               value="2025-10"
+               data-component="body">
+    <br>
+<p>Must be a valid date in the format <code>Y-m</code>. Example: <code>2025-10</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>status</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="status"                data-endpoint="POSTapi-staff-salaries"
+               value="pending"
+               data-component="body">
+    <br>
+<p>Example: <code>pending</code></p>
+Must be one of:
+<ul style="list-style-type: square;"><li><code>pending</code></li> <li><code>paid</code></li> <li><code>cancelled</code></li></ul>
+        </div>
+        </form>
+
+                    <h2 id="endpoints-GETapi-staff-advances">GET api/staff-advances</h2>
+
+<p>
+</p>
+
+
+
+<span id="example-requests-GETapi-staff-advances">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request GET \
+    --get "http://localhost/api/staff-advances" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json"</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost/api/staff-advances"
+);
+
+const headers = {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+fetch(url, {
+    method: "GET",
+    headers,
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-GETapi-staff-advances">
+            <blockquote>
+            <p>Example response (401):</p>
+        </blockquote>
+                <details class="annotation">
+            <summary style="cursor: pointer;">
+                <small onclick="textContent = parentElement.parentElement.open ? 'Show headers' : 'Hide headers'">Show headers</small>
+            </summary>
+            <pre><code class="language-http">cache-control: no-cache, private
+content-type: application/json
+access-control-allow-origin: *
+ </code></pre></details>         <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;Unauthenticated.&quot;
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-staff-advances" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-GETapi-staff-advances"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-staff-advances"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-GETapi-staff-advances" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-GETapi-staff-advances">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-GETapi-staff-advances" data-method="GET"
+      data-path="api/staff-advances"
+      data-authed="0"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-staff-advances', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-staff-advances"
+                    onclick="tryItOut('GETapi-staff-advances');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-staff-advances"
+                    onclick="cancelTryOut('GETapi-staff-advances');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-staff-advances"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/staff-advances</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="GETapi-staff-advances"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="GETapi-staff-advances"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        </form>
+
+                    <h2 id="endpoints-POSTapi-staff-advances">POST api/staff-advances</h2>
+
+<p>
+</p>
+
+
+
+<span id="example-requests-POSTapi-staff-advances">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request POST \
+    "http://localhost/api/staff-advances" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json" \
+    --data "{
+    \"staff_id\": \"architecto\",
+    \"amount\": 4326.41688,
+    \"advance_date\": \"2025-10-18T07:47:40\",
+    \"reason\": \"architecto\",
+    \"repayment_months\": 16,
+    \"monthly_deduction\": 4326.41688,
+    \"status\": \"completed\"
+}"
+</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost/api/staff-advances"
+);
+
+const headers = {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+let body = {
+    "staff_id": "architecto",
+    "amount": 4326.41688,
+    "advance_date": "2025-10-18T07:47:40",
+    "reason": "architecto",
+    "repayment_months": 16,
+    "monthly_deduction": 4326.41688,
+    "status": "completed"
+};
+
+fetch(url, {
+    method: "POST",
+    headers,
+    body: JSON.stringify(body),
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-POSTapi-staff-advances">
+</span>
+<span id="execution-results-POSTapi-staff-advances" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-POSTapi-staff-advances"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-POSTapi-staff-advances"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-POSTapi-staff-advances" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-POSTapi-staff-advances">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-POSTapi-staff-advances" data-method="POST"
+      data-path="api/staff-advances"
+      data-authed="0"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('POSTapi-staff-advances', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-POSTapi-staff-advances"
+                    onclick="tryItOut('POSTapi-staff-advances');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-POSTapi-staff-advances"
+                    onclick="cancelTryOut('POSTapi-staff-advances');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-POSTapi-staff-advances"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-black">POST</small>
+            <b><code>api/staff-advances</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="POSTapi-staff-advances"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="POSTapi-staff-advances"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>staff_id</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="staff_id"                data-endpoint="POSTapi-staff-advances"
+               value="architecto"
+               data-component="body">
+    <br>
+<p>The <code>id</code> of an existing record in the staff table. Example: <code>architecto</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>amount</code></b>&nbsp;&nbsp;
+<small>number</small>&nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="amount"                data-endpoint="POSTapi-staff-advances"
+               value="4326.41688"
+               data-component="body">
+    <br>
+<p>Example: <code>4326.41688</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>advance_date</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="advance_date"                data-endpoint="POSTapi-staff-advances"
+               value="2025-10-18T07:47:40"
+               data-component="body">
+    <br>
+<p>Must be a valid date. Example: <code>2025-10-18T07:47:40</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>reason</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="text" style="display: none"
+                              name="reason"                data-endpoint="POSTapi-staff-advances"
+               value="architecto"
+               data-component="body">
+    <br>
+<p>Example: <code>architecto</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>repayment_months</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="repayment_months"                data-endpoint="POSTapi-staff-advances"
+               value="16"
+               data-component="body">
+    <br>
+<p>Example: <code>16</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>monthly_deduction</code></b>&nbsp;&nbsp;
+<small>number</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="monthly_deduction"                data-endpoint="POSTapi-staff-advances"
+               value="4326.41688"
+               data-component="body">
+    <br>
+<p>Example: <code>4326.41688</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>status</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="status"                data-endpoint="POSTapi-staff-advances"
+               value="completed"
+               data-component="body">
+    <br>
+<p>Example: <code>completed</code></p>
+Must be one of:
+<ul style="list-style-type: square;"><li><code>pending</code></li> <li><code>approved</code></li> <li><code>rejected</code></li> <li><code>completed</code></li></ul>
+        </div>
+        </form>
+
+                    <h2 id="endpoints-POSTapi-staff-payroll-process">POST api/staff-payroll/process</h2>
+
+<p>
+</p>
+
+
+
+<span id="example-requests-POSTapi-staff-payroll-process">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request POST \
+    "http://localhost/api/staff-payroll/process" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json" \
+    --data "{
+    \"month\": \"2025-10\",
+    \"process_date\": \"2025-10-18T07:47:40\"
+}"
+</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost/api/staff-payroll/process"
+);
+
+const headers = {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+let body = {
+    "month": "2025-10",
+    "process_date": "2025-10-18T07:47:40"
+};
+
+fetch(url, {
+    method: "POST",
+    headers,
+    body: JSON.stringify(body),
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-POSTapi-staff-payroll-process">
+</span>
+<span id="execution-results-POSTapi-staff-payroll-process" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-POSTapi-staff-payroll-process"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-POSTapi-staff-payroll-process"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-POSTapi-staff-payroll-process" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-POSTapi-staff-payroll-process">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-POSTapi-staff-payroll-process" data-method="POST"
+      data-path="api/staff-payroll/process"
+      data-authed="0"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('POSTapi-staff-payroll-process', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-POSTapi-staff-payroll-process"
+                    onclick="tryItOut('POSTapi-staff-payroll-process');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-POSTapi-staff-payroll-process"
+                    onclick="cancelTryOut('POSTapi-staff-payroll-process');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-POSTapi-staff-payroll-process"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-black">POST</small>
+            <b><code>api/staff-payroll/process</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="POSTapi-staff-payroll-process"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="POSTapi-staff-payroll-process"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>month</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="month"                data-endpoint="POSTapi-staff-payroll-process"
+               value="2025-10"
+               data-component="body">
+    <br>
+<p>Must be a valid date in the format <code>Y-m</code>. Example: <code>2025-10</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>process_date</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="process_date"                data-endpoint="POSTapi-staff-payroll-process"
+               value="2025-10-18T07:47:40"
+               data-component="body">
+    <br>
+<p>Must be a valid date. Example: <code>2025-10-18T07:47:40</code></p>
         </div>
         </form>
 
@@ -5429,6 +8008,937 @@ You can check the Dev Tools console for debugging information.</code></pre>
         </div>
         </form>
 
+                <h1 id="payroll-management">Payroll Management</h1>
+
+    
+
+                                <h2 id="payroll-management-GETapi-payrolls">Get payroll records</h2>
+
+<p>
+</p>
+
+<p>Retrieve a list of all payroll records with optional filtering.</p>
+
+<span id="example-requests-GETapi-payrolls">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request GET \
+    --get "http://localhost/api/payrolls?staff_id=1&amp;status=paid&amp;period_start=2025-10-01&amp;period_end=2025-10-31" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json"</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost/api/payrolls"
+);
+
+const params = {
+    "staff_id": "1",
+    "status": "paid",
+    "period_start": "2025-10-01",
+    "period_end": "2025-10-31",
+};
+Object.keys(params)
+    .forEach(key =&gt; url.searchParams.append(key, params[key]));
+
+const headers = {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+fetch(url, {
+    method: "GET",
+    headers,
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-GETapi-payrolls">
+            <blockquote>
+            <p>Example response (200):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;data&quot;: [
+        {
+            &quot;id&quot;: 1,
+            &quot;staff&quot;: &quot;Joanne&quot;,
+            &quot;staff_id&quot;: 32,
+            &quot;gross_pay&quot;: &quot;960,000&quot;,
+            &quot;payee&quot;: &quot;190,000&quot;,
+            &quot;nssf&quot;: &quot;48,000&quot;,
+            &quot;base_salary&quot;: &quot;720,000&quot;,
+            &quot;bonuses&quot;: &quot;0&quot;,
+            &quot;deductions&quot;: &quot;0&quot;,
+            &quot;net_pay&quot;: &quot;722,000&quot;,
+            &quot;user&quot;: &quot;Nansubuga Joan&quot;,
+            &quot;status&quot;: &quot;paid&quot;,
+            &quot;period_start&quot;: &quot;2024-12-01&quot;,
+            &quot;period_end&quot;: &quot;2024-12-31&quot;,
+            &quot;payment_date&quot;: &quot;2024-12-10&quot;,
+            &quot;addedon&quot;: &quot;2024-12-10 09:08:13 am&quot;
+        }
+    ]
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-payrolls" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-GETapi-payrolls"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-payrolls"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-GETapi-payrolls" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-GETapi-payrolls">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-GETapi-payrolls" data-method="GET"
+      data-path="api/payrolls"
+      data-authed="0"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-payrolls', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-payrolls"
+                    onclick="tryItOut('GETapi-payrolls');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-payrolls"
+                    onclick="cancelTryOut('GETapi-payrolls');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-payrolls"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/payrolls</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="GETapi-payrolls"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="GETapi-payrolls"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                            <h4 class="fancy-heading-panel"><b>Query Parameters</b></h4>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>staff_id</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="staff_id"                data-endpoint="GETapi-payrolls"
+               value="1"
+               data-component="query">
+    <br>
+<p>Filter by staff ID. Example: <code>1</code></p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>status</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="text" style="display: none"
+                              name="status"                data-endpoint="GETapi-payrolls"
+               value="paid"
+               data-component="query">
+    <br>
+<p>Filter by status (pending, paid, cancelled). Example: <code>paid</code></p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>period_start</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="text" style="display: none"
+                              name="period_start"                data-endpoint="GETapi-payrolls"
+               value="2025-10-01"
+               data-component="query">
+    <br>
+<p>date Filter by period start date. Example: <code>2025-10-01</code></p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>period_end</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="text" style="display: none"
+                              name="period_end"                data-endpoint="GETapi-payrolls"
+               value="2025-10-31"
+               data-component="query">
+    <br>
+<p>date Filter by period end date. Example: <code>2025-10-31</code></p>
+            </div>
+                </form>
+
+                    <h2 id="payroll-management-POSTapi-payrolls">Create payroll record</h2>
+
+<p>
+</p>
+
+<p>Create a new payroll record for a staff member.</p>
+
+<span id="example-requests-POSTapi-payrolls">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request POST \
+    "http://localhost/api/payrolls" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json" \
+    --data "{
+    \"staff_id\": 32,
+    \"period_start\": \"2024-12-01\",
+    \"period_end\": \"2024-12-31\",
+    \"base_salary\": \"720000\",
+    \"gross_pay\": \"960000\",
+    \"payee\": \"190000\",
+    \"nssf\": \"48000\",
+    \"bonuses\": \"0\",
+    \"deductions\": \"0\",
+    \"net_pay\": \"722000\",
+    \"payment_date\": \"2024-12-10\",
+    \"payment_method\": \"Bank Transfer\",
+    \"status\": \"paid\"
+}"
+</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost/api/payrolls"
+);
+
+const headers = {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+let body = {
+    "staff_id": 32,
+    "period_start": "2024-12-01",
+    "period_end": "2024-12-31",
+    "base_salary": "720000",
+    "gross_pay": "960000",
+    "payee": "190000",
+    "nssf": "48000",
+    "bonuses": "0",
+    "deductions": "0",
+    "net_pay": "722000",
+    "payment_date": "2024-12-10",
+    "payment_method": "Bank Transfer",
+    "status": "paid"
+};
+
+fetch(url, {
+    method: "POST",
+    headers,
+    body: JSON.stringify(body),
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-POSTapi-payrolls">
+            <blockquote>
+            <p>Example response (201):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;Payroll record created successfully&quot;,
+    &quot;data&quot;: {
+        &quot;id&quot;: 1,
+        &quot;staff_id&quot;: 32,
+        &quot;gross_pay&quot;: &quot;960000.00&quot;,
+        &quot;payee&quot;: &quot;190000.00&quot;,
+        &quot;nssf&quot;: &quot;48000.00&quot;,
+        &quot;net_pay&quot;: &quot;722000.00&quot;
+    }
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-POSTapi-payrolls" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-POSTapi-payrolls"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-POSTapi-payrolls"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-POSTapi-payrolls" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-POSTapi-payrolls">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-POSTapi-payrolls" data-method="POST"
+      data-path="api/payrolls"
+      data-authed="0"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('POSTapi-payrolls', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-POSTapi-payrolls"
+                    onclick="tryItOut('POSTapi-payrolls');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-POSTapi-payrolls"
+                    onclick="cancelTryOut('POSTapi-payrolls');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-POSTapi-payrolls"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-black">POST</small>
+            <b><code>api/payrolls</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="POSTapi-payrolls"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="POSTapi-payrolls"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>staff_id</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="staff_id"                data-endpoint="POSTapi-payrolls"
+               value="32"
+               data-component="body">
+    <br>
+<p>The staff ID. Example: <code>32</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>period_start</code></b>&nbsp;&nbsp;
+<small>date</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="period_start"                data-endpoint="POSTapi-payrolls"
+               value="2024-12-01"
+               data-component="body">
+    <br>
+<p>Period start date. Example: <code>2024-12-01</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>period_end</code></b>&nbsp;&nbsp;
+<small>date</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="period_end"                data-endpoint="POSTapi-payrolls"
+               value="2024-12-31"
+               data-component="body">
+    <br>
+<p>Period end date. Example: <code>2024-12-31</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>base_salary</code></b>&nbsp;&nbsp;
+<small>numeric</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="base_salary"                data-endpoint="POSTapi-payrolls"
+               value="720000"
+               data-component="body">
+    <br>
+<p>Base salary amount. Example: <code>720000</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>gross_pay</code></b>&nbsp;&nbsp;
+<small>numeric</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="gross_pay"                data-endpoint="POSTapi-payrolls"
+               value="960000"
+               data-component="body">
+    <br>
+<p>Gross pay amount. Example: <code>960000</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>payee</code></b>&nbsp;&nbsp;
+<small>numeric</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="payee"                data-endpoint="POSTapi-payrolls"
+               value="190000"
+               data-component="body">
+    <br>
+<p>PAYEE (tax) amount. Example: <code>190000</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>nssf</code></b>&nbsp;&nbsp;
+<small>numeric</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="nssf"                data-endpoint="POSTapi-payrolls"
+               value="48000"
+               data-component="body">
+    <br>
+<p>NSSF amount. Example: <code>48000</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>bonuses</code></b>&nbsp;&nbsp;
+<small>numeric</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="text" style="display: none"
+                              name="bonuses"                data-endpoint="POSTapi-payrolls"
+               value="0"
+               data-component="body">
+    <br>
+<p>Bonuses amount. Example: <code>0</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>deductions</code></b>&nbsp;&nbsp;
+<small>numeric</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="text" style="display: none"
+                              name="deductions"                data-endpoint="POSTapi-payrolls"
+               value="0"
+               data-component="body">
+    <br>
+<p>Deductions amount. Example: <code>0</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>net_pay</code></b>&nbsp;&nbsp;
+<small>numeric</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="net_pay"                data-endpoint="POSTapi-payrolls"
+               value="722000"
+               data-component="body">
+    <br>
+<p>Net pay amount. Example: <code>722000</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>payment_date</code></b>&nbsp;&nbsp;
+<small>date</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="text" style="display: none"
+                              name="payment_date"                data-endpoint="POSTapi-payrolls"
+               value="2024-12-10"
+               data-component="body">
+    <br>
+<p>Payment date. Example: <code>2024-12-10</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>payment_method</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="text" style="display: none"
+                              name="payment_method"                data-endpoint="POSTapi-payrolls"
+               value="Bank Transfer"
+               data-component="body">
+    <br>
+<p>Payment method. Example: <code>Bank Transfer</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>status</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="status"                data-endpoint="POSTapi-payrolls"
+               value="paid"
+               data-component="body">
+    <br>
+<p>Status (pending, paid, cancelled). Example: <code>paid</code></p>
+        </div>
+        </form>
+
+                    <h2 id="payroll-management-PUTapi-payrolls--id-">Update payroll record</h2>
+
+<p>
+</p>
+
+<p>Update an existing payroll record.</p>
+
+<span id="example-requests-PUTapi-payrolls--id-">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request PUT \
+    "http://localhost/api/payrolls/1" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json" \
+    --data "{
+    \"staff_id\": 32,
+    \"period_start\": \"2024-12-01\",
+    \"period_end\": \"2024-12-31\",
+    \"base_salary\": \"720000\",
+    \"gross_pay\": \"960000\",
+    \"payee\": \"190000\",
+    \"nssf\": \"48000\",
+    \"bonuses\": \"0\",
+    \"deductions\": \"0\",
+    \"net_pay\": \"722000\",
+    \"payment_date\": \"2024-12-10\",
+    \"payment_method\": \"Bank Transfer\",
+    \"status\": \"paid\"
+}"
+</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost/api/payrolls/1"
+);
+
+const headers = {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+let body = {
+    "staff_id": 32,
+    "period_start": "2024-12-01",
+    "period_end": "2024-12-31",
+    "base_salary": "720000",
+    "gross_pay": "960000",
+    "payee": "190000",
+    "nssf": "48000",
+    "bonuses": "0",
+    "deductions": "0",
+    "net_pay": "722000",
+    "payment_date": "2024-12-10",
+    "payment_method": "Bank Transfer",
+    "status": "paid"
+};
+
+fetch(url, {
+    method: "PUT",
+    headers,
+    body: JSON.stringify(body),
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-PUTapi-payrolls--id-">
+            <blockquote>
+            <p>Example response (200):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;Payroll record updated successfully&quot;
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-PUTapi-payrolls--id-" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-PUTapi-payrolls--id-"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-PUTapi-payrolls--id-"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-PUTapi-payrolls--id-" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-PUTapi-payrolls--id-">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-PUTapi-payrolls--id-" data-method="PUT"
+      data-path="api/payrolls/{id}"
+      data-authed="0"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('PUTapi-payrolls--id-', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-PUTapi-payrolls--id-"
+                    onclick="tryItOut('PUTapi-payrolls--id-');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-PUTapi-payrolls--id-"
+                    onclick="cancelTryOut('PUTapi-payrolls--id-');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-PUTapi-payrolls--id-"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-darkblue">PUT</small>
+            <b><code>api/payrolls/{id}</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="PUTapi-payrolls--id-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="PUTapi-payrolls--id-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>id</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="id"                data-endpoint="PUTapi-payrolls--id-"
+               value="1"
+               data-component="url">
+    <br>
+<p>The payroll record ID. Example: <code>1</code></p>
+            </div>
+                            <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>staff_id</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="staff_id"                data-endpoint="PUTapi-payrolls--id-"
+               value="32"
+               data-component="body">
+    <br>
+<p>The staff ID. Example: <code>32</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>period_start</code></b>&nbsp;&nbsp;
+<small>date</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="text" style="display: none"
+                              name="period_start"                data-endpoint="PUTapi-payrolls--id-"
+               value="2024-12-01"
+               data-component="body">
+    <br>
+<p>Period start date. Example: <code>2024-12-01</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>period_end</code></b>&nbsp;&nbsp;
+<small>date</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="text" style="display: none"
+                              name="period_end"                data-endpoint="PUTapi-payrolls--id-"
+               value="2024-12-31"
+               data-component="body">
+    <br>
+<p>Period end date. Example: <code>2024-12-31</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>base_salary</code></b>&nbsp;&nbsp;
+<small>numeric</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="text" style="display: none"
+                              name="base_salary"                data-endpoint="PUTapi-payrolls--id-"
+               value="720000"
+               data-component="body">
+    <br>
+<p>Base salary amount. Example: <code>720000</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>gross_pay</code></b>&nbsp;&nbsp;
+<small>numeric</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="text" style="display: none"
+                              name="gross_pay"                data-endpoint="PUTapi-payrolls--id-"
+               value="960000"
+               data-component="body">
+    <br>
+<p>Gross pay amount. Example: <code>960000</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>payee</code></b>&nbsp;&nbsp;
+<small>numeric</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="text" style="display: none"
+                              name="payee"                data-endpoint="PUTapi-payrolls--id-"
+               value="190000"
+               data-component="body">
+    <br>
+<p>PAYEE (tax) amount. Example: <code>190000</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>nssf</code></b>&nbsp;&nbsp;
+<small>numeric</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="text" style="display: none"
+                              name="nssf"                data-endpoint="PUTapi-payrolls--id-"
+               value="48000"
+               data-component="body">
+    <br>
+<p>NSSF amount. Example: <code>48000</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>bonuses</code></b>&nbsp;&nbsp;
+<small>numeric</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="text" style="display: none"
+                              name="bonuses"                data-endpoint="PUTapi-payrolls--id-"
+               value="0"
+               data-component="body">
+    <br>
+<p>Bonuses amount. Example: <code>0</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>deductions</code></b>&nbsp;&nbsp;
+<small>numeric</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="text" style="display: none"
+                              name="deductions"                data-endpoint="PUTapi-payrolls--id-"
+               value="0"
+               data-component="body">
+    <br>
+<p>Deductions amount. Example: <code>0</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>net_pay</code></b>&nbsp;&nbsp;
+<small>numeric</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="text" style="display: none"
+                              name="net_pay"                data-endpoint="PUTapi-payrolls--id-"
+               value="722000"
+               data-component="body">
+    <br>
+<p>Net pay amount. Example: <code>722000</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>payment_date</code></b>&nbsp;&nbsp;
+<small>date</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="text" style="display: none"
+                              name="payment_date"                data-endpoint="PUTapi-payrolls--id-"
+               value="2024-12-10"
+               data-component="body">
+    <br>
+<p>Payment date. Example: <code>2024-12-10</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>payment_method</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="text" style="display: none"
+                              name="payment_method"                data-endpoint="PUTapi-payrolls--id-"
+               value="Bank Transfer"
+               data-component="body">
+    <br>
+<p>Payment method. Example: <code>Bank Transfer</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>status</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="text" style="display: none"
+                              name="status"                data-endpoint="PUTapi-payrolls--id-"
+               value="paid"
+               data-component="body">
+    <br>
+<p>Status (pending, paid, cancelled). Example: <code>paid</code></p>
+        </div>
+        </form>
+
+                    <h2 id="payroll-management-DELETEapi-payrolls--id-">Delete payroll record</h2>
+
+<p>
+</p>
+
+<p>Delete a payroll record.</p>
+
+<span id="example-requests-DELETEapi-payrolls--id-">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request DELETE \
+    "http://localhost/api/payrolls/1" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json"</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost/api/payrolls/1"
+);
+
+const headers = {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+fetch(url, {
+    method: "DELETE",
+    headers,
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-DELETEapi-payrolls--id-">
+            <blockquote>
+            <p>Example response (200):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;Payroll record deleted successfully&quot;
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-DELETEapi-payrolls--id-" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-DELETEapi-payrolls--id-"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-DELETEapi-payrolls--id-"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-DELETEapi-payrolls--id-" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-DELETEapi-payrolls--id-">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-DELETEapi-payrolls--id-" data-method="DELETE"
+      data-path="api/payrolls/{id}"
+      data-authed="0"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('DELETEapi-payrolls--id-', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-DELETEapi-payrolls--id-"
+                    onclick="tryItOut('DELETEapi-payrolls--id-');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-DELETEapi-payrolls--id-"
+                    onclick="cancelTryOut('DELETEapi-payrolls--id-');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-DELETEapi-payrolls--id-"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-red">DELETE</small>
+            <b><code>api/payrolls/{id}</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="DELETEapi-payrolls--id-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="DELETEapi-payrolls--id-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>id</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="id"                data-endpoint="DELETEapi-payrolls--id-"
+               value="1"
+               data-component="url">
+    <br>
+<p>The payroll record ID. Example: <code>1</code></p>
+            </div>
+                    </form>
+
                 <h1 id="reports">Reports</h1>
 
     
@@ -5620,1104 +9130,37 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </div>
                 </form>
 
-                <h1 id="staff-management">Staff Management</h1>
+                <h1 id="salary-advance-payments">Salary Advance Payments</h1>
 
     
 
-                                <h2 id="staff-management-GETapi-staff">List staff members</h2>
+                                <h2 id="salary-advance-payments-GETapi-salary-advance-payments">Get salary advance payments</h2>
 
 <p>
 </p>
 
-<p>Returns a list of all staff members with their positions.</p>
+<p>Retrieve a list of all salary advance payments with optional filtering.</p>
 
-<span id="example-requests-GETapi-staff">
+<span id="example-requests-GETapi-salary-advance-payments">
 <blockquote>Example request:</blockquote>
 
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost/api/staff?position_id=1&amp;status=active" \
+    --get "http://localhost/api/salary-advance-payments?staff_id=1&amp;month_year=2025-10&amp;payment_method=Cash" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/staff"
-);
-
-const params = {
-    "position_id": "1",
-    "status": "active",
-};
-Object.keys(params)
-    .forEach(key =&gt; url.searchParams.append(key, params[key]));
-
-const headers = {
-    "Content-Type": "application/json",
-    "Accept": "application/json",
-};
-
-fetch(url, {
-    method: "GET",
-    headers,
-}).then(response =&gt; response.json());</code></pre></div>
-
-</span>
-
-<span id="example-responses-GETapi-staff">
-            <blockquote>
-            <p>Example response (200):</p>
-        </blockquote>
-                <pre>
-
-<code class="language-json" style="max-height: 300px;">[
-    {
-        &quot;id&quot;: 1,
-        &quot;employee_id&quot;: 1,
-        &quot;position_id&quot;: 1,
-        &quot;join_date&quot;: &quot;2025-10-01&quot;,
-        &quot;status&quot;: &quot;active&quot;,
-        &quot;employee&quot;: {
-            &quot;id&quot;: 1,
-            &quot;first_name&quot;: &quot;John&quot;,
-            &quot;last_name&quot;: &quot;Doe&quot;
-        },
-        &quot;position&quot;: {
-            &quot;id&quot;: 1,
-            &quot;title&quot;: &quot;Software Developer&quot;,
-            &quot;department&quot;: &quot;IT&quot;
-        }
-    }
-]</code>
- </pre>
-    </span>
-<span id="execution-results-GETapi-staff" hidden>
-    <blockquote>Received response<span
-                id="execution-response-status-GETapi-staff"></span>:
-    </blockquote>
-    <pre class="json"><code id="execution-response-content-GETapi-staff"
-      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
-</span>
-<span id="execution-error-GETapi-staff" hidden>
-    <blockquote>Request failed with error:</blockquote>
-    <pre><code id="execution-error-message-GETapi-staff">
-
-Tip: Check that you&#039;re properly connected to the network.
-If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
-You can check the Dev Tools console for debugging information.</code></pre>
-</span>
-<form id="form-GETapi-staff" data-method="GET"
-      data-path="api/staff"
-      data-authed="0"
-      data-hasfiles="0"
-      data-isarraybody="0"
-      autocomplete="off"
-      onsubmit="event.preventDefault(); executeTryOut('GETapi-staff', this);">
-    <h3>
-        Request&nbsp;&nbsp;&nbsp;
-                    <button type="button"
-                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-tryout-GETapi-staff"
-                    onclick="tryItOut('GETapi-staff');">Try it out ⚡
-            </button>
-            <button type="button"
-                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-canceltryout-GETapi-staff"
-                    onclick="cancelTryOut('GETapi-staff');" hidden>Cancel 🛑
-            </button>&nbsp;&nbsp;
-            <button type="submit"
-                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-executetryout-GETapi-staff"
-                    data-initial-text="Send Request 💥"
-                    data-loading-text="⏱ Sending..."
-                    hidden>Send Request 💥
-            </button>
-            </h3>
-            <p>
-            <small class="badge badge-green">GET</small>
-            <b><code>api/staff</code></b>
-        </p>
-                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
-                                <div style="padding-left: 28px; clear: unset;">
-                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
-&nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="Content-Type"                data-endpoint="GETapi-staff"
-               value="application/json"
-               data-component="header">
-    <br>
-<p>Example: <code>application/json</code></p>
-            </div>
-                                <div style="padding-left: 28px; clear: unset;">
-                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
-&nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="Accept"                data-endpoint="GETapi-staff"
-               value="application/json"
-               data-component="header">
-    <br>
-<p>Example: <code>application/json</code></p>
-            </div>
-                            <h4 class="fancy-heading-panel"><b>Query Parameters</b></h4>
-                                    <div style="padding-left: 28px; clear: unset;">
-                <b style="line-height: 2;"><code>position_id</code></b>&nbsp;&nbsp;
-<small>integer</small>&nbsp;
-<i>optional</i> &nbsp;
-                <input type="number" style="display: none"
-               step="any"               name="position_id"                data-endpoint="GETapi-staff"
-               value="1"
-               data-component="query">
-    <br>
-<p>Filter staff by position ID. Example: <code>1</code></p>
-            </div>
-                                    <div style="padding-left: 28px; clear: unset;">
-                <b style="line-height: 2;"><code>status</code></b>&nbsp;&nbsp;
-<small>string</small>&nbsp;
-<i>optional</i> &nbsp;
-                <input type="text" style="display: none"
-                              name="status"                data-endpoint="GETapi-staff"
-               value="active"
-               data-component="query">
-    <br>
-<p>Filter staff by status. Example: <code>active</code></p>
-            </div>
-                </form>
-
-                    <h2 id="staff-management-POSTapi-staff">Add staff member</h2>
-
-<p>
-</p>
-
-<p>Assigns an employee to a staff position.</p>
-
-<span id="example-requests-POSTapi-staff">
-<blockquote>Example request:</blockquote>
-
-
-<div class="bash-example">
-    <pre><code class="language-bash">curl --request POST \
-    "http://localhost/api/staff" \
-    --header "Content-Type: application/json" \
-    --header "Accept: application/json" \
-    --data "{
-    \"employee_id\": 1,
-    \"position_id\": 1,
-    \"join_date\": \"2025-10-01\",
-    \"status\": \"active\"
-}"
-</code></pre></div>
-
-
-<div class="javascript-example">
-    <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/staff"
-);
-
-const headers = {
-    "Content-Type": "application/json",
-    "Accept": "application/json",
-};
-
-let body = {
-    "employee_id": 1,
-    "position_id": 1,
-    "join_date": "2025-10-01",
-    "status": "active"
-};
-
-fetch(url, {
-    method: "POST",
-    headers,
-    body: JSON.stringify(body),
-}).then(response =&gt; response.json());</code></pre></div>
-
-</span>
-
-<span id="example-responses-POSTapi-staff">
-            <blockquote>
-            <p>Example response (201):</p>
-        </blockquote>
-                <pre>
-
-<code class="language-json" style="max-height: 300px;">{
-    &quot;id&quot;: 1,
-    &quot;employee_id&quot;: 1,
-    &quot;position_id&quot;: 1,
-    &quot;join_date&quot;: &quot;2025-10-01&quot;,
-    &quot;status&quot;: &quot;active&quot;
-}</code>
- </pre>
-    </span>
-<span id="execution-results-POSTapi-staff" hidden>
-    <blockquote>Received response<span
-                id="execution-response-status-POSTapi-staff"></span>:
-    </blockquote>
-    <pre class="json"><code id="execution-response-content-POSTapi-staff"
-      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
-</span>
-<span id="execution-error-POSTapi-staff" hidden>
-    <blockquote>Request failed with error:</blockquote>
-    <pre><code id="execution-error-message-POSTapi-staff">
-
-Tip: Check that you&#039;re properly connected to the network.
-If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
-You can check the Dev Tools console for debugging information.</code></pre>
-</span>
-<form id="form-POSTapi-staff" data-method="POST"
-      data-path="api/staff"
-      data-authed="0"
-      data-hasfiles="0"
-      data-isarraybody="0"
-      autocomplete="off"
-      onsubmit="event.preventDefault(); executeTryOut('POSTapi-staff', this);">
-    <h3>
-        Request&nbsp;&nbsp;&nbsp;
-                    <button type="button"
-                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-tryout-POSTapi-staff"
-                    onclick="tryItOut('POSTapi-staff');">Try it out ⚡
-            </button>
-            <button type="button"
-                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-canceltryout-POSTapi-staff"
-                    onclick="cancelTryOut('POSTapi-staff');" hidden>Cancel 🛑
-            </button>&nbsp;&nbsp;
-            <button type="submit"
-                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-executetryout-POSTapi-staff"
-                    data-initial-text="Send Request 💥"
-                    data-loading-text="⏱ Sending..."
-                    hidden>Send Request 💥
-            </button>
-            </h3>
-            <p>
-            <small class="badge badge-black">POST</small>
-            <b><code>api/staff</code></b>
-        </p>
-                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
-                                <div style="padding-left: 28px; clear: unset;">
-                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
-&nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="Content-Type"                data-endpoint="POSTapi-staff"
-               value="application/json"
-               data-component="header">
-    <br>
-<p>Example: <code>application/json</code></p>
-            </div>
-                                <div style="padding-left: 28px; clear: unset;">
-                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
-&nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="Accept"                data-endpoint="POSTapi-staff"
-               value="application/json"
-               data-component="header">
-    <br>
-<p>Example: <code>application/json</code></p>
-            </div>
-                                <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
-        <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>employee_id</code></b>&nbsp;&nbsp;
-<small>integer</small>&nbsp;
- &nbsp;
-                <input type="number" style="display: none"
-               step="any"               name="employee_id"                data-endpoint="POSTapi-staff"
-               value="1"
-               data-component="body">
-    <br>
-<p>Employee ID. Example: <code>1</code></p>
-        </div>
-                <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>position_id</code></b>&nbsp;&nbsp;
-<small>integer</small>&nbsp;
- &nbsp;
-                <input type="number" style="display: none"
-               step="any"               name="position_id"                data-endpoint="POSTapi-staff"
-               value="1"
-               data-component="body">
-    <br>
-<p>Position ID. Example: <code>1</code></p>
-        </div>
-                <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>join_date</code></b>&nbsp;&nbsp;
-<small>date</small>&nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="join_date"                data-endpoint="POSTapi-staff"
-               value="2025-10-01"
-               data-component="body">
-    <br>
-<p>Date when staff joined the position. Example: <code>2025-10-01</code></p>
-        </div>
-                <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>status</code></b>&nbsp;&nbsp;
-<small>string</small>&nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="status"                data-endpoint="POSTapi-staff"
-               value="active"
-               data-component="body">
-    <br>
-<p>Staff status. Must be one of: active, inactive, suspended. Example: <code>active</code></p>
-        </div>
-        </form>
-
-                    <h2 id="staff-management-PUTapi-staff--id-">Update staff member</h2>
-
-<p>
-</p>
-
-<p>Updates staff member details.</p>
-
-<span id="example-requests-PUTapi-staff--id-">
-<blockquote>Example request:</blockquote>
-
-
-<div class="bash-example">
-    <pre><code class="language-bash">curl --request PUT \
-    "http://localhost/api/staff/architecto" \
-    --header "Content-Type: application/json" \
-    --header "Accept: application/json" \
-    --data "{
-    \"position_id\": 1,
-    \"join_date\": \"2025-10-01\",
-    \"status\": \"active\"
-}"
-</code></pre></div>
-
-
-<div class="javascript-example">
-    <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/staff/architecto"
-);
-
-const headers = {
-    "Content-Type": "application/json",
-    "Accept": "application/json",
-};
-
-let body = {
-    "position_id": 1,
-    "join_date": "2025-10-01",
-    "status": "active"
-};
-
-fetch(url, {
-    method: "PUT",
-    headers,
-    body: JSON.stringify(body),
-}).then(response =&gt; response.json());</code></pre></div>
-
-</span>
-
-<span id="example-responses-PUTapi-staff--id-">
-            <blockquote>
-            <p>Example response (200):</p>
-        </blockquote>
-                <pre>
-
-<code class="language-json" style="max-height: 300px;">{
-    &quot;id&quot;: 1,
-    &quot;employee_id&quot;: 1,
-    &quot;position_id&quot;: 1,
-    &quot;join_date&quot;: &quot;2025-10-01&quot;,
-    &quot;status&quot;: &quot;active&quot;
-}</code>
- </pre>
-    </span>
-<span id="execution-results-PUTapi-staff--id-" hidden>
-    <blockquote>Received response<span
-                id="execution-response-status-PUTapi-staff--id-"></span>:
-    </blockquote>
-    <pre class="json"><code id="execution-response-content-PUTapi-staff--id-"
-      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
-</span>
-<span id="execution-error-PUTapi-staff--id-" hidden>
-    <blockquote>Request failed with error:</blockquote>
-    <pre><code id="execution-error-message-PUTapi-staff--id-">
-
-Tip: Check that you&#039;re properly connected to the network.
-If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
-You can check the Dev Tools console for debugging information.</code></pre>
-</span>
-<form id="form-PUTapi-staff--id-" data-method="PUT"
-      data-path="api/staff/{id}"
-      data-authed="0"
-      data-hasfiles="0"
-      data-isarraybody="0"
-      autocomplete="off"
-      onsubmit="event.preventDefault(); executeTryOut('PUTapi-staff--id-', this);">
-    <h3>
-        Request&nbsp;&nbsp;&nbsp;
-                    <button type="button"
-                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-tryout-PUTapi-staff--id-"
-                    onclick="tryItOut('PUTapi-staff--id-');">Try it out ⚡
-            </button>
-            <button type="button"
-                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-canceltryout-PUTapi-staff--id-"
-                    onclick="cancelTryOut('PUTapi-staff--id-');" hidden>Cancel 🛑
-            </button>&nbsp;&nbsp;
-            <button type="submit"
-                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-executetryout-PUTapi-staff--id-"
-                    data-initial-text="Send Request 💥"
-                    data-loading-text="⏱ Sending..."
-                    hidden>Send Request 💥
-            </button>
-            </h3>
-            <p>
-            <small class="badge badge-darkblue">PUT</small>
-            <b><code>api/staff/{id}</code></b>
-        </p>
-                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
-                                <div style="padding-left: 28px; clear: unset;">
-                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
-&nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="Content-Type"                data-endpoint="PUTapi-staff--id-"
-               value="application/json"
-               data-component="header">
-    <br>
-<p>Example: <code>application/json</code></p>
-            </div>
-                                <div style="padding-left: 28px; clear: unset;">
-                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
-&nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="Accept"                data-endpoint="PUTapi-staff--id-"
-               value="application/json"
-               data-component="header">
-    <br>
-<p>Example: <code>application/json</code></p>
-            </div>
-                        <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
-                    <div style="padding-left: 28px; clear: unset;">
-                <b style="line-height: 2;"><code>id</code></b>&nbsp;&nbsp;
-<small>string</small>&nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="id"                data-endpoint="PUTapi-staff--id-"
-               value="architecto"
-               data-component="url">
-    <br>
-<p>The ID of the staff. Example: <code>architecto</code></p>
-            </div>
-                            <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
-        <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>position_id</code></b>&nbsp;&nbsp;
-<small>integer</small>&nbsp;
-<i>optional</i> &nbsp;
-                <input type="number" style="display: none"
-               step="any"               name="position_id"                data-endpoint="PUTapi-staff--id-"
-               value="1"
-               data-component="body">
-    <br>
-<p>Position ID. Example: <code>1</code></p>
-        </div>
-                <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>join_date</code></b>&nbsp;&nbsp;
-<small>date</small>&nbsp;
-<i>optional</i> &nbsp;
-                <input type="text" style="display: none"
-                              name="join_date"                data-endpoint="PUTapi-staff--id-"
-               value="2025-10-01"
-               data-component="body">
-    <br>
-<p>Date when staff joined the position. Example: <code>2025-10-01</code></p>
-        </div>
-                <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>status</code></b>&nbsp;&nbsp;
-<small>string</small>&nbsp;
-<i>optional</i> &nbsp;
-                <input type="text" style="display: none"
-                              name="status"                data-endpoint="PUTapi-staff--id-"
-               value="active"
-               data-component="body">
-    <br>
-<p>Staff status. Must be one of: active, inactive, suspended. Example: <code>active</code></p>
-        </div>
-        </form>
-
-                    <h2 id="staff-management-GETapi-staff-positions">List staff positions</h2>
-
-<p>
-</p>
-
-<p>Returns a list of all staff positions.</p>
-
-<span id="example-requests-GETapi-staff-positions">
-<blockquote>Example request:</blockquote>
-
-
-<div class="bash-example">
-    <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost/api/staff-positions?department=IT" \
-    --header "Content-Type: application/json" \
-    --header "Accept: application/json"</code></pre></div>
-
-
-<div class="javascript-example">
-    <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/staff-positions"
-);
-
-const params = {
-    "department": "IT",
-};
-Object.keys(params)
-    .forEach(key =&gt; url.searchParams.append(key, params[key]));
-
-const headers = {
-    "Content-Type": "application/json",
-    "Accept": "application/json",
-};
-
-fetch(url, {
-    method: "GET",
-    headers,
-}).then(response =&gt; response.json());</code></pre></div>
-
-</span>
-
-<span id="example-responses-GETapi-staff-positions">
-            <blockquote>
-            <p>Example response (200):</p>
-        </blockquote>
-                <pre>
-
-<code class="language-json" style="max-height: 300px;">[
-    {
-        &quot;id&quot;: 1,
-        &quot;title&quot;: &quot;Software Developer&quot;,
-        &quot;department&quot;: &quot;IT&quot;,
-        &quot;description&quot;: &quot;Develops software applications&quot;,
-        &quot;base_salary&quot;: 5000,
-        &quot;status&quot;: &quot;active&quot;
-    }
-]</code>
- </pre>
-    </span>
-<span id="execution-results-GETapi-staff-positions" hidden>
-    <blockquote>Received response<span
-                id="execution-response-status-GETapi-staff-positions"></span>:
-    </blockquote>
-    <pre class="json"><code id="execution-response-content-GETapi-staff-positions"
-      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
-</span>
-<span id="execution-error-GETapi-staff-positions" hidden>
-    <blockquote>Request failed with error:</blockquote>
-    <pre><code id="execution-error-message-GETapi-staff-positions">
-
-Tip: Check that you&#039;re properly connected to the network.
-If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
-You can check the Dev Tools console for debugging information.</code></pre>
-</span>
-<form id="form-GETapi-staff-positions" data-method="GET"
-      data-path="api/staff-positions"
-      data-authed="0"
-      data-hasfiles="0"
-      data-isarraybody="0"
-      autocomplete="off"
-      onsubmit="event.preventDefault(); executeTryOut('GETapi-staff-positions', this);">
-    <h3>
-        Request&nbsp;&nbsp;&nbsp;
-                    <button type="button"
-                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-tryout-GETapi-staff-positions"
-                    onclick="tryItOut('GETapi-staff-positions');">Try it out ⚡
-            </button>
-            <button type="button"
-                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-canceltryout-GETapi-staff-positions"
-                    onclick="cancelTryOut('GETapi-staff-positions');" hidden>Cancel 🛑
-            </button>&nbsp;&nbsp;
-            <button type="submit"
-                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-executetryout-GETapi-staff-positions"
-                    data-initial-text="Send Request 💥"
-                    data-loading-text="⏱ Sending..."
-                    hidden>Send Request 💥
-            </button>
-            </h3>
-            <p>
-            <small class="badge badge-green">GET</small>
-            <b><code>api/staff-positions</code></b>
-        </p>
-                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
-                                <div style="padding-left: 28px; clear: unset;">
-                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
-&nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="Content-Type"                data-endpoint="GETapi-staff-positions"
-               value="application/json"
-               data-component="header">
-    <br>
-<p>Example: <code>application/json</code></p>
-            </div>
-                                <div style="padding-left: 28px; clear: unset;">
-                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
-&nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="Accept"                data-endpoint="GETapi-staff-positions"
-               value="application/json"
-               data-component="header">
-    <br>
-<p>Example: <code>application/json</code></p>
-            </div>
-                            <h4 class="fancy-heading-panel"><b>Query Parameters</b></h4>
-                                    <div style="padding-left: 28px; clear: unset;">
-                <b style="line-height: 2;"><code>department</code></b>&nbsp;&nbsp;
-<small>string</small>&nbsp;
-<i>optional</i> &nbsp;
-                <input type="text" style="display: none"
-                              name="department"                data-endpoint="GETapi-staff-positions"
-               value="IT"
-               data-component="query">
-    <br>
-<p>Filter positions by department. Example: <code>IT</code></p>
-            </div>
-                </form>
-
-                    <h2 id="staff-management-POSTapi-staff-positions">Create staff position</h2>
-
-<p>
-</p>
-
-<p>Creates a new staff position.</p>
-
-<span id="example-requests-POSTapi-staff-positions">
-<blockquote>Example request:</blockquote>
-
-
-<div class="bash-example">
-    <pre><code class="language-bash">curl --request POST \
-    "http://localhost/api/staff-positions" \
-    --header "Content-Type: application/json" \
-    --header "Accept: application/json" \
-    --data "{
-    \"title\": \"Software Developer\",
-    \"department\": \"IT\",
-    \"description\": \"Develops software applications\",
-    \"base_salary\": \"5000\",
-    \"status\": \"active\"
-}"
-</code></pre></div>
-
-
-<div class="javascript-example">
-    <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/staff-positions"
-);
-
-const headers = {
-    "Content-Type": "application/json",
-    "Accept": "application/json",
-};
-
-let body = {
-    "title": "Software Developer",
-    "department": "IT",
-    "description": "Develops software applications",
-    "base_salary": "5000",
-    "status": "active"
-};
-
-fetch(url, {
-    method: "POST",
-    headers,
-    body: JSON.stringify(body),
-}).then(response =&gt; response.json());</code></pre></div>
-
-</span>
-
-<span id="example-responses-POSTapi-staff-positions">
-            <blockquote>
-            <p>Example response (201):</p>
-        </blockquote>
-                <pre>
-
-<code class="language-json" style="max-height: 300px;">{
-    &quot;id&quot;: 1,
-    &quot;title&quot;: &quot;Software Developer&quot;,
-    &quot;department&quot;: &quot;IT&quot;,
-    &quot;description&quot;: &quot;Develops software applications&quot;,
-    &quot;base_salary&quot;: 5000,
-    &quot;status&quot;: &quot;active&quot;
-}</code>
- </pre>
-    </span>
-<span id="execution-results-POSTapi-staff-positions" hidden>
-    <blockquote>Received response<span
-                id="execution-response-status-POSTapi-staff-positions"></span>:
-    </blockquote>
-    <pre class="json"><code id="execution-response-content-POSTapi-staff-positions"
-      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
-</span>
-<span id="execution-error-POSTapi-staff-positions" hidden>
-    <blockquote>Request failed with error:</blockquote>
-    <pre><code id="execution-error-message-POSTapi-staff-positions">
-
-Tip: Check that you&#039;re properly connected to the network.
-If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
-You can check the Dev Tools console for debugging information.</code></pre>
-</span>
-<form id="form-POSTapi-staff-positions" data-method="POST"
-      data-path="api/staff-positions"
-      data-authed="0"
-      data-hasfiles="0"
-      data-isarraybody="0"
-      autocomplete="off"
-      onsubmit="event.preventDefault(); executeTryOut('POSTapi-staff-positions', this);">
-    <h3>
-        Request&nbsp;&nbsp;&nbsp;
-                    <button type="button"
-                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-tryout-POSTapi-staff-positions"
-                    onclick="tryItOut('POSTapi-staff-positions');">Try it out ⚡
-            </button>
-            <button type="button"
-                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-canceltryout-POSTapi-staff-positions"
-                    onclick="cancelTryOut('POSTapi-staff-positions');" hidden>Cancel 🛑
-            </button>&nbsp;&nbsp;
-            <button type="submit"
-                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-executetryout-POSTapi-staff-positions"
-                    data-initial-text="Send Request 💥"
-                    data-loading-text="⏱ Sending..."
-                    hidden>Send Request 💥
-            </button>
-            </h3>
-            <p>
-            <small class="badge badge-black">POST</small>
-            <b><code>api/staff-positions</code></b>
-        </p>
-                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
-                                <div style="padding-left: 28px; clear: unset;">
-                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
-&nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="Content-Type"                data-endpoint="POSTapi-staff-positions"
-               value="application/json"
-               data-component="header">
-    <br>
-<p>Example: <code>application/json</code></p>
-            </div>
-                                <div style="padding-left: 28px; clear: unset;">
-                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
-&nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="Accept"                data-endpoint="POSTapi-staff-positions"
-               value="application/json"
-               data-component="header">
-    <br>
-<p>Example: <code>application/json</code></p>
-            </div>
-                                <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
-        <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>title</code></b>&nbsp;&nbsp;
-<small>string</small>&nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="title"                data-endpoint="POSTapi-staff-positions"
-               value="Software Developer"
-               data-component="body">
-    <br>
-<p>Position title. Example: <code>Software Developer</code></p>
-        </div>
-                <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>department</code></b>&nbsp;&nbsp;
-<small>string</small>&nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="department"                data-endpoint="POSTapi-staff-positions"
-               value="IT"
-               data-component="body">
-    <br>
-<p>Department name. Example: <code>IT</code></p>
-        </div>
-                <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>description</code></b>&nbsp;&nbsp;
-<small>string</small>&nbsp;
-<i>optional</i> &nbsp;
-                <input type="text" style="display: none"
-                              name="description"                data-endpoint="POSTapi-staff-positions"
-               value="Develops software applications"
-               data-component="body">
-    <br>
-<p>Position description. Example: <code>Develops software applications</code></p>
-        </div>
-                <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>base_salary</code></b>&nbsp;&nbsp;
-<small>numeric</small>&nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="base_salary"                data-endpoint="POSTapi-staff-positions"
-               value="5000"
-               data-component="body">
-    <br>
-<p>Base salary for this position. Example: <code>5000</code></p>
-        </div>
-                <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>status</code></b>&nbsp;&nbsp;
-<small>string</small>&nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="status"                data-endpoint="POSTapi-staff-positions"
-               value="active"
-               data-component="body">
-    <br>
-<p>Position status. Must be one of: active, inactive. Example: <code>active</code></p>
-        </div>
-        </form>
-
-                    <h2 id="staff-management-PUTapi-staff-positions--id-">Update staff position</h2>
-
-<p>
-</p>
-
-<p>Updates an existing staff position.</p>
-
-<span id="example-requests-PUTapi-staff-positions--id-">
-<blockquote>Example request:</blockquote>
-
-
-<div class="bash-example">
-    <pre><code class="language-bash">curl --request PUT \
-    "http://localhost/api/staff-positions/architecto" \
-    --header "Content-Type: application/json" \
-    --header "Accept: application/json" \
-    --data "{
-    \"title\": \"Senior Software Developer\",
-    \"department\": \"IT\",
-    \"description\": \"Develops complex software applications\",
-    \"base_salary\": \"7000\",
-    \"status\": \"active\"
-}"
-</code></pre></div>
-
-
-<div class="javascript-example">
-    <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/staff-positions/architecto"
-);
-
-const headers = {
-    "Content-Type": "application/json",
-    "Accept": "application/json",
-};
-
-let body = {
-    "title": "Senior Software Developer",
-    "department": "IT",
-    "description": "Develops complex software applications",
-    "base_salary": "7000",
-    "status": "active"
-};
-
-fetch(url, {
-    method: "PUT",
-    headers,
-    body: JSON.stringify(body),
-}).then(response =&gt; response.json());</code></pre></div>
-
-</span>
-
-<span id="example-responses-PUTapi-staff-positions--id-">
-            <blockquote>
-            <p>Example response (200):</p>
-        </blockquote>
-                <pre>
-
-<code class="language-json" style="max-height: 300px;">{
-    &quot;id&quot;: 1,
-    &quot;title&quot;: &quot;Senior Software Developer&quot;,
-    &quot;department&quot;: &quot;IT&quot;,
-    &quot;description&quot;: &quot;Develops complex software applications&quot;,
-    &quot;base_salary&quot;: 7000,
-    &quot;status&quot;: &quot;active&quot;
-}</code>
- </pre>
-    </span>
-<span id="execution-results-PUTapi-staff-positions--id-" hidden>
-    <blockquote>Received response<span
-                id="execution-response-status-PUTapi-staff-positions--id-"></span>:
-    </blockquote>
-    <pre class="json"><code id="execution-response-content-PUTapi-staff-positions--id-"
-      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
-</span>
-<span id="execution-error-PUTapi-staff-positions--id-" hidden>
-    <blockquote>Request failed with error:</blockquote>
-    <pre><code id="execution-error-message-PUTapi-staff-positions--id-">
-
-Tip: Check that you&#039;re properly connected to the network.
-If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
-You can check the Dev Tools console for debugging information.</code></pre>
-</span>
-<form id="form-PUTapi-staff-positions--id-" data-method="PUT"
-      data-path="api/staff-positions/{id}"
-      data-authed="0"
-      data-hasfiles="0"
-      data-isarraybody="0"
-      autocomplete="off"
-      onsubmit="event.preventDefault(); executeTryOut('PUTapi-staff-positions--id-', this);">
-    <h3>
-        Request&nbsp;&nbsp;&nbsp;
-                    <button type="button"
-                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-tryout-PUTapi-staff-positions--id-"
-                    onclick="tryItOut('PUTapi-staff-positions--id-');">Try it out ⚡
-            </button>
-            <button type="button"
-                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-canceltryout-PUTapi-staff-positions--id-"
-                    onclick="cancelTryOut('PUTapi-staff-positions--id-');" hidden>Cancel 🛑
-            </button>&nbsp;&nbsp;
-            <button type="submit"
-                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-executetryout-PUTapi-staff-positions--id-"
-                    data-initial-text="Send Request 💥"
-                    data-loading-text="⏱ Sending..."
-                    hidden>Send Request 💥
-            </button>
-            </h3>
-            <p>
-            <small class="badge badge-darkblue">PUT</small>
-            <b><code>api/staff-positions/{id}</code></b>
-        </p>
-                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
-                                <div style="padding-left: 28px; clear: unset;">
-                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
-&nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="Content-Type"                data-endpoint="PUTapi-staff-positions--id-"
-               value="application/json"
-               data-component="header">
-    <br>
-<p>Example: <code>application/json</code></p>
-            </div>
-                                <div style="padding-left: 28px; clear: unset;">
-                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
-&nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="Accept"                data-endpoint="PUTapi-staff-positions--id-"
-               value="application/json"
-               data-component="header">
-    <br>
-<p>Example: <code>application/json</code></p>
-            </div>
-                        <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
-                    <div style="padding-left: 28px; clear: unset;">
-                <b style="line-height: 2;"><code>id</code></b>&nbsp;&nbsp;
-<small>string</small>&nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="id"                data-endpoint="PUTapi-staff-positions--id-"
-               value="architecto"
-               data-component="url">
-    <br>
-<p>The ID of the staff position. Example: <code>architecto</code></p>
-            </div>
-                            <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
-        <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>title</code></b>&nbsp;&nbsp;
-<small>string</small>&nbsp;
-<i>optional</i> &nbsp;
-                <input type="text" style="display: none"
-                              name="title"                data-endpoint="PUTapi-staff-positions--id-"
-               value="Senior Software Developer"
-               data-component="body">
-    <br>
-<p>Position title. Example: <code>Senior Software Developer</code></p>
-        </div>
-                <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>department</code></b>&nbsp;&nbsp;
-<small>string</small>&nbsp;
-<i>optional</i> &nbsp;
-                <input type="text" style="display: none"
-                              name="department"                data-endpoint="PUTapi-staff-positions--id-"
-               value="IT"
-               data-component="body">
-    <br>
-<p>Department name. Example: <code>IT</code></p>
-        </div>
-                <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>description</code></b>&nbsp;&nbsp;
-<small>string</small>&nbsp;
-<i>optional</i> &nbsp;
-                <input type="text" style="display: none"
-                              name="description"                data-endpoint="PUTapi-staff-positions--id-"
-               value="Develops complex software applications"
-               data-component="body">
-    <br>
-<p>Position description. Example: <code>Develops complex software applications</code></p>
-        </div>
-                <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>base_salary</code></b>&nbsp;&nbsp;
-<small>numeric</small>&nbsp;
-<i>optional</i> &nbsp;
-                <input type="text" style="display: none"
-                              name="base_salary"                data-endpoint="PUTapi-staff-positions--id-"
-               value="7000"
-               data-component="body">
-    <br>
-<p>Base salary for this position. Example: <code>7000</code></p>
-        </div>
-                <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>status</code></b>&nbsp;&nbsp;
-<small>string</small>&nbsp;
-<i>optional</i> &nbsp;
-                <input type="text" style="display: none"
-                              name="status"                data-endpoint="PUTapi-staff-positions--id-"
-               value="active"
-               data-component="body">
-    <br>
-<p>Position status. Must be one of: active, inactive. Example: <code>active</code></p>
-        </div>
-        </form>
-
-                    <h2 id="staff-management-GETapi-staff-salaries">Get staff salaries</h2>
-
-<p>
-</p>
-
-<p>Returns salary records for staff members.</p>
-
-<span id="example-requests-GETapi-staff-salaries">
-<blockquote>Example request:</blockquote>
-
-
-<div class="bash-example">
-    <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost/api/staff-salaries?staff_id=1&amp;month=2025-10" \
-    --header "Content-Type: application/json" \
-    --header "Accept: application/json"</code></pre></div>
-
-
-<div class="javascript-example">
-    <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/staff-salaries"
+    "http://localhost/api/salary-advance-payments"
 );
 
 const params = {
     "staff_id": "1",
-    "month": "2025-10",
+    "month_year": "2025-10",
+    "payment_method": "Cash",
 };
 Object.keys(params)
     .forEach(key =&gt; url.searchParams.append(key, params[key]));
@@ -6734,73 +9177,65 @@ fetch(url, {
 
 </span>
 
-<span id="example-responses-GETapi-staff-salaries">
+<span id="example-responses-GETapi-salary-advance-payments">
             <blockquote>
             <p>Example response (200):</p>
         </blockquote>
                 <pre>
 
-<code class="language-json" style="max-height: 300px;">[
-    {
-        &quot;id&quot;: 1,
-        &quot;staff_id&quot;: 1,
-        &quot;basic_salary&quot;: 5000,
-        &quot;allowances&quot;: 1000,
-        &quot;deductions&quot;: 500,
-        &quot;net_salary&quot;: 5500,
-        &quot;month&quot;: &quot;2025-10&quot;,
-        &quot;status&quot;: &quot;paid&quot;,
-        &quot;staff&quot;: {
+<code class="language-json" style="max-height: 300px;">{
+    &quot;data&quot;: [
+        {
             &quot;id&quot;: 1,
-            &quot;employee&quot;: {
-                &quot;first_name&quot;: &quot;John&quot;,
-                &quot;last_name&quot;: &quot;Doe&quot;
-            },
-            &quot;position&quot;: {
-                &quot;title&quot;: &quot;Software Developer&quot;
-            }
+            &quot;staff_id&quot;: 1,
+            &quot;staff_name&quot;: &quot;John Doe&quot;,
+            &quot;amount_disbursed&quot;: &quot;10000.00&quot;,
+            &quot;month_year&quot;: &quot;2025-10&quot;,
+            &quot;disbursed_on&quot;: &quot;2025-10-18&quot;,
+            &quot;payment_method&quot;: &quot;Cash&quot;,
+            &quot;created_at&quot;: &quot;2025-10-18 10:30:00&quot;
         }
-    }
-]</code>
+    ]
+}</code>
  </pre>
     </span>
-<span id="execution-results-GETapi-staff-salaries" hidden>
+<span id="execution-results-GETapi-salary-advance-payments" hidden>
     <blockquote>Received response<span
-                id="execution-response-status-GETapi-staff-salaries"></span>:
+                id="execution-response-status-GETapi-salary-advance-payments"></span>:
     </blockquote>
-    <pre class="json"><code id="execution-response-content-GETapi-staff-salaries"
+    <pre class="json"><code id="execution-response-content-GETapi-salary-advance-payments"
       data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
 </span>
-<span id="execution-error-GETapi-staff-salaries" hidden>
+<span id="execution-error-GETapi-salary-advance-payments" hidden>
     <blockquote>Request failed with error:</blockquote>
-    <pre><code id="execution-error-message-GETapi-staff-salaries">
+    <pre><code id="execution-error-message-GETapi-salary-advance-payments">
 
 Tip: Check that you&#039;re properly connected to the network.
 If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
 You can check the Dev Tools console for debugging information.</code></pre>
 </span>
-<form id="form-GETapi-staff-salaries" data-method="GET"
-      data-path="api/staff-salaries"
+<form id="form-GETapi-salary-advance-payments" data-method="GET"
+      data-path="api/salary-advance-payments"
       data-authed="0"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
-      onsubmit="event.preventDefault(); executeTryOut('GETapi-staff-salaries', this);">
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-salary-advance-payments', this);">
     <h3>
         Request&nbsp;&nbsp;&nbsp;
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-tryout-GETapi-staff-salaries"
-                    onclick="tryItOut('GETapi-staff-salaries');">Try it out ⚡
+                    id="btn-tryout-GETapi-salary-advance-payments"
+                    onclick="tryItOut('GETapi-salary-advance-payments');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-canceltryout-GETapi-staff-salaries"
-                    onclick="cancelTryOut('GETapi-staff-salaries');" hidden>Cancel 🛑
+                    id="btn-canceltryout-GETapi-salary-advance-payments"
+                    onclick="cancelTryOut('GETapi-salary-advance-payments');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-executetryout-GETapi-staff-salaries"
+                    id="btn-executetryout-GETapi-salary-advance-payments"
                     data-initial-text="Send Request 💥"
                     data-loading-text="⏱ Sending..."
                     hidden>Send Request 💥
@@ -6808,7 +9243,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </h3>
             <p>
             <small class="badge badge-green">GET</small>
-            <b><code>api/staff-salaries</code></b>
+            <b><code>api/salary-advance-payments</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
                                 <div style="padding-left: 28px; clear: unset;">
@@ -6816,7 +9251,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Content-Type"                data-endpoint="GETapi-staff-salaries"
+                              name="Content-Type"                data-endpoint="GETapi-salary-advance-payments"
                value="application/json"
                data-component="header">
     <br>
@@ -6827,7 +9262,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Accept"                data-endpoint="GETapi-staff-salaries"
+                              name="Accept"                data-endpoint="GETapi-salary-advance-payments"
                value="application/json"
                data-component="header">
     <br>
@@ -6839,56 +9274,65 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <small>integer</small>&nbsp;
 <i>optional</i> &nbsp;
                 <input type="number" style="display: none"
-               step="any"               name="staff_id"                data-endpoint="GETapi-staff-salaries"
+               step="any"               name="staff_id"                data-endpoint="GETapi-salary-advance-payments"
                value="1"
                data-component="query">
     <br>
-<p>Filter salaries by staff ID. Example: <code>1</code></p>
+<p>Filter by staff ID. Example: <code>1</code></p>
             </div>
                                     <div style="padding-left: 28px; clear: unset;">
-                <b style="line-height: 2;"><code>month</code></b>&nbsp;&nbsp;
+                <b style="line-height: 2;"><code>month_year</code></b>&nbsp;&nbsp;
 <small>string</small>&nbsp;
 <i>optional</i> &nbsp;
                 <input type="text" style="display: none"
-                              name="month"                data-endpoint="GETapi-staff-salaries"
+                              name="month_year"                data-endpoint="GETapi-salary-advance-payments"
                value="2025-10"
                data-component="query">
     <br>
-<p>Filter by month (YYYY-MM). Example: <code>2025-10</code></p>
+<p>Filter by month and year. Example: <code>2025-10</code></p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>payment_method</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="text" style="display: none"
+                              name="payment_method"                data-endpoint="GETapi-salary-advance-payments"
+               value="Cash"
+               data-component="query">
+    <br>
+<p>Filter by payment method. Example: <code>Cash</code></p>
             </div>
                 </form>
 
-                    <h2 id="staff-management-POSTapi-staff-salaries">Create staff salary</h2>
+                    <h2 id="salary-advance-payments-POSTapi-salary-advance-payments">Create salary advance payment</h2>
 
 <p>
 </p>
 
-<p>Creates a new salary record for a staff member.</p>
+<p>Create a new salary advance payment record.</p>
 
-<span id="example-requests-POSTapi-staff-salaries">
+<span id="example-requests-POSTapi-salary-advance-payments">
 <blockquote>Example request:</blockquote>
 
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost/api/staff-salaries" \
+    "http://localhost/api/salary-advance-payments" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
     \"staff_id\": 1,
-    \"basic_salary\": \"5000\",
-    \"allowances\": \"1000\",
-    \"deductions\": \"500\",
-    \"net_salary\": \"5500\",
-    \"month\": \"2025-10\",
-    \"status\": \"paid\"
+    \"amount_disbursed\": \"10000.00\",
+    \"month_year\": \"2025-10\",
+    \"disbursed_on\": \"2025-10-18\",
+    \"payment_method\": \"Cash\"
 }"
 </code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/staff-salaries"
+    "http://localhost/api/salary-advance-payments"
 );
 
 const headers = {
@@ -6898,12 +9342,10 @@ const headers = {
 
 let body = {
     "staff_id": 1,
-    "basic_salary": "5000",
-    "allowances": "1000",
-    "deductions": "500",
-    "net_salary": "5500",
-    "month": "2025-10",
-    "status": "paid"
+    "amount_disbursed": "10000.00",
+    "month_year": "2025-10",
+    "disbursed_on": "2025-10-18",
+    "payment_method": "Cash"
 };
 
 fetch(url, {
@@ -6914,61 +9356,59 @@ fetch(url, {
 
 </span>
 
-<span id="example-responses-POSTapi-staff-salaries">
+<span id="example-responses-POSTapi-salary-advance-payments">
             <blockquote>
             <p>Example response (201):</p>
         </blockquote>
                 <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;id&quot;: 1,
-    &quot;staff_id&quot;: 1,
-    &quot;basic_salary&quot;: 5000,
-    &quot;allowances&quot;: 1000,
-    &quot;deductions&quot;: 500,
-    &quot;net_salary&quot;: 5500,
-    &quot;month&quot;: &quot;2025-10&quot;,
-    &quot;status&quot;: &quot;paid&quot;
+    &quot;message&quot;: &quot;Salary advance payment created successfully&quot;,
+    &quot;data&quot;: {
+        &quot;id&quot;: 1,
+        &quot;staff_id&quot;: 1,
+        &quot;amount_disbursed&quot;: &quot;10000.00&quot;
+    }
 }</code>
  </pre>
     </span>
-<span id="execution-results-POSTapi-staff-salaries" hidden>
+<span id="execution-results-POSTapi-salary-advance-payments" hidden>
     <blockquote>Received response<span
-                id="execution-response-status-POSTapi-staff-salaries"></span>:
+                id="execution-response-status-POSTapi-salary-advance-payments"></span>:
     </blockquote>
-    <pre class="json"><code id="execution-response-content-POSTapi-staff-salaries"
+    <pre class="json"><code id="execution-response-content-POSTapi-salary-advance-payments"
       data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
 </span>
-<span id="execution-error-POSTapi-staff-salaries" hidden>
+<span id="execution-error-POSTapi-salary-advance-payments" hidden>
     <blockquote>Request failed with error:</blockquote>
-    <pre><code id="execution-error-message-POSTapi-staff-salaries">
+    <pre><code id="execution-error-message-POSTapi-salary-advance-payments">
 
 Tip: Check that you&#039;re properly connected to the network.
 If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
 You can check the Dev Tools console for debugging information.</code></pre>
 </span>
-<form id="form-POSTapi-staff-salaries" data-method="POST"
-      data-path="api/staff-salaries"
+<form id="form-POSTapi-salary-advance-payments" data-method="POST"
+      data-path="api/salary-advance-payments"
       data-authed="0"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
-      onsubmit="event.preventDefault(); executeTryOut('POSTapi-staff-salaries', this);">
+      onsubmit="event.preventDefault(); executeTryOut('POSTapi-salary-advance-payments', this);">
     <h3>
         Request&nbsp;&nbsp;&nbsp;
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-tryout-POSTapi-staff-salaries"
-                    onclick="tryItOut('POSTapi-staff-salaries');">Try it out ⚡
+                    id="btn-tryout-POSTapi-salary-advance-payments"
+                    onclick="tryItOut('POSTapi-salary-advance-payments');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-canceltryout-POSTapi-staff-salaries"
-                    onclick="cancelTryOut('POSTapi-staff-salaries');" hidden>Cancel 🛑
+                    id="btn-canceltryout-POSTapi-salary-advance-payments"
+                    onclick="cancelTryOut('POSTapi-salary-advance-payments');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-executetryout-POSTapi-staff-salaries"
+                    id="btn-executetryout-POSTapi-salary-advance-payments"
                     data-initial-text="Send Request 💥"
                     data-loading-text="⏱ Sending..."
                     hidden>Send Request 💥
@@ -6976,7 +9416,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </h3>
             <p>
             <small class="badge badge-black">POST</small>
-            <b><code>api/staff-salaries</code></b>
+            <b><code>api/salary-advance-payments</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
                                 <div style="padding-left: 28px; clear: unset;">
@@ -6984,7 +9424,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Content-Type"                data-endpoint="POSTapi-staff-salaries"
+                              name="Content-Type"                data-endpoint="POSTapi-salary-advance-payments"
                value="application/json"
                data-component="header">
     <br>
@@ -6995,7 +9435,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Accept"                data-endpoint="POSTapi-staff-salaries"
+                              name="Accept"                data-endpoint="POSTapi-salary-advance-payments"
                value="application/json"
                data-component="header">
     <br>
@@ -7007,106 +9447,421 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <small>integer</small>&nbsp;
  &nbsp;
                 <input type="number" style="display: none"
-               step="any"               name="staff_id"                data-endpoint="POSTapi-staff-salaries"
+               step="any"               name="staff_id"                data-endpoint="POSTapi-salary-advance-payments"
                value="1"
                data-component="body">
     <br>
-<p>Staff ID. Example: <code>1</code></p>
+<p>The staff ID. Example: <code>1</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>basic_salary</code></b>&nbsp;&nbsp;
+            <b style="line-height: 2;"><code>amount_disbursed</code></b>&nbsp;&nbsp;
 <small>numeric</small>&nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="basic_salary"                data-endpoint="POSTapi-staff-salaries"
-               value="5000"
+                              name="amount_disbursed"                data-endpoint="POSTapi-salary-advance-payments"
+               value="10000.00"
                data-component="body">
     <br>
-<p>Basic salary amount. Example: <code>5000</code></p>
+<p>The amount disbursed. Example: <code>10000.00</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>allowances</code></b>&nbsp;&nbsp;
-<small>numeric</small>&nbsp;
-<i>optional</i> &nbsp;
-                <input type="text" style="display: none"
-                              name="allowances"                data-endpoint="POSTapi-staff-salaries"
-               value="1000"
-               data-component="body">
-    <br>
-<p>Allowances amount. Example: <code>1000</code></p>
-        </div>
-                <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>deductions</code></b>&nbsp;&nbsp;
-<small>numeric</small>&nbsp;
-<i>optional</i> &nbsp;
-                <input type="text" style="display: none"
-                              name="deductions"                data-endpoint="POSTapi-staff-salaries"
-               value="500"
-               data-component="body">
-    <br>
-<p>Deductions amount. Example: <code>500</code></p>
-        </div>
-                <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>net_salary</code></b>&nbsp;&nbsp;
-<small>numeric</small>&nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="net_salary"                data-endpoint="POSTapi-staff-salaries"
-               value="5500"
-               data-component="body">
-    <br>
-<p>Net salary amount. Example: <code>5500</code></p>
-        </div>
-                <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>month</code></b>&nbsp;&nbsp;
+            <b style="line-height: 2;"><code>month_year</code></b>&nbsp;&nbsp;
 <small>string</small>&nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="month"                data-endpoint="POSTapi-staff-salaries"
+                              name="month_year"                data-endpoint="POSTapi-salary-advance-payments"
                value="2025-10"
                data-component="body">
     <br>
-<p>Month (YYYY-MM). Example: <code>2025-10</code></p>
+<p>Month and year. Example: <code>2025-10</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>status</code></b>&nbsp;&nbsp;
+            <b style="line-height: 2;"><code>disbursed_on</code></b>&nbsp;&nbsp;
+<small>date</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="disbursed_on"                data-endpoint="POSTapi-salary-advance-payments"
+               value="2025-10-18"
+               data-component="body">
+    <br>
+<p>Date of disbursement. Example: <code>2025-10-18</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>payment_method</code></b>&nbsp;&nbsp;
 <small>string</small>&nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="status"                data-endpoint="POSTapi-staff-salaries"
-               value="paid"
+                              name="payment_method"                data-endpoint="POSTapi-salary-advance-payments"
+               value="Cash"
                data-component="body">
     <br>
-<p>Salary status. Must be one of: pending, paid, cancelled. Example: <code>paid</code></p>
+<p>Payment method. Example: <code>Cash</code></p>
         </div>
         </form>
 
-                    <h2 id="staff-management-GETapi-staff-advances">Get staff advances</h2>
+                    <h2 id="salary-advance-payments-PUTapi-salary-advance-payments--id-">Update salary advance payment</h2>
 
 <p>
 </p>
 
-<p>Returns advance records for staff members.</p>
+<p>Update an existing salary advance payment record.</p>
 
-<span id="example-requests-GETapi-staff-advances">
+<span id="example-requests-PUTapi-salary-advance-payments--id-">
 <blockquote>Example request:</blockquote>
 
 
 <div class="bash-example">
-    <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost/api/staff-advances?staff_id=1&amp;status=pending" \
+    <pre><code class="language-bash">curl --request PUT \
+    "http://localhost/api/salary-advance-payments/1" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json" \
+    --data "{
+    \"staff_id\": 1,
+    \"amount_disbursed\": \"12000.00\",
+    \"month_year\": \"2025-10\",
+    \"disbursed_on\": \"2025-10-18\",
+    \"payment_method\": \"Bank Transfer\"
+}"
+</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost/api/salary-advance-payments/1"
+);
+
+const headers = {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+let body = {
+    "staff_id": 1,
+    "amount_disbursed": "12000.00",
+    "month_year": "2025-10",
+    "disbursed_on": "2025-10-18",
+    "payment_method": "Bank Transfer"
+};
+
+fetch(url, {
+    method: "PUT",
+    headers,
+    body: JSON.stringify(body),
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-PUTapi-salary-advance-payments--id-">
+            <blockquote>
+            <p>Example response (200):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;Salary advance payment updated successfully&quot;
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-PUTapi-salary-advance-payments--id-" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-PUTapi-salary-advance-payments--id-"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-PUTapi-salary-advance-payments--id-"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-PUTapi-salary-advance-payments--id-" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-PUTapi-salary-advance-payments--id-">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-PUTapi-salary-advance-payments--id-" data-method="PUT"
+      data-path="api/salary-advance-payments/{id}"
+      data-authed="0"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('PUTapi-salary-advance-payments--id-', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-PUTapi-salary-advance-payments--id-"
+                    onclick="tryItOut('PUTapi-salary-advance-payments--id-');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-PUTapi-salary-advance-payments--id-"
+                    onclick="cancelTryOut('PUTapi-salary-advance-payments--id-');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-PUTapi-salary-advance-payments--id-"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-darkblue">PUT</small>
+            <b><code>api/salary-advance-payments/{id}</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="PUTapi-salary-advance-payments--id-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="PUTapi-salary-advance-payments--id-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>id</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="id"                data-endpoint="PUTapi-salary-advance-payments--id-"
+               value="1"
+               data-component="url">
+    <br>
+<p>The salary advance payment ID. Example: <code>1</code></p>
+            </div>
+                            <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>staff_id</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="staff_id"                data-endpoint="PUTapi-salary-advance-payments--id-"
+               value="1"
+               data-component="body">
+    <br>
+<p>The staff ID. Example: <code>1</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>amount_disbursed</code></b>&nbsp;&nbsp;
+<small>numeric</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="text" style="display: none"
+                              name="amount_disbursed"                data-endpoint="PUTapi-salary-advance-payments--id-"
+               value="12000.00"
+               data-component="body">
+    <br>
+<p>The amount disbursed. Example: <code>12000.00</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>month_year</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="text" style="display: none"
+                              name="month_year"                data-endpoint="PUTapi-salary-advance-payments--id-"
+               value="2025-10"
+               data-component="body">
+    <br>
+<p>Month and year. Example: <code>2025-10</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>disbursed_on</code></b>&nbsp;&nbsp;
+<small>date</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="text" style="display: none"
+                              name="disbursed_on"                data-endpoint="PUTapi-salary-advance-payments--id-"
+               value="2025-10-18"
+               data-component="body">
+    <br>
+<p>Date of disbursement. Example: <code>2025-10-18</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>payment_method</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="text" style="display: none"
+                              name="payment_method"                data-endpoint="PUTapi-salary-advance-payments--id-"
+               value="Bank Transfer"
+               data-component="body">
+    <br>
+<p>Payment method. Example: <code>Bank Transfer</code></p>
+        </div>
+        </form>
+
+                    <h2 id="salary-advance-payments-DELETEapi-salary-advance-payments--id-">Delete salary advance payment</h2>
+
+<p>
+</p>
+
+<p>Delete a salary advance payment record.</p>
+
+<span id="example-requests-DELETEapi-salary-advance-payments--id-">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request DELETE \
+    "http://localhost/api/salary-advance-payments/1" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/staff-advances"
+    "http://localhost/api/salary-advance-payments/1"
+);
+
+const headers = {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+fetch(url, {
+    method: "DELETE",
+    headers,
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-DELETEapi-salary-advance-payments--id-">
+            <blockquote>
+            <p>Example response (200):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;Salary advance payment deleted successfully&quot;
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-DELETEapi-salary-advance-payments--id-" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-DELETEapi-salary-advance-payments--id-"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-DELETEapi-salary-advance-payments--id-"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-DELETEapi-salary-advance-payments--id-" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-DELETEapi-salary-advance-payments--id-">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-DELETEapi-salary-advance-payments--id-" data-method="DELETE"
+      data-path="api/salary-advance-payments/{id}"
+      data-authed="0"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('DELETEapi-salary-advance-payments--id-', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-DELETEapi-salary-advance-payments--id-"
+                    onclick="tryItOut('DELETEapi-salary-advance-payments--id-');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-DELETEapi-salary-advance-payments--id-"
+                    onclick="cancelTryOut('DELETEapi-salary-advance-payments--id-');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-DELETEapi-salary-advance-payments--id-"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-red">DELETE</small>
+            <b><code>api/salary-advance-payments/{id}</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="DELETEapi-salary-advance-payments--id-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="DELETEapi-salary-advance-payments--id-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>id</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="id"                data-endpoint="DELETEapi-salary-advance-payments--id-"
+               value="1"
+               data-component="url">
+    <br>
+<p>The salary advance payment ID. Example: <code>1</code></p>
+            </div>
+                    </form>
+
+                <h1 id="salary-payments">Salary Payments</h1>
+
+    
+
+                                <h2 id="salary-payments-GETapi-salary-payments">Get salary payments</h2>
+
+<p>
+</p>
+
+<p>Retrieve a list of all salary payments with optional filtering.</p>
+
+<span id="example-requests-GETapi-salary-payments">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request GET \
+    --get "http://localhost/api/salary-payments?staff_id=1&amp;month_year=2025-10&amp;payment_type=bulk&amp;batch_id=uuid-string" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json"</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost/api/salary-payments"
 );
 
 const params = {
     "staff_id": "1",
-    "status": "pending",
+    "month_year": "2025-10",
+    "payment_type": "bulk",
+    "batch_id": "uuid-string",
 };
 Object.keys(params)
     .forEach(key =&gt; url.searchParams.append(key, params[key]));
@@ -7123,70 +9878,66 @@ fetch(url, {
 
 </span>
 
-<span id="example-responses-GETapi-staff-advances">
+<span id="example-responses-GETapi-salary-payments">
             <blockquote>
             <p>Example response (200):</p>
         </blockquote>
                 <pre>
 
-<code class="language-json" style="max-height: 300px;">[
-    {
-        &quot;id&quot;: 1,
-        &quot;staff_id&quot;: 1,
-        &quot;amount&quot;: 1000,
-        &quot;advance_date&quot;: &quot;2025-10-15&quot;,
-        &quot;reason&quot;: &quot;Emergency expenses&quot;,
-        &quot;repayment_months&quot;: 5,
-        &quot;monthly_deduction&quot;: 200,
-        &quot;status&quot;: &quot;approved&quot;,
-        &quot;staff&quot;: {
+<code class="language-json" style="max-height: 300px;">{
+    &quot;data&quot;: [
+        {
             &quot;id&quot;: 1,
-            &quot;employee&quot;: {
-                &quot;first_name&quot;: &quot;John&quot;,
-                &quot;last_name&quot;: &quot;Doe&quot;
-            }
+            &quot;staff_id&quot;: 1,
+            &quot;staff_name&quot;: &quot;John Doe&quot;,
+            &quot;payment_type&quot;: &quot;single&quot;,
+            &quot;amount&quot;: &quot;50000.00&quot;,
+            &quot;month_year&quot;: &quot;2025-10&quot;,
+            &quot;disbursed_on&quot;: &quot;2025-10-18&quot;,
+            &quot;payment_method&quot;: &quot;Bank Transfer&quot;,
+            &quot;batch_id&quot;: null
         }
-    }
-]</code>
+    ]
+}</code>
  </pre>
     </span>
-<span id="execution-results-GETapi-staff-advances" hidden>
+<span id="execution-results-GETapi-salary-payments" hidden>
     <blockquote>Received response<span
-                id="execution-response-status-GETapi-staff-advances"></span>:
+                id="execution-response-status-GETapi-salary-payments"></span>:
     </blockquote>
-    <pre class="json"><code id="execution-response-content-GETapi-staff-advances"
+    <pre class="json"><code id="execution-response-content-GETapi-salary-payments"
       data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
 </span>
-<span id="execution-error-GETapi-staff-advances" hidden>
+<span id="execution-error-GETapi-salary-payments" hidden>
     <blockquote>Request failed with error:</blockquote>
-    <pre><code id="execution-error-message-GETapi-staff-advances">
+    <pre><code id="execution-error-message-GETapi-salary-payments">
 
 Tip: Check that you&#039;re properly connected to the network.
 If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
 You can check the Dev Tools console for debugging information.</code></pre>
 </span>
-<form id="form-GETapi-staff-advances" data-method="GET"
-      data-path="api/staff-advances"
+<form id="form-GETapi-salary-payments" data-method="GET"
+      data-path="api/salary-payments"
       data-authed="0"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
-      onsubmit="event.preventDefault(); executeTryOut('GETapi-staff-advances', this);">
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-salary-payments', this);">
     <h3>
         Request&nbsp;&nbsp;&nbsp;
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-tryout-GETapi-staff-advances"
-                    onclick="tryItOut('GETapi-staff-advances');">Try it out ⚡
+                    id="btn-tryout-GETapi-salary-payments"
+                    onclick="tryItOut('GETapi-salary-payments');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-canceltryout-GETapi-staff-advances"
-                    onclick="cancelTryOut('GETapi-staff-advances');" hidden>Cancel 🛑
+                    id="btn-canceltryout-GETapi-salary-payments"
+                    onclick="cancelTryOut('GETapi-salary-payments');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-executetryout-GETapi-staff-advances"
+                    id="btn-executetryout-GETapi-salary-payments"
                     data-initial-text="Send Request 💥"
                     data-loading-text="⏱ Sending..."
                     hidden>Send Request 💥
@@ -7194,7 +9945,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </h3>
             <p>
             <small class="badge badge-green">GET</small>
-            <b><code>api/staff-advances</code></b>
+            <b><code>api/salary-payments</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
                                 <div style="padding-left: 28px; clear: unset;">
@@ -7202,7 +9953,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Content-Type"                data-endpoint="GETapi-staff-advances"
+                              name="Content-Type"                data-endpoint="GETapi-salary-payments"
                value="application/json"
                data-component="header">
     <br>
@@ -7213,7 +9964,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Accept"                data-endpoint="GETapi-staff-advances"
+                              name="Accept"                data-endpoint="GETapi-salary-payments"
                value="application/json"
                data-component="header">
     <br>
@@ -7225,56 +9976,82 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <small>integer</small>&nbsp;
 <i>optional</i> &nbsp;
                 <input type="number" style="display: none"
-               step="any"               name="staff_id"                data-endpoint="GETapi-staff-advances"
+               step="any"               name="staff_id"                data-endpoint="GETapi-salary-payments"
                value="1"
                data-component="query">
     <br>
-<p>Filter advances by staff ID. Example: <code>1</code></p>
+<p>Filter by staff ID. Example: <code>1</code></p>
             </div>
                                     <div style="padding-left: 28px; clear: unset;">
-                <b style="line-height: 2;"><code>status</code></b>&nbsp;&nbsp;
+                <b style="line-height: 2;"><code>month_year</code></b>&nbsp;&nbsp;
 <small>string</small>&nbsp;
 <i>optional</i> &nbsp;
                 <input type="text" style="display: none"
-                              name="status"                data-endpoint="GETapi-staff-advances"
-               value="pending"
+                              name="month_year"                data-endpoint="GETapi-salary-payments"
+               value="2025-10"
                data-component="query">
     <br>
-<p>Filter by status. Example: <code>pending</code></p>
+<p>Filter by month and year. Example: <code>2025-10</code></p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>payment_type</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="text" style="display: none"
+                              name="payment_type"                data-endpoint="GETapi-salary-payments"
+               value="bulk"
+               data-component="query">
+    <br>
+<p>Filter by payment type (single, bulk). Example: <code>bulk</code></p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>batch_id</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="text" style="display: none"
+                              name="batch_id"                data-endpoint="GETapi-salary-payments"
+               value="uuid-string"
+               data-component="query">
+    <br>
+<p>Filter by batch ID. Example: <code>uuid-string</code></p>
             </div>
                 </form>
 
-                    <h2 id="staff-management-POSTapi-staff-advances">Create staff advance</h2>
+                    <h2 id="salary-payments-POSTapi-salary-payments">Create salary payment</h2>
 
 <p>
 </p>
 
-<p>Creates a new advance record for a staff member.</p>
+<p>Create a new salary payment record (single or bulk).</p>
 
-<span id="example-requests-POSTapi-staff-advances">
+<span id="example-requests-POSTapi-salary-payments">
 <blockquote>Example request:</blockquote>
 
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost/api/staff-advances" \
+    "http://localhost/api/salary-payments" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
+    \"payment_type\": \"single\",
+    \"month_year\": \"2025-10\",
+    \"disbursed_on\": \"2025-10-18\",
+    \"payment_method\": \"Bank Transfer\",
+    \"staff_ids\": [
+        1,
+        2,
+        3
+    ],
     \"staff_id\": 1,
-    \"amount\": \"1000\",
-    \"advance_date\": \"2025-10-15\",
-    \"reason\": \"Emergency expenses\",
-    \"repayment_months\": 5,
-    \"monthly_deduction\": \"200\",
-    \"status\": \"approved\"
+    \"amount\": \"50000.00\"
 }"
 </code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/staff-advances"
+    "http://localhost/api/salary-payments"
 );
 
 const headers = {
@@ -7283,13 +10060,17 @@ const headers = {
 };
 
 let body = {
+    "payment_type": "single",
+    "month_year": "2025-10",
+    "disbursed_on": "2025-10-18",
+    "payment_method": "Bank Transfer",
+    "staff_ids": [
+        1,
+        2,
+        3
+    ],
     "staff_id": 1,
-    "amount": "1000",
-    "advance_date": "2025-10-15",
-    "reason": "Emergency expenses",
-    "repayment_months": 5,
-    "monthly_deduction": "200",
-    "status": "approved"
+    "amount": "50000.00"
 };
 
 fetch(url, {
@@ -7300,61 +10081,60 @@ fetch(url, {
 
 </span>
 
-<span id="example-responses-POSTapi-staff-advances">
+<span id="example-responses-POSTapi-salary-payments">
             <blockquote>
             <p>Example response (201):</p>
         </blockquote>
                 <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;id&quot;: 1,
-    &quot;staff_id&quot;: 1,
-    &quot;amount&quot;: 1000,
-    &quot;advance_date&quot;: &quot;2025-10-15&quot;,
-    &quot;reason&quot;: &quot;Emergency expenses&quot;,
-    &quot;repayment_months&quot;: 5,
-    &quot;monthly_deduction&quot;: 200,
-    &quot;status&quot;: &quot;approved&quot;
+    &quot;message&quot;: &quot;Salary payment created successfully&quot;,
+    &quot;data&quot;: {
+        &quot;id&quot;: 1,
+        &quot;staff_id&quot;: 1,
+        &quot;payment_type&quot;: &quot;single&quot;,
+        &quot;amount&quot;: &quot;50000.00&quot;
+    }
 }</code>
  </pre>
     </span>
-<span id="execution-results-POSTapi-staff-advances" hidden>
+<span id="execution-results-POSTapi-salary-payments" hidden>
     <blockquote>Received response<span
-                id="execution-response-status-POSTapi-staff-advances"></span>:
+                id="execution-response-status-POSTapi-salary-payments"></span>:
     </blockquote>
-    <pre class="json"><code id="execution-response-content-POSTapi-staff-advances"
+    <pre class="json"><code id="execution-response-content-POSTapi-salary-payments"
       data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
 </span>
-<span id="execution-error-POSTapi-staff-advances" hidden>
+<span id="execution-error-POSTapi-salary-payments" hidden>
     <blockquote>Request failed with error:</blockquote>
-    <pre><code id="execution-error-message-POSTapi-staff-advances">
+    <pre><code id="execution-error-message-POSTapi-salary-payments">
 
 Tip: Check that you&#039;re properly connected to the network.
 If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
 You can check the Dev Tools console for debugging information.</code></pre>
 </span>
-<form id="form-POSTapi-staff-advances" data-method="POST"
-      data-path="api/staff-advances"
+<form id="form-POSTapi-salary-payments" data-method="POST"
+      data-path="api/salary-payments"
       data-authed="0"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
-      onsubmit="event.preventDefault(); executeTryOut('POSTapi-staff-advances', this);">
+      onsubmit="event.preventDefault(); executeTryOut('POSTapi-salary-payments', this);">
     <h3>
         Request&nbsp;&nbsp;&nbsp;
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-tryout-POSTapi-staff-advances"
-                    onclick="tryItOut('POSTapi-staff-advances');">Try it out ⚡
+                    id="btn-tryout-POSTapi-salary-payments"
+                    onclick="tryItOut('POSTapi-salary-payments');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-canceltryout-POSTapi-staff-advances"
-                    onclick="cancelTryOut('POSTapi-staff-advances');" hidden>Cancel 🛑
+                    id="btn-canceltryout-POSTapi-salary-payments"
+                    onclick="cancelTryOut('POSTapi-salary-payments');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-executetryout-POSTapi-staff-advances"
+                    id="btn-executetryout-POSTapi-salary-payments"
                     data-initial-text="Send Request 💥"
                     data-loading-text="⏱ Sending..."
                     hidden>Send Request 💥
@@ -7362,7 +10142,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </h3>
             <p>
             <small class="badge badge-black">POST</small>
-            <b><code>api/staff-advances</code></b>
+            <b><code>api/salary-payments</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
                                 <div style="padding-left: 28px; clear: unset;">
@@ -7370,7 +10150,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Content-Type"                data-endpoint="POSTapi-staff-advances"
+                              name="Content-Type"                data-endpoint="POSTapi-salary-payments"
                value="application/json"
                data-component="header">
     <br>
@@ -7381,7 +10161,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Accept"                data-endpoint="POSTapi-staff-advances"
+                              name="Accept"                data-endpoint="POSTapi-salary-payments"
                value="application/json"
                data-component="header">
     <br>
@@ -7389,110 +10169,116 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </div>
                                 <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
         <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>payment_type</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="payment_type"                data-endpoint="POSTapi-salary-payments"
+               value="single"
+               data-component="body">
+    <br>
+<p>Payment type: single or bulk. Example: <code>single</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>month_year</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="month_year"                data-endpoint="POSTapi-salary-payments"
+               value="2025-10"
+               data-component="body">
+    <br>
+<p>Month and year. Example: <code>2025-10</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>disbursed_on</code></b>&nbsp;&nbsp;
+<small>date</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="disbursed_on"                data-endpoint="POSTapi-salary-payments"
+               value="2025-10-18"
+               data-component="body">
+    <br>
+<p>Date of disbursement. Example: <code>2025-10-18</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>payment_method</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="payment_method"                data-endpoint="POSTapi-salary-payments"
+               value="Bank Transfer"
+               data-component="body">
+    <br>
+<p>Payment method. Example: <code>Bank Transfer</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>staff_ids</code></b>&nbsp;&nbsp;
+<small>string[]</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="staff_ids[0]"                data-endpoint="POSTapi-salary-payments"
+               data-component="body">
+        <input type="text" style="display: none"
+               name="staff_ids[1]"                data-endpoint="POSTapi-salary-payments"
+               data-component="body">
+    <br>
+<p>if payment_type is bulk. Array of staff IDs.</p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>staff_id</code></b>&nbsp;&nbsp;
 <small>integer</small>&nbsp;
  &nbsp;
                 <input type="number" style="display: none"
-               step="any"               name="staff_id"                data-endpoint="POSTapi-staff-advances"
+               step="any"               name="staff_id"                data-endpoint="POSTapi-salary-payments"
                value="1"
                data-component="body">
     <br>
-<p>Staff ID. Example: <code>1</code></p>
+<p>if payment_type is single. The staff ID. Example: <code>1</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>amount</code></b>&nbsp;&nbsp;
 <small>numeric</small>&nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="amount"                data-endpoint="POSTapi-staff-advances"
-               value="1000"
+                              name="amount"                data-endpoint="POSTapi-salary-payments"
+               value="50000.00"
                data-component="body">
     <br>
-<p>Advance amount. Example: <code>1000</code></p>
-        </div>
-                <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>advance_date</code></b>&nbsp;&nbsp;
-<small>date</small>&nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="advance_date"                data-endpoint="POSTapi-staff-advances"
-               value="2025-10-15"
-               data-component="body">
-    <br>
-<p>Advance date. Example: <code>2025-10-15</code></p>
-        </div>
-                <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>reason</code></b>&nbsp;&nbsp;
-<small>string</small>&nbsp;
-<i>optional</i> &nbsp;
-                <input type="text" style="display: none"
-                              name="reason"                data-endpoint="POSTapi-staff-advances"
-               value="Emergency expenses"
-               data-component="body">
-    <br>
-<p>Reason for advance. Example: <code>Emergency expenses</code></p>
-        </div>
-                <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>repayment_months</code></b>&nbsp;&nbsp;
-<small>integer</small>&nbsp;
-<i>optional</i> &nbsp;
-                <input type="number" style="display: none"
-               step="any"               name="repayment_months"                data-endpoint="POSTapi-staff-advances"
-               value="5"
-               data-component="body">
-    <br>
-<p>Number of months for repayment. Example: <code>5</code></p>
-        </div>
-                <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>monthly_deduction</code></b>&nbsp;&nbsp;
-<small>numeric</small>&nbsp;
-<i>optional</i> &nbsp;
-                <input type="text" style="display: none"
-                              name="monthly_deduction"                data-endpoint="POSTapi-staff-advances"
-               value="200"
-               data-component="body">
-    <br>
-<p>Monthly deduction amount. Example: <code>200</code></p>
-        </div>
-                <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>status</code></b>&nbsp;&nbsp;
-<small>string</small>&nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="status"                data-endpoint="POSTapi-staff-advances"
-               value="approved"
-               data-component="body">
-    <br>
-<p>Advance status. Must be one of: pending, approved, rejected, completed. Example: <code>approved</code></p>
+<p>if payment_type is single. Amount for single payment. Example: <code>50000.00</code></p>
         </div>
         </form>
 
-                    <h2 id="staff-management-POSTapi-staff-payroll-process">Process staff payroll</h2>
+                    <h2 id="salary-payments-PUTapi-salary-payments--id-">Update salary payment</h2>
 
 <p>
 </p>
 
-<p>Processes payroll for all active staff members for a given month.</p>
+<p>Update an existing salary payment record.</p>
 
-<span id="example-requests-POSTapi-staff-payroll-process">
+<span id="example-requests-PUTapi-salary-payments--id-">
 <blockquote>Example request:</blockquote>
 
 
 <div class="bash-example">
-    <pre><code class="language-bash">curl --request POST \
-    "http://localhost/api/staff-payroll/process" \
+    <pre><code class="language-bash">curl --request PUT \
+    "http://localhost/api/salary-payments/1" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"month\": \"2025-10\",
-    \"process_date\": \"2025-10-31\"
+    \"staff_id\": 1,
+    \"payment_type\": \"single\",
+    \"month_year\": \"2025-10\",
+    \"disbursed_on\": \"2025-10-18\",
+    \"payment_method\": \"Cash\",
+    \"amount\": \"55000.00\"
 }"
 </code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost/api/staff-payroll/process"
+    "http://localhost/api/salary-payments/1"
 );
 
 const headers = {
@@ -7501,86 +10287,78 @@ const headers = {
 };
 
 let body = {
-    "month": "2025-10",
-    "process_date": "2025-10-31"
+    "staff_id": 1,
+    "payment_type": "single",
+    "month_year": "2025-10",
+    "disbursed_on": "2025-10-18",
+    "payment_method": "Cash",
+    "amount": "55000.00"
 };
 
 fetch(url, {
-    method: "POST",
+    method: "PUT",
     headers,
     body: JSON.stringify(body),
 }).then(response =&gt; response.json());</code></pre></div>
 
 </span>
 
-<span id="example-responses-POSTapi-staff-payroll-process">
+<span id="example-responses-PUTapi-salary-payments--id-">
             <blockquote>
             <p>Example response (200):</p>
         </blockquote>
                 <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;message&quot;: &quot;Payroll processed successfully&quot;,
-    &quot;processed_records&quot;: 15,
-    &quot;total_amount&quot;: 75000,
-    &quot;payroll_records&quot;: [
-        {
-            &quot;id&quot;: 1,
-            &quot;staff_id&quot;: 1,
-            &quot;basic_salary&quot;: 5000,
-            &quot;net_salary&quot;: 4800,
-            &quot;month&quot;: &quot;2025-10&quot;,
-            &quot;status&quot;: &quot;paid&quot;
-        }
-    ]
+    &quot;message&quot;: &quot;Salary payment updated successfully&quot;
 }</code>
  </pre>
     </span>
-<span id="execution-results-POSTapi-staff-payroll-process" hidden>
+<span id="execution-results-PUTapi-salary-payments--id-" hidden>
     <blockquote>Received response<span
-                id="execution-response-status-POSTapi-staff-payroll-process"></span>:
+                id="execution-response-status-PUTapi-salary-payments--id-"></span>:
     </blockquote>
-    <pre class="json"><code id="execution-response-content-POSTapi-staff-payroll-process"
+    <pre class="json"><code id="execution-response-content-PUTapi-salary-payments--id-"
       data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
 </span>
-<span id="execution-error-POSTapi-staff-payroll-process" hidden>
+<span id="execution-error-PUTapi-salary-payments--id-" hidden>
     <blockquote>Request failed with error:</blockquote>
-    <pre><code id="execution-error-message-POSTapi-staff-payroll-process">
+    <pre><code id="execution-error-message-PUTapi-salary-payments--id-">
 
 Tip: Check that you&#039;re properly connected to the network.
 If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
 You can check the Dev Tools console for debugging information.</code></pre>
 </span>
-<form id="form-POSTapi-staff-payroll-process" data-method="POST"
-      data-path="api/staff-payroll/process"
+<form id="form-PUTapi-salary-payments--id-" data-method="PUT"
+      data-path="api/salary-payments/{id}"
       data-authed="0"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
-      onsubmit="event.preventDefault(); executeTryOut('POSTapi-staff-payroll-process', this);">
+      onsubmit="event.preventDefault(); executeTryOut('PUTapi-salary-payments--id-', this);">
     <h3>
         Request&nbsp;&nbsp;&nbsp;
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-tryout-POSTapi-staff-payroll-process"
-                    onclick="tryItOut('POSTapi-staff-payroll-process');">Try it out ⚡
+                    id="btn-tryout-PUTapi-salary-payments--id-"
+                    onclick="tryItOut('PUTapi-salary-payments--id-');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-canceltryout-POSTapi-staff-payroll-process"
-                    onclick="cancelTryOut('POSTapi-staff-payroll-process');" hidden>Cancel 🛑
+                    id="btn-canceltryout-PUTapi-salary-payments--id-"
+                    onclick="cancelTryOut('PUTapi-salary-payments--id-');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-executetryout-POSTapi-staff-payroll-process"
+                    id="btn-executetryout-PUTapi-salary-payments--id-"
                     data-initial-text="Send Request 💥"
                     data-loading-text="⏱ Sending..."
                     hidden>Send Request 💥
             </button>
             </h3>
             <p>
-            <small class="badge badge-black">POST</small>
-            <b><code>api/staff-payroll/process</code></b>
+            <small class="badge badge-darkblue">PUT</small>
+            <b><code>api/salary-payments/{id}</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
                                 <div style="padding-left: 28px; clear: unset;">
@@ -7588,7 +10366,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Content-Type"                data-endpoint="POSTapi-staff-payroll-process"
+                              name="Content-Type"                data-endpoint="PUTapi-salary-payments--id-"
                value="application/json"
                data-component="header">
     <br>
@@ -7599,36 +10377,351 @@ You can check the Dev Tools console for debugging information.</code></pre>
 &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Accept"                data-endpoint="POSTapi-staff-payroll-process"
+                              name="Accept"                data-endpoint="PUTapi-salary-payments--id-"
                value="application/json"
                data-component="header">
     <br>
 <p>Example: <code>application/json</code></p>
             </div>
-                                <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
-        <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>month</code></b>&nbsp;&nbsp;
-<small>string</small>&nbsp;
+                        <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>id</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
  &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="id"                data-endpoint="PUTapi-salary-payments--id-"
+               value="1"
+               data-component="url">
+    <br>
+<p>The salary payment ID. Example: <code>1</code></p>
+            </div>
+                            <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>staff_id</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="staff_id"                data-endpoint="PUTapi-salary-payments--id-"
+               value="1"
+               data-component="body">
+    <br>
+<p>The staff ID. Example: <code>1</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>payment_type</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
                 <input type="text" style="display: none"
-                              name="month"                data-endpoint="POSTapi-staff-payroll-process"
+                              name="payment_type"                data-endpoint="PUTapi-salary-payments--id-"
+               value="single"
+               data-component="body">
+    <br>
+<p>Payment type. Example: <code>single</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>month_year</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="text" style="display: none"
+                              name="month_year"                data-endpoint="PUTapi-salary-payments--id-"
                value="2025-10"
                data-component="body">
     <br>
-<p>Month to process payroll for (YYYY-MM). Example: <code>2025-10</code></p>
+<p>Month and year. Example: <code>2025-10</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>process_date</code></b>&nbsp;&nbsp;
+            <b style="line-height: 2;"><code>disbursed_on</code></b>&nbsp;&nbsp;
 <small>date</small>&nbsp;
- &nbsp;
+<i>optional</i> &nbsp;
                 <input type="text" style="display: none"
-                              name="process_date"                data-endpoint="POSTapi-staff-payroll-process"
-               value="2025-10-31"
+                              name="disbursed_on"                data-endpoint="PUTapi-salary-payments--id-"
+               value="2025-10-18"
                data-component="body">
     <br>
-<p>Date when payroll is processed. Example: <code>2025-10-31</code></p>
+<p>Date of disbursement. Example: <code>2025-10-18</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>payment_method</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="text" style="display: none"
+                              name="payment_method"                data-endpoint="PUTapi-salary-payments--id-"
+               value="Cash"
+               data-component="body">
+    <br>
+<p>Payment method. Example: <code>Cash</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>amount</code></b>&nbsp;&nbsp;
+<small>numeric</small>&nbsp;
+<i>optional</i> &nbsp;
+                <input type="text" style="display: none"
+                              name="amount"                data-endpoint="PUTapi-salary-payments--id-"
+               value="55000.00"
+               data-component="body">
+    <br>
+<p>Payment amount. Example: <code>55000.00</code></p>
         </div>
         </form>
+
+                    <h2 id="salary-payments-DELETEapi-salary-payments--id-">Delete salary payment</h2>
+
+<p>
+</p>
+
+<p>Delete a single salary payment record.</p>
+
+<span id="example-requests-DELETEapi-salary-payments--id-">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request DELETE \
+    "http://localhost/api/salary-payments/1" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json"</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost/api/salary-payments/1"
+);
+
+const headers = {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+fetch(url, {
+    method: "DELETE",
+    headers,
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-DELETEapi-salary-payments--id-">
+            <blockquote>
+            <p>Example response (200):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;Salary payment deleted successfully&quot;
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-DELETEapi-salary-payments--id-" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-DELETEapi-salary-payments--id-"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-DELETEapi-salary-payments--id-"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-DELETEapi-salary-payments--id-" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-DELETEapi-salary-payments--id-">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-DELETEapi-salary-payments--id-" data-method="DELETE"
+      data-path="api/salary-payments/{id}"
+      data-authed="0"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('DELETEapi-salary-payments--id-', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-DELETEapi-salary-payments--id-"
+                    onclick="tryItOut('DELETEapi-salary-payments--id-');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-DELETEapi-salary-payments--id-"
+                    onclick="cancelTryOut('DELETEapi-salary-payments--id-');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-DELETEapi-salary-payments--id-"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-red">DELETE</small>
+            <b><code>api/salary-payments/{id}</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="DELETEapi-salary-payments--id-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="DELETEapi-salary-payments--id-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>id</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="id"                data-endpoint="DELETEapi-salary-payments--id-"
+               value="1"
+               data-component="url">
+    <br>
+<p>The salary payment ID. Example: <code>1</code></p>
+            </div>
+                    </form>
+
+                    <h2 id="salary-payments-DELETEapi-salary-payments-batch--batchId-">Delete salary payment batch</h2>
+
+<p>
+</p>
+
+<p>Delete an entire batch of salary payments.</p>
+
+<span id="example-requests-DELETEapi-salary-payments-batch--batchId-">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request DELETE \
+    "http://localhost/api/salary-payments/batch/uuid-string" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json"</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost/api/salary-payments/batch/uuid-string"
+);
+
+const headers = {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+fetch(url, {
+    method: "DELETE",
+    headers,
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-DELETEapi-salary-payments-batch--batchId-">
+            <blockquote>
+            <p>Example response (200):</p>
+        </blockquote>
+                <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;Salary payment batch deleted successfully&quot;,
+    &quot;deleted_count&quot;: 5
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-DELETEapi-salary-payments-batch--batchId-" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-DELETEapi-salary-payments-batch--batchId-"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-DELETEapi-salary-payments-batch--batchId-"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-DELETEapi-salary-payments-batch--batchId-" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-DELETEapi-salary-payments-batch--batchId-">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-DELETEapi-salary-payments-batch--batchId-" data-method="DELETE"
+      data-path="api/salary-payments/batch/{batchId}"
+      data-authed="0"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('DELETEapi-salary-payments-batch--batchId-', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-DELETEapi-salary-payments-batch--batchId-"
+                    onclick="tryItOut('DELETEapi-salary-payments-batch--batchId-');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-DELETEapi-salary-payments-batch--batchId-"
+                    onclick="cancelTryOut('DELETEapi-salary-payments-batch--batchId-');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-DELETEapi-salary-payments-batch--batchId-"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-red">DELETE</small>
+            <b><code>api/salary-payments/batch/{batchId}</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="DELETEapi-salary-payments-batch--batchId-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="DELETEapi-salary-payments-batch--batchId-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>batchId</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="batchId"                data-endpoint="DELETEapi-salary-payments-batch--batchId-"
+               value="uuid-string"
+               data-component="url">
+    <br>
+<p>The batch ID. Example: <code>uuid-string</code></p>
+            </div>
+                    </form>
 
                 <h1 id="task-management">Task Management</h1>
 

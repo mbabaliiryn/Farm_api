@@ -1,0 +1,542 @@
+name: 'Payroll Management'
+description: ''
+endpoints:
+  -
+    httpMethods:
+      - GET
+    uri: api/payrolls
+    metadata:
+      groupName: 'Payroll Management'
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Get payroll records'
+      description: 'Retrieve a list of all payroll records with optional filtering.'
+      authenticated: false
+      deprecated: false
+      custom: []
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters:
+      staff_id:
+        name: staff_id
+        description: 'Filter by staff ID.'
+        required: false
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      status:
+        name: status
+        description: 'Filter by status (pending, paid, cancelled).'
+        required: false
+        example: paid
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      period_start:
+        name: period_start
+        description: 'date Filter by period start date.'
+        required: false
+        example: '2025-10-01'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      period_end:
+        name: period_end
+        description: 'date Filter by period end date.'
+        required: false
+        example: '2025-10-31'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+    cleanQueryParameters:
+      staff_id: 1
+      status: paid
+      period_start: '2025-10-01'
+      period_end: '2025-10-31'
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        status: 200
+        content: |-
+          {
+            "data": [
+              {
+                "id": 1,
+                "staff": "Joanne",
+                "staff_id": 32,
+                "gross_pay": "960,000",
+                "payee": "190,000",
+                "nssf": "48,000",
+                "base_salary": "720,000",
+                "bonuses": "0",
+                "deductions": "0",
+                "net_pay": "722,000",
+                "user": "Nansubuga Joan",
+                "status": "paid",
+                "period_start": "2024-12-01",
+                "period_end": "2024-12-31",
+                "payment_date": "2024-12-10",
+                "addedon": "2024-12-10 09:08:13 am"
+              }
+            ]
+          }
+        headers: []
+        description: ''
+        custom: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+    custom: []
+  -
+    httpMethods:
+      - POST
+    uri: api/payrolls
+    metadata:
+      groupName: 'Payroll Management'
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Create payroll record'
+      description: 'Create a new payroll record for a staff member.'
+      authenticated: false
+      deprecated: false
+      custom: []
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      staff_id:
+        name: staff_id
+        description: 'The staff ID.'
+        required: true
+        example: 32
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      period_start:
+        name: period_start
+        description: 'Period start date.'
+        required: true
+        example: '2024-12-01'
+        type: date
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      period_end:
+        name: period_end
+        description: 'Period end date.'
+        required: true
+        example: '2024-12-31'
+        type: date
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      base_salary:
+        name: base_salary
+        description: 'Base salary amount.'
+        required: true
+        example: '720000'
+        type: numeric
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      gross_pay:
+        name: gross_pay
+        description: 'Gross pay amount.'
+        required: true
+        example: '960000'
+        type: numeric
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      payee:
+        name: payee
+        description: 'PAYEE (tax) amount.'
+        required: true
+        example: '190000'
+        type: numeric
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      nssf:
+        name: nssf
+        description: 'NSSF amount.'
+        required: true
+        example: '48000'
+        type: numeric
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      bonuses:
+        name: bonuses
+        description: 'Bonuses amount.'
+        required: false
+        example: '0'
+        type: numeric
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: true
+        custom: []
+      deductions:
+        name: deductions
+        description: 'Deductions amount.'
+        required: false
+        example: '0'
+        type: numeric
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: true
+        custom: []
+      net_pay:
+        name: net_pay
+        description: 'Net pay amount.'
+        required: true
+        example: '722000'
+        type: numeric
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      payment_date:
+        name: payment_date
+        description: 'Payment date.'
+        required: false
+        example: '2024-12-10'
+        type: date
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: true
+        custom: []
+      payment_method:
+        name: payment_method
+        description: 'Payment method.'
+        required: false
+        example: 'Bank Transfer'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: true
+        custom: []
+      status:
+        name: status
+        description: 'Status (pending, paid, cancelled).'
+        required: true
+        example: paid
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+    cleanBodyParameters:
+      staff_id: 32
+      period_start: '2024-12-01'
+      period_end: '2024-12-31'
+      base_salary: '720000'
+      gross_pay: '960000'
+      payee: '190000'
+      nssf: '48000'
+      bonuses: '0'
+      deductions: '0'
+      net_pay: '722000'
+      payment_date: '2024-12-10'
+      payment_method: 'Bank Transfer'
+      status: paid
+    fileParameters: []
+    responses:
+      -
+        status: 201
+        content: |-
+          {
+            "message": "Payroll record created successfully",
+            "data": {
+              "id": 1,
+              "staff_id": 32,
+              "gross_pay": "960000.00",
+              "payee": "190000.00",
+              "nssf": "48000.00",
+              "net_pay": "722000.00"
+            }
+          }
+        headers: []
+        description: ''
+        custom: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+    custom: []
+  -
+    httpMethods:
+      - PUT
+    uri: 'api/payrolls/{id}'
+    metadata:
+      groupName: 'Payroll Management'
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Update payroll record'
+      description: 'Update an existing payroll record.'
+      authenticated: false
+      deprecated: false
+      custom: []
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        name: id
+        description: 'The payroll record ID.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+    cleanUrlParameters:
+      id: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      staff_id:
+        name: staff_id
+        description: 'The staff ID.'
+        required: false
+        example: 32
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      period_start:
+        name: period_start
+        description: 'Period start date.'
+        required: false
+        example: '2024-12-01'
+        type: date
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      period_end:
+        name: period_end
+        description: 'Period end date.'
+        required: false
+        example: '2024-12-31'
+        type: date
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      base_salary:
+        name: base_salary
+        description: 'Base salary amount.'
+        required: false
+        example: '720000'
+        type: numeric
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      gross_pay:
+        name: gross_pay
+        description: 'Gross pay amount.'
+        required: false
+        example: '960000'
+        type: numeric
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      payee:
+        name: payee
+        description: 'PAYEE (tax) amount.'
+        required: false
+        example: '190000'
+        type: numeric
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      nssf:
+        name: nssf
+        description: 'NSSF amount.'
+        required: false
+        example: '48000'
+        type: numeric
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      bonuses:
+        name: bonuses
+        description: 'Bonuses amount.'
+        required: false
+        example: '0'
+        type: numeric
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: true
+        custom: []
+      deductions:
+        name: deductions
+        description: 'Deductions amount.'
+        required: false
+        example: '0'
+        type: numeric
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: true
+        custom: []
+      net_pay:
+        name: net_pay
+        description: 'Net pay amount.'
+        required: false
+        example: '722000'
+        type: numeric
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      payment_date:
+        name: payment_date
+        description: 'Payment date.'
+        required: false
+        example: '2024-12-10'
+        type: date
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: true
+        custom: []
+      payment_method:
+        name: payment_method
+        description: 'Payment method.'
+        required: false
+        example: 'Bank Transfer'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: true
+        custom: []
+      status:
+        name: status
+        description: 'Status (pending, paid, cancelled).'
+        required: false
+        example: paid
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+    cleanBodyParameters:
+      staff_id: 32
+      period_start: '2024-12-01'
+      period_end: '2024-12-31'
+      base_salary: '720000'
+      gross_pay: '960000'
+      payee: '190000'
+      nssf: '48000'
+      bonuses: '0'
+      deductions: '0'
+      net_pay: '722000'
+      payment_date: '2024-12-10'
+      payment_method: 'Bank Transfer'
+      status: paid
+    fileParameters: []
+    responses:
+      -
+        status: 200
+        content: |-
+          {
+            "message": "Payroll record updated successfully"
+          }
+        headers: []
+        description: ''
+        custom: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+    custom: []
+  -
+    httpMethods:
+      - DELETE
+    uri: 'api/payrolls/{id}'
+    metadata:
+      groupName: 'Payroll Management'
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Delete payroll record'
+      description: 'Delete a payroll record.'
+      authenticated: false
+      deprecated: false
+      custom: []
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        name: id
+        description: 'The payroll record ID.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+    cleanUrlParameters:
+      id: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        status: 200
+        content: |-
+          {
+            "message": "Payroll record deleted successfully"
+          }
+        headers: []
+        description: ''
+        custom: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+    custom: []

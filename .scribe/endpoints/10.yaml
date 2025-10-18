@@ -1,17 +1,17 @@
-name: 'Financial Management'
+name: 'Salary Payments'
 description: ''
 endpoints:
   -
     httpMethods:
       - GET
-    uri: api/financials/transactions
+    uri: api/salary-payments
     metadata:
-      groupName: 'Financial Management'
+      groupName: 'Salary Payments'
       groupDescription: ''
       subgroup: ''
       subgroupDescription: ''
-      title: 'List transactions with summary'
-      description: 'Returns a paginated list of transactions and a summary including income, expenses, and balance.'
+      title: 'Get salary payments'
+      description: 'Retrieve a list of all salary payments with optional filtering.'
       authenticated: false
       deprecated: false
       custom: []
@@ -21,62 +21,51 @@ endpoints:
     urlParameters: []
     cleanUrlParameters: []
     queryParameters:
-      type:
-        name: type
-        description: 'Filter by transaction type (income or expense).'
+      staff_id:
+        name: staff_id
+        description: 'Filter by staff ID.'
         required: false
-        example: income
-        type: string
-        enumValues: []
-        exampleWasSpecified: true
-        nullable: false
-        custom: []
-      category:
-        name: category
-        description: 'Filter by transaction category.'
-        required: false
-        example: sales
-        type: string
-        enumValues: []
-        exampleWasSpecified: true
-        nullable: false
-        custom: []
-      start_date:
-        name: start_date
-        description: 'date Filter transactions from this date.'
-        required: false
-        example: '2025-10-01'
-        type: string
-        enumValues: []
-        exampleWasSpecified: true
-        nullable: false
-        custom: []
-      end_date:
-        name: end_date
-        description: 'date Filter transactions up to this date.'
-        required: false
-        example: '2025-10-31'
-        type: string
-        enumValues: []
-        exampleWasSpecified: true
-        nullable: false
-        custom: []
-      limit:
-        name: limit
-        description: 'Number of transactions per page. Default: 50'
-        required: false
-        example: 16
+        example: 1
         type: integer
         enumValues: []
-        exampleWasSpecified: false
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      month_year:
+        name: month_year
+        description: 'Filter by month and year.'
+        required: false
+        example: 2025-10
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      payment_type:
+        name: payment_type
+        description: 'Filter by payment type (single, bulk).'
+        required: false
+        example: bulk
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      batch_id:
+        name: batch_id
+        description: 'Filter by batch ID.'
+        required: false
+        example: uuid-string
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
         nullable: false
         custom: []
     cleanQueryParameters:
-      type: income
-      category: sales
-      start_date: '2025-10-01'
-      end_date: '2025-10-31'
-      limit: 16
+      staff_id: 1
+      month_year: 2025-10
+      payment_type: bulk
+      batch_id: uuid-string
     bodyParameters: []
     cleanBodyParameters: []
     fileParameters: []
@@ -85,20 +74,19 @@ endpoints:
         status: 200
         content: |-
           {
-            "transactions": [
+            "data": [
               {
                 "id": 1,
-                "type": "income",
-                "category": "sales",
-                "amount": 1000,
-                "date": "2025-10-06"
+                "staff_id": 1,
+                "staff_name": "John Doe",
+                "payment_type": "single",
+                "amount": "50000.00",
+                "month_year": "2025-10",
+                "disbursed_on": "2025-10-18",
+                "payment_method": "Bank Transfer",
+                "batch_id": null
               }
-            ],
-            "summary": {
-              "income": 5000,
-              "expenses": 2000,
-              "balance": 3000
-            }
+            ]
           }
         headers: []
         description: ''
@@ -112,14 +100,14 @@ endpoints:
   -
     httpMethods:
       - POST
-    uri: api/financials/transactions
+    uri: api/salary-payments
     metadata:
-      groupName: 'Financial Management'
+      groupName: 'Salary Payments'
       groupDescription: ''
       subgroup: ''
       subgroupDescription: ''
-      title: 'Store a transaction'
-      description: 'Adds a new financial transaction.'
+      title: 'Create salary payment'
+      description: 'Create a new salary payment record (single or bulk).'
       authenticated: false
       deprecated: false
       custom: []
@@ -131,21 +119,191 @@ endpoints:
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters:
-      type:
-        name: type
-        description: 'Type of transaction. Must be either income or expense.'
+      payment_type:
+        name: payment_type
+        description: 'Payment type: single or bulk.'
         required: true
-        example: income
+        example: single
         type: string
         enumValues: []
         exampleWasSpecified: true
         nullable: false
         custom: []
-      category:
-        name: category
-        description: 'Transaction category.'
+      month_year:
+        name: month_year
+        description: 'Month and year.'
         required: true
-        example: sales
+        example: 2025-10
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      disbursed_on:
+        name: disbursed_on
+        description: 'Date of disbursement.'
+        required: true
+        example: '2025-10-18'
+        type: date
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      payment_method:
+        name: payment_method
+        description: 'Payment method.'
+        required: true
+        example: 'Bank Transfer'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      staff_ids:
+        name: staff_ids
+        description: 'if payment_type is bulk. Array of staff IDs.'
+        required: true
+        example:
+          - 1
+          - 2
+          - 3
+        type: 'string[]'
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      staff_id:
+        name: staff_id
+        description: 'if payment_type is single. The staff ID.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      amount:
+        name: amount
+        description: 'if payment_type is single. Amount for single payment.'
+        required: true
+        example: '50000.00'
+        type: numeric
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+    cleanBodyParameters:
+      payment_type: single
+      month_year: 2025-10
+      disbursed_on: '2025-10-18'
+      payment_method: 'Bank Transfer'
+      staff_ids:
+        - 1
+        - 2
+        - 3
+      staff_id: 1
+      amount: '50000.00'
+    fileParameters: []
+    responses:
+      -
+        status: 201
+        content: |-
+          {
+            "message": "Salary payment created successfully",
+            "data": {
+              "id": 1,
+              "staff_id": 1,
+              "payment_type": "single",
+              "amount": "50000.00"
+            }
+          }
+        headers: []
+        description: ''
+        custom: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+    custom: []
+  -
+    httpMethods:
+      - PUT
+    uri: 'api/salary-payments/{id}'
+    metadata:
+      groupName: 'Salary Payments'
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Update salary payment'
+      description: 'Update an existing salary payment record.'
+      authenticated: false
+      deprecated: false
+      custom: []
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        name: id
+        description: 'The salary payment ID.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+    cleanUrlParameters:
+      id: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      staff_id:
+        name: staff_id
+        description: 'The staff ID.'
+        required: false
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      payment_type:
+        name: payment_type
+        description: 'Payment type.'
+        required: false
+        example: single
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      month_year:
+        name: month_year
+        description: 'Month and year.'
+        required: false
+        example: 2025-10
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      disbursed_on:
+        name: disbursed_on
+        description: 'Date of disbursement.'
+        required: false
+        example: '2025-10-18'
+        type: date
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      payment_method:
+        name: payment_method
+        description: 'Payment method.'
+        required: false
+        example: Cash
         type: string
         enumValues: []
         exampleWasSpecified: true
@@ -153,40 +311,28 @@ endpoints:
         custom: []
       amount:
         name: amount
-        description: 'Transaction amount.'
-        required: true
-        example: '1000'
+        description: 'Payment amount.'
+        required: false
+        example: '55000.00'
         type: numeric
         enumValues: []
         exampleWasSpecified: true
         nullable: false
         custom: []
-      date:
-        name: date
-        description: 'Transaction date.'
-        required: true
-        example: '2025-10-06'
-        type: date
-        enumValues: []
-        exampleWasSpecified: true
-        nullable: false
-        custom: []
     cleanBodyParameters:
-      type: income
-      category: sales
-      amount: '1000'
-      date: '2025-10-06'
+      staff_id: 1
+      payment_type: single
+      month_year: 2025-10
+      disbursed_on: '2025-10-18'
+      payment_method: Cash
+      amount: '55000.00'
     fileParameters: []
     responses:
       -
-        status: 201
+        status: 200
         content: |-
           {
-            "id": 1,
-            "type": "income",
-            "category": "sales",
-            "amount": 1000,
-            "date": "2025-10-06"
+            "message": "Salary payment updated successfully"
           }
         headers: []
         description: ''
@@ -199,58 +345,36 @@ endpoints:
     custom: []
   -
     httpMethods:
-      - GET
-    uri: api/financials/invoices
+      - DELETE
+    uri: 'api/salary-payments/{id}'
     metadata:
-      groupName: 'Financial Management'
+      groupName: 'Salary Payments'
       groupDescription: ''
       subgroup: ''
       subgroupDescription: ''
-      title: 'List invoices'
-      description: 'Returns a list of invoices, optionally filtered by status or date range.'
+      title: 'Delete salary payment'
+      description: 'Delete a single salary payment record.'
       authenticated: false
       deprecated: false
       custom: []
     headers:
       Content-Type: application/json
       Accept: application/json
-    urlParameters: []
-    cleanUrlParameters: []
-    queryParameters:
-      status:
-        name: status
-        description: 'Filter by invoice status.'
-        required: false
-        example: paid
-        type: string
+    urlParameters:
+      id:
+        name: id
+        description: 'The salary payment ID.'
+        required: true
+        example: 1
+        type: integer
         enumValues: []
         exampleWasSpecified: true
         nullable: false
         custom: []
-      start_date:
-        name: start_date
-        description: 'date Filter invoices from this date.'
-        required: false
-        example: '2025-10-01'
-        type: string
-        enumValues: []
-        exampleWasSpecified: true
-        nullable: false
-        custom: []
-      end_date:
-        name: end_date
-        description: 'date Filter invoices up to this date.'
-        required: false
-        example: '2025-10-31'
-        type: string
-        enumValues: []
-        exampleWasSpecified: true
-        nullable: false
-        custom: []
-    cleanQueryParameters:
-      status: paid
-      start_date: '2025-10-01'
-      end_date: '2025-10-31'
+    cleanUrlParameters:
+      id: 1
+    queryParameters: []
+    cleanQueryParameters: []
     bodyParameters: []
     cleanBodyParameters: []
     fileParameters: []
@@ -258,18 +382,9 @@ endpoints:
       -
         status: 200
         content: |-
-          [
-            {
-              "id": 1,
-              "invoice_number": "INV-000001",
-              "customer_name": "John Doe",
-              "items": [{"name": "Feed", "quantity": 10, "price": 50}],
-              "subtotal": 500,
-              "total": 500,
-              "status": "paid",
-              "date": "2025-10-06"
-            }
-          ]
+          {
+            "message": "Salary payment deleted successfully"
+          }
         headers: []
         description: ''
         custom: []
@@ -281,104 +396,46 @@ endpoints:
     custom: []
   -
     httpMethods:
-      - POST
-    uri: api/financials/invoices
+      - DELETE
+    uri: 'api/salary-payments/batch/{batchId}'
     metadata:
-      groupName: 'Financial Management'
+      groupName: 'Salary Payments'
       groupDescription: ''
       subgroup: ''
       subgroupDescription: ''
-      title: 'Store an invoice'
-      description: 'Creates a new invoice record.'
+      title: 'Delete salary payment batch'
+      description: 'Delete an entire batch of salary payments.'
       authenticated: false
       deprecated: false
       custom: []
     headers:
       Content-Type: application/json
       Accept: application/json
-    urlParameters: []
-    cleanUrlParameters: []
+    urlParameters:
+      batchId:
+        name: batchId
+        description: 'The batch ID.'
+        required: true
+        example: uuid-string
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+    cleanUrlParameters:
+      batchId: uuid-string
     queryParameters: []
     cleanQueryParameters: []
-    bodyParameters:
-      customer_name:
-        name: customer_name
-        description: 'Customer name.'
-        required: true
-        example: 'John Doe'
-        type: string
-        enumValues: []
-        exampleWasSpecified: true
-        nullable: false
-        custom: []
-      items:
-        name: items
-        description: 'List of items in the invoice.'
-        required: true
-        example:
-          -
-            name: Feed
-            quantity: 10
-            price: 50
-        type: 'string[]'
-        enumValues: []
-        exampleWasSpecified: true
-        nullable: false
-        custom: []
-      subtotal:
-        name: subtotal
-        description: 'Subtotal amount.'
-        required: true
-        example: '500'
-        type: numeric
-        enumValues: []
-        exampleWasSpecified: true
-        nullable: false
-        custom: []
-      total:
-        name: total
-        description: 'Total amount.'
-        required: true
-        example: '500'
-        type: numeric
-        enumValues: []
-        exampleWasSpecified: true
-        nullable: false
-        custom: []
-      invoice_number:
-        name: invoice_number
-        description: 'Optional invoice number. Auto-generated if not provided.'
-        required: false
-        example: INV-000001
-        type: string
-        enumValues: []
-        exampleWasSpecified: true
-        nullable: false
-        custom: []
-    cleanBodyParameters:
-      customer_name: 'John Doe'
-      items:
-        -
-          name: Feed
-          quantity: 10
-          price: 50
-      subtotal: '500'
-      total: '500'
-      invoice_number: INV-000001
+    bodyParameters: []
+    cleanBodyParameters: []
     fileParameters: []
     responses:
       -
-        status: 201
+        status: 200
         content: |-
           {
-            "id": 1,
-            "invoice_number": "INV-000001",
-            "customer_name": "John Doe",
-            "items": [{"name": "Feed", "quantity": 10, "price": 50}],
-            "subtotal": 500,
-            "total": 500,
-            "status": "pending",
-            "date": "2025-10-06"
+            "message": "Salary payment batch deleted successfully",
+            "deleted_count": 5
           }
         headers: []
         description: ''
