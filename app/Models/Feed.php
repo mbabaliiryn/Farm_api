@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Feed extends Model
 {
-    protected $table = 'feed';
+    protected $table = 'feeds';
     protected $fillable = [
         'name', 'type', 'quantity', 'unit', 'cost_per_unit',
         'supplier', 'reorder_level', 'last_restocked'
