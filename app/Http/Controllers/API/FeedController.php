@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Feed;
 use App\Models\FeedConsumption;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 
 class FeedController extends Controller
 {
@@ -47,12 +48,16 @@ class FeedController extends Controller
      */
     public function store(Request $request)
     {
+        
+
         $request->validate([
             'name' => 'required|string|max:255',
             'quantity' => 'required|numeric'
         ]);
 
         $feed = Feed::create($request->all());
+
+
         return response()->json($feed, 201);
     }
 
