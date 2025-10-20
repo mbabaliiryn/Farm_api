@@ -17,6 +17,8 @@ use App\Http\Controllers\API\EmployeeController;
 use App\Http\Controllers\API\ReportController;
 use App\Http\Controllers\API\FinancialController;
 use App\Http\Controllers\API\SettingsController;
+use App\Http\Controllers\PayrollController;
+use App\Http\Controllers\API\StaffController;
 
 // Authentication Routes (Public)
 Route::post('/auth/register', [AuthController::class, 'register']);
@@ -77,17 +79,20 @@ Route::middleware('auth:sanctum')->group(function () {
     // Route::post('/payroll', [EmployeeController::class, 'processPayroll']);
 
     // Staff Management
-    Route::get('/staff', [EmployeeController::class, 'staff']);
-    Route::post('/staff', [EmployeeController::class, 'addStaff']);
-    Route::put('/staff/{id}', [EmployeeController::class, 'updateStaff']);
-    Route::delete('/staff/{id}', [EmployeeController::class, 'deleteStaff']);
+    // Route::get('/staff', [EmployeeController::class, 'staff']);
+    // Route::post('/staff', [EmployeeController::class, 'addStaff']);
+    // Route::put('/staff/{id}', [EmployeeController::class, 'updateStaff']);
+    // Route::delete('/staff/{id}', [EmployeeController::class, 'deleteStaff']);
 
 
     // Staff Positions
+    Route::resource('staff', StaffController::class);
     Route::get('/staff-positions', [EmployeeController::class, 'staffPositions']);
     Route::post('/staff-positions', [EmployeeController::class, 'createStaffPosition']);
     Route::put('/staff-positions/{id}', [EmployeeController::class, 'updateStaffPosition']);
     Route::delete('/staff-positions/{id}', [EmployeeController::class, 'deleteStaffPosition']);
+    Route::resource('staff_payroll', PayrollController::class);
+
 
 
     // Staff Salaries

@@ -6,27 +6,28 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
-    public function up(): void
+    public function up()
     {
         Schema::create('salary_advance_payments', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('staff_id')->constrained('staff')->onDelete('cascade');
-            $table->decimal('amount_disbursed', 10, 2);
-            $table->string('month_year'); // Format: YYYY-MM
-            $table->date('disbursed_on');
-            $table->string('payment_method');
+
+            // ✅ Reference employees table instead of staff
+            $table->foreignId('staff_id')
+                ->constrained('employees')
+                ->onDelete('cascade');
+
+            $table->decimal('amount', 10, 2);
+            $table->date('advance_date');
+            $table->text('reason')->nullable();
+            $table->integer('repayment_months')->nullable();
+            $table->decimal('monthly_deduction', 10, 2)->default(0);
+            $table->enum('status', ['pending', 'approved', 'rejected', 'completed'])->default('pending');
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
-    public function down(): void
+    public function down()
     {
-        Schema::dropIfExists('salary_advance_payments');
+        Schema::dropIfExists('staff_advances');
     }
 };

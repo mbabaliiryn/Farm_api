@@ -2,27 +2,26 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class SalaryPayment extends Model
 {
-    protected $fillable = [
-        'staff_id',
-        'payment_type',
-        'month_year',
-        'disbursed_on',
-        'payment_method',
-        'amount',
-        'batch_id'
-    ];
+    use HasFactory;
+    protected $guarded=[];
 
-    protected $casts = [
-        'amount' => 'decimal:2',
-        'disbursed_on' => 'date'
-    ];
-
-    public function staff()
+    public function staff(): BelongsTo
     {
-        return $this->belongsTo(Staff::class);
+        return $this->belongsTo(Staff::class, 'staff_id', 'id');
     }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'user_id', 'id');
+    }
+
+    // public function mode() {
+    //     return $this->belongsTo(PaymentOption::class, 'payment_mode', 'id');
+    // }
 }

@@ -6,11 +6,14 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    public function up()
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
     {
         Schema::create('staff', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('employee_id')->constrained()->onDelete('cascade');
+             $table->foreignId('employee_id')->constrained()->onDelete('cascade');
             $table->foreignId('position_id')->nullable()->constrained('staff_positions')->onDelete('cascade');
             $table->date('join_date');
             $table->enum('status', ['active', 'inactive', 'suspended'])->default('active');
@@ -20,7 +23,10 @@ return new class extends Migration
         });
     }
 
-    public function down()
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
     {
         Schema::dropIfExists('staff');
     }

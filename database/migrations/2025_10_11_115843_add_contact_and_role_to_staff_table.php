@@ -8,15 +8,15 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('staff', function (Blueprint $table) {
-            $table->string('contact')->nullable()->after('position_id'); // adjust position
-            $table->string('role')->nullable()->after('contact'); // adjust position
+        Schema::table('employees', function (Blueprint $table) {
+            $table->string('contact')->nullable()->after('department'); // adjust placement as needed
+            $table->string('role')->nullable()->after('contact');
         });
     }
 
     public function down(): void
     {
-        Schema::table('staff', function (Blueprint $table) {
+        Schema::table('employees', function (Blueprint $table) {
             $table->dropColumn(['contact', 'role']);
         });
     }

@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('allowance_payments', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('staff_id')->constrained('staff')->onDelete('cascade');
+             $table->foreignId('staff_id')->constrained('employees')->onDelete('cascade');
             $table->decimal('amount_disbursed', 10, 2);
             $table->string('month_year'); // Format: YYYY-MM
             $table->date('disbursed_on');

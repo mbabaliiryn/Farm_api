@@ -6,8 +6,16 @@ use Illuminate\Database\Eloquent\Model;
 
 class Staff extends Model
 {
-    protected $fillable = ['employee_id', 'position_id', 'join_date', 'status','contact','role'];
+    protected $fillable = [
+        'employee_id',
+        'position_id',
+        'join_date',
+        'status',
+        'business_id',
+        'branch_id',
+    ];
 
+    // Relationships
     public function employee()
     {
         return $this->belongsTo(Employee::class);
@@ -18,6 +26,17 @@ class Staff extends Model
         return $this->belongsTo(StaffPosition::class);
     }
 
+    public function business()
+    {
+        return $this->belongsTo(Business::class);
+    }
+
+    public function branch()
+    {
+        return $this->belongsTo(Branch::class);
+    }
+
+    // Optional related models for payroll context
     public function salaries()
     {
         return $this->hasMany(StaffSalary::class);

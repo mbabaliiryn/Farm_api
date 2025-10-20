@@ -10,7 +10,8 @@ return new class extends Migration
     {
         Schema::create('staff_advances', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('staff_id')->constrained()->onDelete('cascade');
+            $table->foreignId('staff_id')->constrained('employees')->onDelete('cascade');
+
             $table->decimal('amount', 10, 2);
             $table->date('advance_date');
             $table->text('reason')->nullable();
