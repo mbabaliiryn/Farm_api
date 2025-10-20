@@ -32,7 +32,7 @@ class StaffController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'employee_id' => 'required|exists:employees,id',
+            // 'employee_id' => 'required|exists:employees,id',
             'position_id' => 'nullable|exists:staff_positions,id',
             'join_date'   => 'required|date',
             'status'      => 'required|in:active,inactive,suspended',
@@ -41,7 +41,7 @@ class StaffController extends Controller
         $user = Auth::user();
 
         $staff = Staff::create([
-            'employee_id' => $request->employee_id,
+            // 'employee_id' => $request->employee_id,
             'position_id' => $request->position_id,
             'join_date'   => $request->join_date,
             'status'      => $request->status,
@@ -66,13 +66,13 @@ class StaffController extends Controller
         $staff = Staff::findOrFail($id);
 
         $request->validate([
-            'employee_id' => 'sometimes|exists:employees,id',
+            // 'employee_id' => 'sometimes|exists:employees,id',
             'position_id' => 'nullable|exists:staff_positions,id',
             'join_date'   => 'sometimes|date',
             'status'      => 'sometimes|in:active,inactive,suspended',
         ]);
 
-        $staff->update($request->only(['employee_id', 'position_id', 'join_date', 'status']));
+        $staff->update($request->only(['staff_id', 'position_id', 'join_date', 'status']));
 
         return response()->json([
             'message' => 'Staff record updated successfully.',
