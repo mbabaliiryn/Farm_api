@@ -17,7 +17,7 @@ use App\Http\Controllers\API\EmployeeController;
 use App\Http\Controllers\API\ReportController;
 use App\Http\Controllers\API\FinancialController;
 use App\Http\Controllers\API\SettingsController;
-use App\Http\Controllers\PayrollController;
+use App\Http\Controllers\API\PayrollController;
 use App\Http\Controllers\API\StaffController;
 
 // Authentication Routes (Public)
@@ -95,6 +95,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
 
 
+
     // Staff Salaries
     Route::get('/staff-salaries', [EmployeeController::class, 'staffSalaries']);
     Route::post('/staff-salaries', [EmployeeController::class, 'createStaffSalary']);
@@ -104,7 +105,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/staff-advances', [EmployeeController::class, 'createStaffAdvance']);
 
     // Staff Payroll
-    Route::post('/staff-payroll/process', [EmployeeController::class, 'processStaffPayroll']);
+    // Route::post('/staff-payroll/process', [EmployeeController::class, 'processStaffPayroll']);
 
     // Allowance Payments
     Route::get('/allowance-payments', [EmployeeController::class, 'allowancePayments']);

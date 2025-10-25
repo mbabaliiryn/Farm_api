@@ -33,18 +33,26 @@ class StaffController extends Controller
     {
         $request->validate([
             // 'employee_id' => 'required|exists:employees,id',
-            'position_id' => 'nullable|exists:staff_positions,id',
+            'first_name'  => 'required|string|max:255',
+            'last_name'   => 'required|string|max:255',
+            'role'        => 'nullable|string|max:100',
             'join_date'   => 'required|date',
+            'contact'     => 'nullable|string|max:255',
             'status'      => 'required|in:active,inactive,suspended',
+            'position_id' => 'nullable|exists:staff_positions,id',
         ]);
 
         $user = Auth::user();
 
         $staff = Staff::create([
             // 'employee_id' => $request->employee_id,
-            'position_id' => $request->position_id,
+            'first_name'  => $request->first_name,
+            'last_name'   => $request->last_name,
+            'role'        => $request->role ?? 'worker',
             'join_date'   => $request->join_date,
+            'contact'     => $request->contact,
             'status'      => $request->status,
+            'position_id' => $request->position_id,
             'business_id' => $user->business_id,
             'branch_id'   => $user->branch_id,
         ]);
@@ -67,12 +75,22 @@ class StaffController extends Controller
 
         $request->validate([
             // 'employee_id' => 'sometimes|exists:employees,id',
-            'position_id' => 'nullable|exists:staff_positions,id',
+             'first_name'  => 'sometimes|string|max:255',
+            'last_name'   => 'sometimes|string|max:255',
+            'role'        => 'sometimes|string|max:100',
             'join_date'   => 'sometimes|date',
+            'contact'     => 'sometimes|string|max:255|nullable',
             'status'      => 'sometimes|in:active,inactive,suspended',
+            'position_id' => 'nullable|exists:staff_positions,id',
         ]);
 
-        $staff->update($request->only(['staff_id', 'position_id', 'join_date', 'status']));
+        $staff->update($request->only([ 'first_name',
+            'last_name',
+            'role',
+            'join_date',
+            'contact',
+            'status',
+            'position_id',]));
 
         return response()->json([
             'message' => 'Staff record updated successfully.',

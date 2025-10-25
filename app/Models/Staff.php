@@ -8,9 +8,13 @@ class Staff extends Model
 {
     protected $fillable = [
         'employee_id',
-        'position_id',
+        'first_name',
+        'last_name',
+        'role',
         'join_date',
+        'contact',
         'status',
+        'position_id',
         'business_id',
         'branch_id',
     ];
