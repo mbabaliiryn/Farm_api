@@ -15,4 +15,9 @@ class User extends Authenticatable
 
     public function isAdmin() { return $this->role === 'admin'; }
     public function isManager() { return in_array($this->role, ['admin', 'manager']); }
+
+    public function staff()
+    {
+        return $this->hasOne(Staff::class, 'employee_id');
+    }
 }

@@ -13,21 +13,34 @@ use Illuminate\Support\Str;
 
 class StaffController extends Controller
 {
-      public function index(Request $request)
+    public function index(Request $request)
     {
+        // Get authenticated user
+        $user = Auth::user();
+
+        // Build base query
         $query = Staff::query();
 
-        // Filter by business or branch (depending on logged in user)
-        $user = Auth::user();
+        // Apply business or branch filter
         if ($user->branch_id == 0) {
             $query->where('business_id', $user->business_id);
         } else {
             $query->where('branch_id', $user->branch_id);
         }
 
-        $staff = $query->with(['employee', 'position', 'branch'])->orderByDesc('created_at')->paginate($request->input('per_page', 10));
+        // Include relationships
+        $query->with([
+            'position',
+            'branch',
+        ]);
+
+        // Order and paginate results
+        $staff = $query->orderByDesc('created_at')
+            ->paginate($request->input('per_page', 10));
+
         return response()->json($staff);
     }
+
 
     public function store(Request $request)
     {
@@ -75,7 +88,7 @@ class StaffController extends Controller
 
         $request->validate([
             // 'employee_id' => 'sometimes|exists:employees,id',
-             'first_name'  => 'sometimes|string|max:255',
+            'first_name'  => 'sometimes|string|max:255',
             'last_name'   => 'sometimes|string|max:255',
             'role'        => 'sometimes|string|max:100',
             'join_date'   => 'sometimes|date',
@@ -84,13 +97,15 @@ class StaffController extends Controller
             'position_id' => 'nullable|exists:staff_positions,id',
         ]);
 
-        $staff->update($request->only([ 'first_name',
+        $staff->update($request->only([
+            'first_name',
             'last_name',
             'role',
             'join_date',
             'contact',
             'status',
-            'position_id',]));
+            'position_id',
+        ]));
 
         return response()->json([
             'message' => 'Staff record updated successfully.',
@@ -105,5 +120,4 @@ class StaffController extends Controller
 
         return response()->json(['message' => 'Staff record deleted successfully.']);
     }
-
 }

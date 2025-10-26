@@ -17,7 +17,7 @@ class PayrollController extends Controller
 {
 
     public  $functionmaster;
-    // public function __construct(){
+    // public function __construct(){Payroll
     //   $this->functionmaster  = new FunctionController();
     // }
 
@@ -107,7 +107,7 @@ class PayrollController extends Controller
             }
 
             $payroll = Payroll::create([
-                'staff_id' => $request->staff,
+                'staff_id' => $request->staff_id,
                 'gross_pay' => $gross_pay,
                 'payee' => $paye,
                 'nssf' => $nssf,
@@ -115,10 +115,10 @@ class PayrollController extends Controller
                 'branch_id' => $user->branch_id,
                 'user_id' => $user->id
             ]);
-            $staff = Staff::find($request->staff);
+            $staff = Staff::find($request->staff_id);
             $staff->on_payroll = 1;
             $staff->save();
-            $action = 'enrolled staff called ' . Staff::find($request->staff)->name;
+            $action = 'enrolled staff called ' . Staff::find($request->staff_id)->name;
             // $this->functionmaster->log($action,Log::Management);
         });
         return Response(['message'=>'Staff enroll successfully'], 200);

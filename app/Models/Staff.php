@@ -65,4 +65,9 @@ class Staff extends Model
     {
         return $this->hasMany(SalaryPayment::class);
     }
+
+    public function staff()
+    {
+        return $this->belongsTo(User::class, 'employee_id', 'id');
+    }
 }

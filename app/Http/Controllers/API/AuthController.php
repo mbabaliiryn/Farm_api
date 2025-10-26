@@ -76,19 +76,20 @@ class AuthController extends Controller
             ]);
 
             // 2️⃣ Create associated Employee
-            $employee = Employee::create([
-                'first_name' => $request->first_name,
-                'last_name'  => $request->last_name,
-                'hire_date'  => now(), // default join date
-                'role'       => $user->role,
-            ]);
+            // $employee = Employee::create([
+            //     'first_name' => $request->first_name,
+            //     'last_name'  => $request->last_name,
+            //     'hire_date'  => now(), // default join date
+            //     'role'       => $user->role,
+            // ]);
 
             // 3️⃣ Create Staff with default inactive status
             
 
             Staff::create([
-                'employee_id' => $employee->id,
-                // 'position_id' => $position->id,
+                'employee_id' => $user->id,
+                'first_name' => $request->first_name,
+                'last_name'  => $request->last_name,
                 'status'      => 'inactive',
                 'join_date'   => now(),
             ]);
