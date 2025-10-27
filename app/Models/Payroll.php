@@ -6,8 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Payroll extends Model
 {
-    // The application currently stores staff payrolls in the `staff_payrolls` table.
-    protected $table = 'staff_payrolls';
+    // The application currently stores staff payrolls in the `payrolls` table.
+    protected $table = 'payrolls';
 
     protected $fillable = [
         'staff_id', 'gross_pay', 'payee', 'nssf', 'branch_id', 'business_id', 'user_id', 'status'
