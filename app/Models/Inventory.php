@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Inventory extends Model
 {
-    protected $table = 'inventory';
+    protected $table = 'inventories';
     protected $fillable = [
         'name', 'category', 'quantity', 'unit', 'cost_per_unit',
         'supplier', 'reorder_level', 'expiry_date', 'last_restocked'
