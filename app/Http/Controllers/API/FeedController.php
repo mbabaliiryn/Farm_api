@@ -126,4 +126,10 @@ class FeedController extends Controller
         $consumption = $query->orderBy('date', 'desc')->get();
         return response()->json($consumption);
     }
+
+    public function destroy($id)
+    {
+        Feed::findOrFail($id)->delete();
+        return response()->json(['message' => 'Feed deleted successfully']);
+    }
 }

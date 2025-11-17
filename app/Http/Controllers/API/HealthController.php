@@ -116,7 +116,7 @@ class HealthController extends Controller
      */
     public function treatments(Request $request)
     {
-        $query = Treatment::with(['animal', 'administrator:id,name']);
+        $query = Treatment::with(['animal', 'administrator:id']);
 
         if ($request->has('animal_id')) {
             $query->where('animal_id', $request->animal_id);
@@ -164,7 +164,7 @@ class HealthController extends Controller
     public function storeTreatment(Request $request)
     {
         $request->validate([
-            'animal_id' => 'required|exists:livestock,id',
+            'animal_id' => 'required|exists:livestocks,id',
             'treatment' => 'required',
             'date' => 'required|date'
         ]);
@@ -180,9 +180,34 @@ class HealthController extends Controller
             'veterinarian' => $request->veterinarian,
             'follow_up_date' => $request->follow_up_date,
             'administered_by' => auth()->id(),
-            'notes' => $request->notes
+            'notes' => $request->notes,
+            'status' => $request->status,
+            'condition' => $request->condition
         ]);
 
         return response()->json($treatment, 201);
+    }
+
+    //add delete and update methods below
+    public function updateTreatment(Request $request, $id)
+    {
+        $treatment = Treatment::findOrFail($id);
+
+        $request->validate([
+            'animal_id' => 'exists:livestocks,id',
+            'date' => 'date'
+        ]);
+
+        $treatment->update($request->all());
+
+        return response()->json($treatment);
+    }
+
+    public function destroyTreatment($id)
+    {
+        $treatment = Treatment::findOrFail($id);
+        $treatment->delete();
+
+        return response()->json(null, 204);
     }
 }

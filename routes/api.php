@@ -47,12 +47,17 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/feed', [FeedController::class, 'store']);
     Route::put('/feed/{id}', [FeedController::class, 'update']);
     Route::get('/feed/consumption', [FeedController::class, 'consumption']);
+    Route::delete('/feed/{id}', [FeedController::class, 'destroy']);
+
 
     // Health Management
     Route::get('/health/schedules', [HealthController::class, 'schedules']);
     Route::post('/health/schedules', [HealthController::class, 'storeSchedule']);
     Route::get('/health/treatments', [HealthController::class, 'treatments']);
     Route::post('/health/treatments', [HealthController::class, 'storeTreatment']);
+    Route::put('/health/treatments/{id}', [HealthController::class, 'updateTreatment']);
+    Route::delete('/health/treatments/{id}', [HealthController::class, 'destroyTreatment']);
+
 
     // Inventory
     Route::get('/inventory', [InventoryController::class, 'index']);
