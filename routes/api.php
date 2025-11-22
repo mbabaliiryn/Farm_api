@@ -62,7 +62,8 @@ Route::middleware('auth:sanctum')->group(function () {
     // Inventory
     Route::get('/inventory', [InventoryController::class, 'index']);
     Route::post('/inventory', [InventoryController::class, 'store']);
-    Route::put('/inventory/{id}', [InventoryController::class, 'update']);
+    Route::put('/inventory/{id}', [InventoryController::class, 'updateInventory']);
+    Route::delete('/inventory/{id}', [InventoryController::class, 'destroy']);
 
     // Locations
     Route::get('/locations', [LocationController::class, 'index']);
