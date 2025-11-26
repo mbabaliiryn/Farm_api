@@ -8,124 +8,86 @@ use Illuminate\Http\Request;
 
 class TaskController extends Controller
 {
-    /**
-     * List tasks
-     *
-     * Returns a list of tasks with optional filters for status, priority, and assigned user.
-     *
-     * @group Task Management
-     * @queryParam status string Filter by task status (pending, in-progress, completed, cancelled). Example: pending
-     * @queryParam priority string Filter by task priority (low, medium, high, urgent). Example: high
-     * @queryParam assigned_to integer Filter by assigned user ID. Example: 3
-     *
-     * @response 200 [
-     *   {
-     *     "id": 1,
-     *     "title": "Check livestock health",
-     *     "priority": "high",
-     *     "status": "pending",
-     *     "due_date": "2025-10-10",
-     *     "assigned_to": 3,
-     *     "assignee": {"id": 3, "name": "John Doe"}
-     *   }
-     * ]
-     */
     public function index(Request $request)
     {
-        $query = Task::with('assignee:id,name');
+        $query = Task::with('assignee:id,first_name,last_name');
 
         if ($request->has('status')) {
-            $query->where('status', $request->status);
+            $query->where('status', strtolower($request->status));
         }
+
         if ($request->has('priority')) {
-            $query->where('priority', $request->priority);
+            $query->where('priority', strtolower($request->priority));
         }
+
         if ($request->has('assigned_to')) {
             $query->where('assigned_to', $request->assigned_to);
         }
 
-        $tasks = $query->orderBy('due_date')->orderByRaw("FIELD(priority, 'urgent', 'high', 'medium', 'low')")->get();
+        $tasks = $query
+            ->orderBy('due_date')
+            ->orderByRaw("FIELD(priority, 'urgent', 'high', 'medium', 'low')")
+            ->get();
+
         return response()->json($tasks);
     }
 
-    /**
-     * Store a new task
-     *
-     * Creates a new task with title, priority, and status.
-     *
-     * @group Task Management
-     * @bodyParam title string required Task title. Example: Feed the livestock
-     * @bodyParam priority string Task priority (low, medium, high, urgent). Example: urgent
-     * @bodyParam status string Task status (pending, in-progress, completed, cancelled). Example: pending
-     * @bodyParam assigned_to integer Optional ID of the assigned user. Example: 3
-     *
-     * @response 201 {
-     *   "id": 1,
-     *   "title": "Feed the livestock",
-     *   "priority": "urgent",
-     *   "status": "pending",
-     *   "assigned_to": 3
-     * }
-     */
     public function store(Request $request)
     {
+        // Normalize case
+        if ($request->has('priority')) {
+            $request->merge(['priority' => strtolower($request->priority)]);
+        }
+        if ($request->has('status')) {
+            $request->merge(['status' => strtolower($request->status)]);
+        }
+
         $request->validate([
-            'title' => 'required|string|max:255',
-            'priority' => 'in:low,medium,high,urgent',
-            'status' => 'in:pending,in-progress,completed,cancelled',
-            'assigned_to' => 'nullable|exists:users,id'
+            'title'       => 'required|string|max:255',
+            'priority'    => 'required|in:low,medium,high,urgent',
+            'status'      => 'required|in:pending,in-progress,completed,cancelled',
+            'assigned_to' => 'nullable|exists:staff,id',
         ]);
 
-        $task = Task::create($request->all());
+        $task = Task::create($request->only([
+            'title', 'description', 'assigned_to', 'priority', 'status',
+            'due_date', 'category', 'related_entity_type', 'related_entity_id', 'task_type','start_date', 'completed_at'
+        ]));
+
         return response()->json($task, 201);
     }
 
-    /**
-     * Update a task
-     *
-     * Updates task details. Automatically sets `completed_at` when marking as completed.
-     *
-     * @group Task Management
-     * @urlParam id integer required Task ID. Example: 1
-     * @bodyParam title string Task title. Example: Feed the livestock
-     * @bodyParam priority string Task priority (low, medium, high, urgent). Example: high
-     * @bodyParam status string Task status (pending, in-progress, completed, cancelled). Example: completed
-     * @bodyParam assigned_to integer Optional ID of the assigned user. Example: 3
-     *
-     * @response 200 {
-     *   "id": 1,
-     *   "title": "Feed the livestock",
-     *   "priority": "high",
-     *   "status": "completed",
-     *   "assigned_to": 3,
-     *   "completed_at": "2025-10-06T12:00:00Z"
-     * }
-     */
     public function update(Request $request, $id)
     {
-        $task = Task::findOrFail($id);
-        $task->update($request->all());
+        if ($request->has('priority')) {
+            $request->merge(['priority' => strtolower($request->priority)]);
+        }
+        if ($request->has('status')) {
+            $request->merge(['status' => strtolower($request->status)]);
+        }
 
-        if ($request->status === 'completed' && !$task->completed_at) {
-            $task->completed_at = now();
-            $task->save();
+        $request->validate([
+            'title'       => 'sometimes|required|string|max:255',
+            'priority'    => 'sometimes|required|in:low,medium,high,urgent',
+            'status'      => 'sometimes|required|in:pending,in-progress,completed,cancelled',
+            'assigned_to' => 'nullable|exists:staff,id',
+        ]);
+
+        $task = Task::findOrFail($id);
+
+        $task->update($request->only([
+            'title','description','assigned_to','priority','status',
+            'due_date','category','related_entity_type','related_entity_id', 'task_type','start_date', 'completed_at'
+        ]));
+
+        // Auto-set completion timestamp
+        if ($request->input('status') === 'completed' && !$task->completed_at) {
+            $task->update(['completed_at' => now()]);
         }
 
         return response()->json($task);
     }
 
-    /**
-     * Delete a task
-     *
-     * Removes a task from the system.
-     *
-     * @group Task Management
-     * @urlParam id integer required Task ID. Example: 1
-     *
-     * @response 200 {
-     *   "message": "Task deleted successfully"
-     * }
-     */
     public function destroy($id)
     {
         Task::findOrFail($id)->delete();
