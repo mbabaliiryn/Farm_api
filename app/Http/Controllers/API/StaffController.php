@@ -32,11 +32,12 @@ class StaffController extends Controller
         $query->with([
             'position',
             'branch',
+            'business'
         ]);
 
         // Order and paginate results
         $staff = $query->orderByDesc('created_at')
-            ->paginate($request->input('per_page', 10));
+            ->paginate($request->input('per_page', 100));
 
         return response()->json($staff);
     }
