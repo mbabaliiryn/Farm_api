@@ -185,24 +185,25 @@ class HealthController extends Controller
         ]);
 
         $user = auth()->user();
+        $data = $request->all();
+        $data['business_id'] = $user->business_id;
+        $data['branch_id'] = $user->branch_id;
+        $data['administered_by'] = $user->id;
+        
+        // Convert animal_id to integer
+        if (isset($data['animal_id'])) {
+            $data['animal_id'] = (int) $data['animal_id'];
+        }
+        
+        // Convert numeric fields
+        if (isset($data['cost']) && $data['cost'] !== '' && $data['cost'] !== null) {
+            $data['cost'] = (float) $data['cost'];
+        }
 
-        $treatment = Treatment::create([
-            'business_id' => $user->business_id,
-            'branch_id' => $user->branch_id,
-            'animal_id' => $request->animal_id,
-            'date' => $request->date,
-            'diagnosis' => $request->diagnosis,
-            'treatment' => $request->treatment,
-            'medication' => $request->medication,
-            'dosage' => $request->dosage,
-            'cost' => $request->cost,
-            'veterinarian' => $request->veterinarian,
-            'follow_up_date' => $request->follow_up_date,
-            'administered_by' => auth()->id(),
-            'notes' => $request->notes,
-            'status' => $request->status,
-            'condition' => $request->condition
-        ]);
+        $treatment = Treatment::create($data);
+        
+        // Load relationships
+        $treatment->load(['animal', 'administrator']);
 
         return response()->json($treatment, 201);
     }
@@ -217,7 +218,22 @@ class HealthController extends Controller
             'date' => 'date'
         ]);
 
-        $treatment->update($request->all());
+        $data = $request->all();
+        
+        // Convert animal_id to integer if provided
+        if (isset($data['animal_id'])) {
+            $data['animal_id'] = (int) $data['animal_id'];
+        }
+        
+        // Convert numeric fields
+        if (isset($data['cost']) && $data['cost'] !== '' && $data['cost'] !== null) {
+            $data['cost'] = (float) $data['cost'];
+        }
+
+        $treatment->update($data);
+        
+        // Load relationships
+        $treatment->load(['animal', 'administrator']);
 
         return response()->json($treatment);
     }
