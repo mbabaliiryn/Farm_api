@@ -35,7 +35,12 @@ class HealthController extends Controller
      */
     public function schedules(Request $request)
     {
-        $query = HealthSchedule::with(['administrator:id,name']);
+        $user = auth()->user();
+        $query = HealthSchedule::with(['administrator:id,name'])->where('business_id', $user->business_id);
+
+        if ($user->branch_id) {
+            $query->where('branch_id', $user->branch_id);
+        }
 
         if ($request->has('status')) {
             $query->where('status', $request->status);
@@ -75,7 +80,12 @@ class HealthController extends Controller
             'animal_ids' => 'required|array'
         ]);
 
-        $schedule = HealthSchedule::create($request->all());
+        $user = auth()->user();
+        $data = $request->all();
+        $data['business_id'] = $user->business_id;
+        $data['branch_id'] = $user->branch_id;
+
+        $schedule = HealthSchedule::create($data);
         return response()->json($schedule, 201);
     }
 
@@ -116,7 +126,12 @@ class HealthController extends Controller
      */
     public function treatments(Request $request)
     {
-        $query = Treatment::with(['animal', 'administrator:id']);
+        $user = auth()->user();
+        $query = Treatment::with(['animal', 'administrator:id'])->where('business_id', $user->business_id);
+
+        if ($user->branch_id) {
+            $query->where('branch_id', $user->branch_id);
+        }
 
         if ($request->has('animal_id')) {
             $query->where('animal_id', $request->animal_id);
@@ -169,7 +184,11 @@ class HealthController extends Controller
             'date' => 'required|date'
         ]);
 
+        $user = auth()->user();
+
         $treatment = Treatment::create([
+            'business_id' => $user->business_id,
+            'branch_id' => $user->branch_id,
             'animal_id' => $request->animal_id,
             'date' => $request->date,
             'diagnosis' => $request->diagnosis,

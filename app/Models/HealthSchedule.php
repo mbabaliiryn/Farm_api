@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class HealthSchedule extends Model
 {
     protected $fillable = [
-        'type', 'scheduled_date', 'animal_id', 'medication',
+        'business_id', 'branch_id', 'type', 'scheduled_date', 'animal_id', 'medication',
         'status', 'notes', 'completed_date', 'administered_by', 'species','condition', 'tag_id','date','treatment'
     ];
     protected $casts = [

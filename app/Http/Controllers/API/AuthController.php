@@ -61,37 +61,86 @@ class AuthController extends Controller
             'email'      => 'required|string|email|unique:users',
             'password'   => 'required|string|min:8',
             'role'       => 'nullable|in:admin,manager,worker',
+            // Farm/Business fields (Required for admin)
+            'farm_name'  => 'required_if:role,admin|string|max:255',
         ]);
 
         DB::beginTransaction();
         try {
+            // 0️⃣ Create Business (Farm) if needed
+            $businessId = null;
+            
+            // For now, if no farm_name is provided (e.g. invited user), we might need logic to join existing business
+            // But for simple flow, we'll assume Admin registers causing Business creation
+            
+            if ($request->role === 'admin' || !$request->role) {
+                $business = \App\Models\Business::create([
+                    'name' => $request->farm_name ?? $request->first_name . "'s Farm",
+                    'store' => true,
+                    'status' => 1
+                ]);
+                $businessId = $business->id;
+            } else {
+                // If Manager/Worker, they should technically be invited or provide a business_id/code.
+                // For this MVP step, if they provide a code, we'd use it. 
+                // Currently defaults to creating a personal farm if not specified, 
+                // OR we'd need an 'invitation_code' logic.
+                // Let's keep it simple: EVERY registration creates a business for now unless handled otherwise.
+                // But typically workers don't "register", they are "added".
+                // If they *do* register, let's treat them as new farm owners if they want.
+                 $business = \App\Models\Business::create([
+                    'name' => $request->farm_name ?? $request->first_name . "'s Farm",
+                    'store' => true,
+                    'status' => 1
+                ]);
+                $businessId = $business->id;
+            }
+
+            // 0.5️⃣ Create Default Branch
+            $branch = \App\Models\Branch::create([
+                'business_id' => $businessId,
+                'name' => 'Main Branch',
+                'address' => 'Main Address',
+                'status' => 1
+            ]);
+            $branchId = $branch->id;
+
             // 1️⃣ Create User
             $user = User::create([
                 'first_name' => $request->first_name,
                 'last_name'  => $request->last_name,
                 'email'      => $request->email,
                 'password'   => Hash::make($request->password),
-                'role'       => $request->role ?? 'worker',
-                'status'     => 'active', // user is active by default
+                'role'       => $request->role ?? 'admin', // Default to admin if self-registering
+                'status'     => 'active',
+                'business_id' => $businessId,
+                'branch_id' => $branchId
             ]);
-
-            // 2️⃣ Create associated Employee
-            // $employee = Employee::create([
-            //     'first_name' => $request->first_name,
-            //     'last_name'  => $request->last_name,
-            //     'hire_date'  => now(), // default join date
-            //     'role'       => $user->role,
-            // ]);
-
-            // 3️⃣ Create Staff with default inactive status
             
+            // Link user to business owner if admin
+            if ($request->role === 'admin' || !$request->role) {
+                 $business->update(['user_id' => $user->id]);
+                 $branch->update(['user_id' => $user->id]);
+            }
 
+            // 2️⃣ Create associated Employee/Staff
             Staff::create([
                 'employee_id' => $user->id,
                 'first_name' => $request->first_name,
                 'last_name'  => $request->last_name,
-                'status'      => 'inactive',
+                'status'      => 'active',
                 'join_date'   => now(),
+                'business_id' => $businessId,
+                'branch_id' => $branchId
+            ]);
+
+            // 3️⃣ Create Default Location (Main Farm)
+            \App\Models\Location::create([
+                'business_id' => $businessId,
+                'branch_id' => $branchId,
+                'name' => 'Main Farm',
+                'type' => 'pasture',
+                'status' => 'active'
             ]);
 
             // 4️⃣ Generate API token
@@ -107,6 +156,10 @@ class AuthController extends Controller
                     'email'      => $user->email,
                     'role'       => $user->role,
                     'status'     => $user->status,
+                    'business_id' => $user->business_id,
+                    'branch_id'   => $user->branch_id,
+                    'farm_name'  => $business->name,
+                    'branch_name' => $branch->name
                 ],
                 'token' => $token,
             ], 201);
@@ -167,7 +220,12 @@ class AuthController extends Controller
                 'last_name'  => $user->last_name,
                 'email'      => $user->email,
                 'role'       => $user->role,
-                'status'     => $user->status
+                'status'     => $user->status,
+                'business_id' => $user->business_id,
+                'branch_id'   => $user->branch_id,
+                // 'branch_name' => $user->branch->name ??  null // Avoid N+1 or null error if not eager loaded, but safely:
+                'branch_name' => $user->branch ? $user->branch->name : null,
+                'farm_name'   => $user->business ? $user->business->name : null, 
             ],
         ]);
     }

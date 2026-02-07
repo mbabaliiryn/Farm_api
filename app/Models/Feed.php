@@ -8,8 +8,12 @@ class Feed extends Model
 {
     protected $table = 'feeds';
     protected $fillable = [
-        'name', 'type', 'quantity', 'unit', 'cost_per_unit',
-        'supplier', 'reorder_level', 'last_restocked'
+        'business_id', 'branch_id', 'name', 'type', 'quantity', 'unit', 'cost_per_unit',
+        'supplier', 'supplier_id', 'batch_number', 'expiry_date', 'description', 'reorder_level', 'last_restocked'
     ];
     protected $casts = ['last_restocked' => 'date'];
+
+    public function business() { return $this->belongsTo(Business::class); }
+    public function branch() { return $this->belongsTo(Branch::class); }
+    public function supplierRel() { return $this->belongsTo(Supplier::class, 'supplier_id'); }
 }

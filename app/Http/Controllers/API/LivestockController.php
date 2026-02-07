@@ -41,7 +41,12 @@ class LivestockController extends Controller
      */
     public function index(Request $request)
     {
-        $query = Livestock::with('location');
+        $user = auth()->user();
+        $query = Livestock::with('location')->where('business_id', $user->business_id);
+
+        if ($user->branch_id) {
+            $query->where('branch_id', $user->branch_id);
+        }
 
         if ($request->has('status')) {
             $query->where('status', $request->status);
@@ -106,7 +111,12 @@ class LivestockController extends Controller
             'gender' => 'required|in:male,female'
         ]);
 
-        $animal = Livestock::create($request->all());
+        $user = auth()->user();
+        $data = $request->all();
+        $data['business_id'] = $user->business_id;
+        $data['branch_id'] = $user->branch_id;
+
+        $animal = Livestock::create($data);
         return response()->json($animal, 201);
     }
 

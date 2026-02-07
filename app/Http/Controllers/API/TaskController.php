@@ -10,7 +10,12 @@ class TaskController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Task::with('assignee:id,first_name,last_name');
+        $user = auth()->user();
+        $query = Task::with('assignee:id,first_name,last_name')->where('business_id', $user->business_id);
+
+        if ($user->branch_id) {
+            $query->where('branch_id', $user->branch_id);
+        }
 
         if ($request->has('status')) {
             $query->where('status', strtolower($request->status));
@@ -49,10 +54,15 @@ class TaskController extends Controller
             'assigned_to' => 'nullable|exists:staff,id',
         ]);
 
-        $task = Task::create($request->only([
+        $user = auth()->user();
+        $data = $request->only([
             'title', 'description', 'assigned_to', 'priority', 'status',
             'due_date', 'category', 'related_entity_type', 'related_entity_id', 'task_type','start_date', 'completed_at'
-        ]));
+        ]);
+        $data['business_id'] = $user->business_id;
+        $data['branch_id'] = $user->branch_id;
+
+        $task = Task::create($data);
 
         return response()->json($task, 201);
     }

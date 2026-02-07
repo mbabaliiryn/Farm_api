@@ -20,4 +20,9 @@ class User extends Authenticatable
     {
         return $this->hasOne(Staff::class, 'employee_id');
     }
+
+    public function business()
+    {
+        return $this->belongsTo(Business::class, 'business_id');
+    }
 }

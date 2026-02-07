@@ -11,7 +11,14 @@ class LocationController extends Controller
 {
     public function index()
     {
-        $locations = Location::orderBy('name')->get();
+        $user = auth()->user();
+        $query = Location::where('business_id', $user->business_id);
+        
+        if ($user->branch_id) {
+            $query->where('branch_id', $user->branch_id);
+        }
+
+        $locations = $query->orderBy('name')->get();
         return response()->json($locations);
     }
 

@@ -10,6 +10,8 @@ class Task extends Model
     use HasFactory;
 
     protected $fillable = [
+        'business_id',
+        'branch_id',
         'title',
         'description',
         'assigned_to',
@@ -30,6 +32,9 @@ class Task extends Model
         'completed_at' => 'datetime',
         'related_entity_id' => 'integer',
     ];
+
+    public function business() { return $this->belongsTo(Business::class); }
+    public function branch() { return $this->belongsTo(Branch::class); }
 
     public function assignee()
     {

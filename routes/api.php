@@ -19,6 +19,7 @@ use App\Http\Controllers\API\FinancialController;
 use App\Http\Controllers\API\SettingsController;
 use App\Http\Controllers\API\PayrollController;
 use App\Http\Controllers\API\StaffController;
+use App\Http\Controllers\API\SupplierController;
 
 // Authentication Routes (Public)
 Route::post('/auth/register', [AuthController::class, 'register']);
@@ -48,6 +49,9 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::put('/feed/{id}', [FeedController::class, 'update']);
     Route::get('/feed/consumption', [FeedController::class, 'consumption']);
     Route::delete('/feed/{id}', [FeedController::class, 'destroy']);
+
+    // Suppliers
+    Route::apiResource('suppliers', SupplierController::class);
 
 
     // Health Management

@@ -27,7 +27,14 @@ class FeedController extends Controller
      */
     public function index()
     {
-        $feed = Feed::orderBy('name')->get();
+        $user = auth()->user();
+        $query = Feed::where('business_id', $user->business_id);
+
+        if ($user->branch_id) {
+            $query->where('branch_id', $user->branch_id);
+        }
+
+        $feed = $query->with('supplierRel')->orderBy('name')->get();
         return response()->json($feed);
     }
 
@@ -48,15 +55,35 @@ class FeedController extends Controller
      */
     public function store(Request $request)
     {
-        
-
         $request->validate([
             'name' => 'required|string|max:255',
             'quantity' => 'required|numeric'
         ]);
 
-        $feed = Feed::create($request->all());
+        $user = auth()->user();
+        $data = $request->all();
+        $data['business_id'] = $user->business_id;
+        $data['branch_id'] = $user->branch_id;
 
+        // Convert supplier_id to integer if provided
+        if (isset($data['supplier_id']) && $data['supplier_id'] !== '' && $data['supplier_id'] !== null) {
+            $data['supplier_id'] = (int) $data['supplier_id'];
+        } else {
+            $data['supplier_id'] = null;
+        }
+
+        // Ensure numeric fields are properly cast
+        if (isset($data['quantity'])) {
+            $data['quantity'] = is_numeric($data['quantity']) ? (float) $data['quantity'] : $data['quantity'];
+        }
+        if (isset($data['cost_per_unit']) && $data['cost_per_unit'] !== '' && $data['cost_per_unit'] !== null) {
+            $data['cost_per_unit'] = (float) $data['cost_per_unit'];
+        }
+
+        $feed = Feed::create($data);
+
+        // Load the supplier relationship before returning
+        $feed->load('supplierRel');
 
         return response()->json($feed, 201);
     }

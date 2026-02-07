@@ -11,7 +11,12 @@ class InventoryController extends Controller
     
     public function index(Request $request)
     {
-        $query = Inventory::query();
+        $user = auth()->user();
+        $query = Inventory::where('business_id', $user->business_id);
+
+        if ($user->branch_id) {
+            $query->where('branch_id', $user->branch_id);
+        }
 
         if ($request->has('category')) {
             $query->where('category', $request->category);
@@ -28,7 +33,12 @@ class InventoryController extends Controller
             'quantity' => 'required|numeric'
         ]);
 
-        $item = Inventory::create($request->all());
+        $user = auth()->user();
+        $data = $request->all();
+        $data['business_id'] = $user->business_id;
+        $data['branch_id'] = $user->branch_id;
+
+        $item = Inventory::create($data);
         return response()->json($item, 201);
     }
 
