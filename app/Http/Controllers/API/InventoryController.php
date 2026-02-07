@@ -30,13 +30,25 @@ class InventoryController extends Controller
     {
         $request->validate([
             'name' => 'required|string|max:255',
-            'quantity' => 'required|numeric'
+            'category' => 'required|string|max:255',
+            'quantity' => 'required|numeric',
+            'unit' => 'nullable|string|max:255',
+            'cost_per_unit' => 'nullable|numeric',
+            'reorder_level' => 'nullable|numeric',
+            'expiry_date' => 'nullable|date',
+            'last_restocked' => 'nullable|date',
+            'supplier' => 'nullable|string|max:255',
         ]);
 
         $user = auth()->user();
         $data = $request->all();
         $data['business_id'] = $user->business_id;
         $data['branch_id'] = $user->branch_id;
+
+        // Ensure numeric types
+        $data['quantity'] = (float)$data['quantity'];
+        if (isset($data['cost_per_unit'])) $data['cost_per_unit'] = (float)$data['cost_per_unit'];
+        if (isset($data['reorder_level'])) $data['reorder_level'] = (float)$data['reorder_level'];
 
         $item = Inventory::create($data);
         return response()->json($item, 201);
@@ -45,13 +57,12 @@ class InventoryController extends Controller
     
     public function updateInventory(Request $request, $id)
     {
-        // Determine target id: prefer route param, fall back to request body
+        // ... determine target id same as before ...
         $targetId = $id;
         if (empty($targetId) || $targetId === 'undefined') {
             $targetId = $request->input('id');
         }
 
-        // Normalize string 'undefined' and empty values
         if (is_string($targetId)) {
             $targetId = trim($targetId);
             if ($targetId === '' || strtolower($targetId) === 'undefined') {
@@ -63,11 +74,10 @@ class InventoryController extends Controller
             return response()->json(['error' => 'No valid id provided for update'], 400);
         }
 
-        // Validate incoming fields
         $request->validate([
             'name' => 'sometimes|required|string|max:255',
+            'category' => 'sometimes|required|string|max:255',
             'quantity' => 'sometimes|required|numeric',
-            'category' => 'sometimes|nullable|string|max:255',
             'unit' => 'sometimes|nullable|string|max:50',
             'cost_per_unit' => 'sometimes|nullable|numeric',
             'supplier' => 'sometimes|nullable|string|max:255',
@@ -82,8 +92,14 @@ class InventoryController extends Controller
             return response()->json(['error' => 'Inventory item not found'], 404);
         }
 
-        // Update only allowed fields to avoid mass-assignment surprises
-        $inventory->update($request->only(['name','category','quantity','unit','cost_per_unit','supplier','reorder_level','expiry_date','last_restocked']));
+        $data = $request->only(['name','category','quantity','unit','cost_per_unit','supplier','reorder_level','expiry_date','last_restocked']);
+        
+        // Ensure numeric types
+        if (isset($data['quantity'])) $data['quantity'] = (float)$data['quantity'];
+        if (isset($data['cost_per_unit'])) $data['cost_per_unit'] = (float)$data['cost_per_unit'];
+        if (isset($data['reorder_level'])) $data['reorder_level'] = (float)$data['reorder_level'];
+
+        $inventory->update($data);
 
         return response()->json($inventory);
     }
