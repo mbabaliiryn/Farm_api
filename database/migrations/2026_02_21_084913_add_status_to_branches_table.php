@@ -11,8 +11,8 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('livestocks', function (Blueprint $table) {
-            $table->enum('source', ['born on farm', 'purchase'])->default('born on farm');
+        Schema::table('branches', function (Blueprint $table) {
+            $table->boolean('status')->default(1)->after('name');
         });
     }
 
@@ -21,7 +21,7 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('livestocks', function (Blueprint $table) {
+        Schema::table('branches', function (Blueprint $table) {
             //
         });
     }

@@ -11,14 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('locations', function (Blueprint $table) {
+        Schema::create('businesses', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->enum('type', ['barn', 'pen', 'pasture', 'paddock', 'stable']);
-            $table->integer('capacity')->nullable();
-            $table->integer('current_occupancy')->default(0);
-            $table->decimal('area', 10, 2)->nullable();
-            $table->enum('status', ['active', 'maintenance', 'inactive'])->default('active');
+            $table->string('email')->nullable();
+            $table->string('phone')->nullable();
+            $table->string('address')->nullable();
+            $table->string('logo')->nullable();
             $table->timestamps();
         });
     }
@@ -28,6 +27,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('locations');
+        Schema::dropIfExists('businesses');
     }
 };

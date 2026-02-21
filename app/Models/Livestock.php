@@ -10,7 +10,7 @@ class Livestock extends Model
     protected $fillable = [
         'business_id', 'branch_id', 'tag_id', 'name', 'species', 'breed', 'gender', 'birth_date',
         'weight', 'status', 'location_id', 'mother_id', 'father_id',
-        'purchase_date', 'purchase_price', 'source'
+        'purchase_date', 'purchase_price', 'source',    'animal_code',     'qr_code_path','batch_id','photo_path',
     ];
     protected $casts = ['birth_date' => 'date', 'purchase_date' => 'date'];
 

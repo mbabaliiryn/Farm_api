@@ -11,12 +11,8 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('treatments', function (Blueprint $table) {
-            //
-            $table->string('condition')->nullable()->after('date');
-            $table->enum('status', ['Healthy', 'Recovering', 'Under Treatment', 'Critical'])->nullable()->after('treatment');
-
-
+        Schema::table('businesses', function (Blueprint $table) {
+            $table->unsignedBigInteger('user_id')->nullable()->after('id');
         });
     }
 
@@ -25,7 +21,7 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('treatments', function (Blueprint $table) {
+        Schema::table('businesses', function (Blueprint $table) {
             //
         });
     }

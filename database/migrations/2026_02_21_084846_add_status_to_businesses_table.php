@@ -11,8 +11,8 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('staff', function (Blueprint $table) {
-            $table->boolean('on_payroll')->default(0)->after('status');
+        Schema::table('businesses', function (Blueprint $table) {
+            $table->boolean('status')->default(1)->after('name');
         });
     }
 
@@ -21,8 +21,8 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('staff', function (Blueprint $table) {
-            $table->dropColumn('on_payroll');
+        Schema::table('businesses', function (Blueprint $table) {
+            //
         });
     }
 };
