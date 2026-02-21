@@ -7,27 +7,17 @@ use Illuminate\Database\Eloquent\Model;
 class Supplier extends Model
 {
     protected $fillable = [
-        'business_id',
-        'branch_id',
-        'name',
-        'contact_person',
-        'phone',
-        'email',
-        'address'
+        'user_id', 'branch_id', 'business_id',
+        'name', 'contact', 'email', 'address', 'rating'
     ];
 
-    public function business()
+    public function feedInventory()
     {
-        return $this->belongsTo(Business::class);
+        return $this->hasMany(FeedInventory::class);
     }
 
-    public function branch()
+    public function inventoryItems()
     {
-        return $this->belongsTo(Branch::class);
-    }
-
-    public function feeds()
-    {
-        return $this->hasMany(Feed::class);
+        return $this->hasMany(Inventory::class);
     }
 }

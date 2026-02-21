@@ -1,113 +1,91 @@
 <?php
 
-namespace App\Http\Controllers\API;
+namespace App\Http\Controllers;
 
-use App\Http\Controllers\Controller;
 use App\Models\Task;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Routing\Controller;
+
 
 class TaskController extends Controller
 {
-    public function index(Request $request)
+    public function __construct() { $this->middleware('auth'); }
+
+    public function index()
     {
-        $user = auth()->user();
-        $query = Task::with(['assignee:id,first_name,last_name', 'livestock:id,tag_id,species'])
-            ->where('business_id', $user->business_id);
-
-        if ($user->branch_id) {
-            $query->where('branch_id', $user->branch_id);
-        }
-
-        if ($request->has('status')) {
-            $query->where('status', strtolower($request->status));
-        }
-
-        if ($request->has('priority')) {
-            $query->where('priority', strtolower($request->priority));
-        }
-
-        if ($request->has('assigned_to')) {
-            $query->where('assigned_to', $request->assigned_to);
-        }
-
-        $tasks = $query
-            ->orderBy('due_date')
-            ->orderByRaw("FIELD(priority, 'urgent', 'critical', 'high', 'medium', 'low')")
+        $user = Auth::user();
+        $tasks = Task::where('branch_id',$user->branch_id)
+            ->where('business_id',$user->business_id)
             ->get();
-
         return response()->json($tasks);
     }
 
     public function store(Request $request)
     {
-        // Normalize case and format
-        if ($request->has('priority')) {
-            $request->merge(['priority' => strtolower($request->priority)]);
-        }
-        if ($request->has('status')) {
-            $val = strtolower($request->status);
-            $val = str_replace(' ', '-', $val); // Convert 'In Progress' to 'in-progress'
-            $request->merge(['status' => $val]);
-        }
-
         $request->validate([
-            'title'        => 'required|string|max:255',
-            'priority'     => 'required|in:low,medium,high,critical,urgent',
-            'status'       => 'required|in:pending,in-progress,completed,on-hold,cancelled',
-            'task_type'    => 'nullable|in:Feeding,Medical,Maintenance,Cleaning,Harvesting,Other',
-            'assigned_to'  => 'nullable|exists:staff,id',
-            'livestock_id' => 'nullable|exists:livestock,id',
-            'due_date'     => 'nullable|date',
-            'start_date'   => 'nullable|date',
+            'title'=>'required|string',
+            'description'=>'nullable|string',
+            'assigned_to'=>'required|exists:users,id',
+            'location_id'=>'nullable|exists:locations,id',
+            'priority'=>'nullable|string',
+            'status'=>'nullable|string',
+            'due_date'=>'nullable|date',
+            'recurrence_rule'=>'nullable|string'
         ]);
 
-        $user = auth()->user();
-        $data = $request->all();
-        $data['business_id'] = $user->business_id;
-        $data['branch_id'] = $user->branch_id;
+        $user = Auth::user();
+        $task = Task::create([
+            'user_id'=>$user->id,
+            'branch_id'=>$user->branch_id,
+            'business_id'=>$user->business_id,
+            'title'=>$request->title,
+            'description'=>$request->description,
+            'assigned_to'=>$request->assigned_to,
+            'location_id'=>$request->location_id,
+            'priority'=>$request->priority,
+            'status'=>$request->status ?? 'pending',
+            'due_date'=>$request->due_date,
+            'recurrence_rule'=>$request->recurrence_rule
+        ]);
 
-        $task = Task::create($data);
+        return response()->json($task,201);
+    }
 
-        return response()->json($task->load(['assignee', 'livestock']), 201);
+    public function show($id)
+    {
+        $user = Auth::user();
+        $task = Task::where('id',$id)
+            ->where('branch_id',$user->branch_id)
+            ->where('business_id',$user->business_id)
+            ->firstOrFail();
+        return response()->json($task);
     }
 
     public function update(Request $request, $id)
     {
-        // Normalize case and format
-        if ($request->has('priority')) {
-            $request->merge(['priority' => strtolower($request->priority)]);
-        }
-        if ($request->has('status')) {
-            $val = strtolower($request->status);
-            $val = str_replace(' ', '-', $val); 
-            $request->merge(['status' => $val]);
-        }
+        $user = Auth::user();
+        $task = Task::where('id',$id)
+            ->where('branch_id',$user->branch_id)
+            ->where('business_id',$user->business_id)
+            ->firstOrFail();
 
-        $request->validate([
-            'title'        => 'sometimes|required|string|max:255',
-            'priority'     => 'sometimes|required|in:low,medium,high,critical,urgent',
-            'status'       => 'sometimes|required|in:pending,in-progress,completed,on-hold,cancelled',
-            'task_type'    => 'sometimes|nullable|in:Feeding,Medical,Maintenance,Cleaning,Harvesting,Other',
-            'assigned_to'  => 'nullable|exists:staff,id',
-            'livestock_id' => 'nullable|exists:livestock,id',
-            'due_date'     => 'sometimes|nullable|date',
-            'start_date'   => 'sometimes|nullable|date',
-        ]);
+        $task->update($request->only([
+            'title','description','assigned_to','location_id','priority','status','due_date','recurrence_rule'
+        ]));
 
-        $task = Task::findOrFail($id);
-        $task->update($request->all());
-
-        // Auto-set completion timestamp
-        if ($request->input('status') === 'completed' && !$task->completed_at) {
-            $task->update(['completed_at' => now()]);
-        }
-
-        return response()->json($task->load(['assignee', 'livestock']));
+        return response()->json($task);
     }
 
     public function destroy($id)
     {
-        Task::findOrFail($id)->delete();
-        return response()->json(['message' => 'Task deleted successfully']);
+        $user = Auth::user();
+        $task = Task::where('id',$id)
+            ->where('branch_id',$user->branch_id)
+            ->where('business_id',$user->business_id)
+            ->firstOrFail();
+
+        $task->delete();
+        return response()->json(['message'=>'Task deleted']);
     }
 }

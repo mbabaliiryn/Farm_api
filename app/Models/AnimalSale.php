@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class AnimalSale extends Model
+{
+    protected $table = 'animal_sales';
+
+    protected $fillable = [
+        'animal_id',
+        'sale_date',
+        'buyer_name',
+        'sale_price',
+        'notes',
+    ];
+
+    protected $casts = [
+        'sale_date' => 'date',
+    ];
+
+    public function animal() {
+        return $this->belongsTo(Livestock::class, 'animal_id');
+    }
+}

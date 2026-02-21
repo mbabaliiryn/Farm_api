@@ -1,98 +1,75 @@
 <?php
 
-namespace App\Http\Controllers\API;
+namespace App\Http\Controllers;
 
-use App\Http\Controllers\Controller;
 use App\Models\Supplier;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Routing\Controller;
+
 
 class SupplierController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index(Request $request)
-    {
-        $businessId = $request->user()->business_id;
-        $branchId = $request->user()->branch_id;
+    public function __construct() { $this->middleware('auth'); }
 
-        $query = Supplier::where('business_id', $businessId);
-
-        if ($branchId) {
-            $query->where(function($q) use ($branchId) {
-                $q->where('branch_id', $branchId)
-                  ->orWhereNull('branch_id'); // Allow shared suppliers if branch_id is null
-            });
-        }
-
-        return response()->json($query->latest()->get());
+    public function index() {
+        $user = Auth::user();
+        $suppliers = Supplier::where('branch_id',$user->branch_id)
+            ->where('business_id',$user->business_id)
+            ->get();
+        return response()->json($suppliers);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
+    public function store(Request $request) {
         $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'nullable|email',
-            'phone' => 'nullable|string|max:20',
+            'name'=>'required|string',
+            'contact'=>'nullable|string',
+            'email'=>'nullable|email',
+            'address'=>'nullable|string',
+            'rating'=>'nullable|integer|min:0|max:5'
         ]);
-
-        $businessId = $request->user()->business_id;
-        $branchId = $request->user()->branch_id;
-
-        $supplier = Supplier::create(array_merge(
-            $request->all(),
-            ['business_id' => $businessId, 'branch_id' => $branchId]
-        ));
-
-        return response()->json($supplier, 201);
+        $user = Auth::user();
+        $supplier = Supplier::create([
+            'user_id'=>$user->id,
+            'branch_id'=>$user->branch_id,
+            'business_id'=>$user->business_id,
+            'name'=>$request->name,
+            'contact'=>$request->contact,
+            'email'=>$request->email,
+            'address'=>$request->address,
+            'rating'=>$request->rating
+        ]);
+        return response()->json($supplier,201);
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        $supplier = Supplier::where('id', $id)
-            ->where('business_id', Auth::user()->business_id)
+    public function show($id) {
+        $user = Auth::user();
+        $supplier = Supplier::where('id',$id)
+            ->where('branch_id',$user->branch_id)
+            ->where('business_id',$user->business_id)
             ->firstOrFail();
-            
         return response()->json($supplier);
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        $supplier = Supplier::where('id', $id)
-            ->where('business_id', Auth::user()->business_id)
+    public function update(Request $request, $id) {
+        $user = Auth::user();
+        $supplier = Supplier::where('id',$id)
+            ->where('branch_id',$user->branch_id)
+            ->where('business_id',$user->business_id)
             ->firstOrFail();
 
-        $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'nullable|email',
-        ]);
-
-        $supplier->update($request->all());
-
+        $supplier->update($request->only('name','contact','email','address','rating'));
         return response()->json($supplier);
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        $supplier = Supplier::where('id', $id)
-            ->where('business_id', Auth::user()->business_id)
+    public function destroy($id) {
+        $user = Auth::user();
+        $supplier = Supplier::where('id',$id)
+            ->where('branch_id',$user->branch_id)
+            ->where('business_id',$user->business_id)
             ->firstOrFail();
 
         $supplier->delete();
-
-        return response()->json(['message' => 'Supplier deleted successfully']);
+        return response()->json(['message'=>'Supplier deleted']);
     }
 }

@@ -1,138 +1,88 @@
 <?php
 
-namespace App\Http\Controllers\API;
+namespace App\Http\Controllers;
 
-use App\Http\Controllers\Controller;
 use App\Models\Inventory;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Routing\Controller;
+
 
 class InventoryController extends Controller
 {
-    
-    public function index(Request $request)
+    public function __construct() { $this->middleware('auth'); }
+
+    public function index()
     {
-        $user = auth()->user();
-        $query = Inventory::where('business_id', $user->business_id);
-
-        if ($user->branch_id) {
-            $query->where('branch_id', $user->branch_id);
-        }
-
-        if ($request->has('category')) {
-            $query->where('category', $request->category);
-        }
-
-        $inventory = $query->orderBy('name')->get();
-        return response()->json($inventory);
+        $user = Auth::user();
+        $items = Inventory::where('branch_id', $user->branch_id)
+            ->where('business_id', $user->business_id)
+            ->get();
+        return response()->json($items);
     }
 
     public function store(Request $request)
     {
         $request->validate([
-            'name' => 'required|string|max:255',
-            'category' => 'required|string|max:255',
-            'quantity' => 'required|numeric',
-            'unit' => 'nullable|string|max:255',
-            'cost_per_unit' => 'nullable|numeric',
-            'reorder_level' => 'nullable|numeric',
-            'expiry_date' => 'nullable|date',
-            'last_restocked' => 'nullable|date',
-            'supplier' => 'nullable|string|max:255',
+            'item_name'=>'required|string',
+            'category'=>'nullable|string',
+            'quantity'=>'required|numeric',
+            'unit'=>'required|string',
+            'min_stock_alert'=>'nullable|numeric',
+            'supplier_id'=>'required|exists:suppliers,id',
+            'expiry_date'=>'nullable|date'
         ]);
 
-        $user = auth()->user();
-        $data = $request->all();
-        $data['business_id'] = $user->business_id;
-        $data['branch_id'] = $user->branch_id;
+        $user = Auth::user();
+        $item = Inventory::create([
+            'user_id'=>$user->id,
+            'branch_id'=>$user->branch_id,
+            'business_id'=>$user->business_id,
+            'item_name'=>$request->item_name,
+            'category'=>$request->category,
+            'quantity'=>$request->quantity,
+            'unit'=>$request->unit,
+            'min_stock_alert'=>$request->min_stock_alert,
+            'supplier_id'=>$request->supplier_id,
+            'expiry_date'=>$request->expiry_date
+        ]);
 
-        // Ensure numeric types
-        $data['quantity'] = (float)$data['quantity'];
-        if (isset($data['cost_per_unit'])) $data['cost_per_unit'] = (float)$data['cost_per_unit'];
-        if (isset($data['reorder_level'])) $data['reorder_level'] = (float)$data['reorder_level'];
-
-        $item = Inventory::create($data);
         return response()->json($item, 201);
     }
 
-    
-    public function updateInventory(Request $request, $id)
+    public function show($id)
     {
-        // ... determine target id same as before ...
-        $targetId = $id;
-        if (empty($targetId) || $targetId === 'undefined') {
-            $targetId = $request->input('id');
-        }
-
-        if (is_string($targetId)) {
-            $targetId = trim($targetId);
-            if ($targetId === '' || strtolower($targetId) === 'undefined') {
-                $targetId = null;
-            }
-        }
-
-        if (empty($targetId)) {
-            return response()->json(['error' => 'No valid id provided for update'], 400);
-        }
-
-        $request->validate([
-            'name' => 'sometimes|required|string|max:255',
-            'category' => 'sometimes|required|string|max:255',
-            'quantity' => 'sometimes|required|numeric',
-            'unit' => 'sometimes|nullable|string|max:50',
-            'cost_per_unit' => 'sometimes|nullable|numeric',
-            'supplier' => 'sometimes|nullable|string|max:255',
-            'reorder_level' => 'sometimes|nullable|numeric',
-            'expiry_date' => 'sometimes|nullable|date',
-            'last_restocked' => 'sometimes|nullable|date',
-        ]);
-
-        try {
-            $inventory = Inventory::findOrFail($targetId);
-        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
-            return response()->json(['error' => 'Inventory item not found'], 404);
-        }
-
-        $data = $request->only(['name','category','quantity','unit','cost_per_unit','supplier','reorder_level','expiry_date','last_restocked']);
-        
-        // Ensure numeric types
-        if (isset($data['quantity'])) $data['quantity'] = (float)$data['quantity'];
-        if (isset($data['cost_per_unit'])) $data['cost_per_unit'] = (float)$data['cost_per_unit'];
-        if (isset($data['reorder_level'])) $data['reorder_level'] = (float)$data['reorder_level'];
-
-        $inventory->update($data);
-
-        return response()->json($inventory);
+        $user = Auth::user();
+        $item = Inventory::where('id',$id)
+            ->where('branch_id',$user->branch_id)
+            ->where('business_id',$user->business_id)
+            ->firstOrFail();
+        return response()->json($item);
     }
 
-    /**
-     * Remove the specified inventory item or multiple items.
-     */
-    public function destroy(Request $request, $id = null)
+    public function update(Request $request, $id)
     {
-        // Batch delete when an array of items is provided
-        if ($request->has('items') && is_array($request->items)) {
-            $deleted = 0;
-            foreach ($request->items as $it) {
-                if (isset($it['id'])) {
-                    $inv = Inventory::find($it['id']);
-                    if ($inv) {
-                        $inv->delete();
-                        $deleted++;
-                    }
-                }
-            }
-            return response()->json(['message' => "Deleted {$deleted} items"], 200);
-        }
+        $user = Auth::user();
+        $item = Inventory::where('id',$id)
+            ->where('branch_id',$user->branch_id)
+            ->where('business_id',$user->business_id)
+            ->firstOrFail();
 
-        // Single delete (id may be passed as route parameter)
-        $targetId = $id ?? $request->input('id');
-        if (!$targetId) {
-            return response()->json(['error' => 'No id provided'], 400);
-        }
+        $item->update($request->only([
+            'item_name','category','quantity','unit','min_stock_alert','supplier_id','expiry_date'
+        ]));
 
-        $item = Inventory::findOrFail($targetId);
+        return response()->json($item);
+    }
+
+    public function destroy($id)
+    {
+        $user = Auth::user();
+        $item = Inventory::where('id',$id)
+            ->where('branch_id',$user->branch_id)
+            ->where('business_id',$user->business_id)
+            ->firstOrFail();
         $item->delete();
-
-        return response()->json(['message' => 'Inventory item deleted successfully'], 200);
+        return response()->json(['message'=>'Inventory item deleted']);
     }
 }
