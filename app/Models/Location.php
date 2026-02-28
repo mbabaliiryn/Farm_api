@@ -6,7 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Location extends Model
 {
-    protected $fillable = ['name', 'type', 'capacity', 'current_occupancy', 'area', 'status'];
-
-    public function livestock() { return $this->hasMany(Livestock::class); }
+    protected $fillable = [
+        'user_id', 'branch_id', 'business_id',
+        'name', 'type', 'area_size', 'gps_coordinates'
+    ];
 }

@@ -6,18 +6,9 @@ use Illuminate\Database\Eloquent\Model;
 
 class Payroll extends Model
 {
-    // The application currently stores staff payrolls in the `payrolls` table.
-    protected $table = 'payrolls';
-
     protected $fillable = [
-        'staff_id', 'gross_pay', 'payee', 'nssf', 'branch_id', 'business_id', 'user_id', 'status'
-    ];
-
-    protected $casts = [
-        'gross_pay' => 'decimal:2',
-        'payee' => 'decimal:2',
-        'nssf' => 'decimal:2',
-        'status' => 'boolean'
+        'employee_id', 'period_start', 'period_end',
+        'gross_salary', 'deductions', 'net_salary', 'generated_by'
     ];
 
     public function employee()
@@ -25,14 +16,8 @@ class Payroll extends Model
         return $this->belongsTo(Employee::class);
     }
 
-    public function staff()
+    public function generator()
     {
-        return $this->belongsTo(Staff::class);
-    }
-
-    public function user()
-    {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'generated_by');
     }
 }
-

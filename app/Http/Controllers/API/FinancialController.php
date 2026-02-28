@@ -40,7 +40,12 @@ class FinancialController extends Controller
      */
     public function transactions(Request $request)
     {
-        $query = Transaction::query();
+        $user = auth()->user();
+        $query = Transaction::where('business_id', $user->business_id);
+
+        if ($user->branch_id) {
+            $query->where('branch_id', $user->branch_id);
+        }
 
         if ($request->has('type')) {
             $query->where('type', $request->type);
@@ -102,7 +107,12 @@ class FinancialController extends Controller
             'date' => 'required|date'
         ]);
 
-        $transaction = Transaction::create($request->all());
+        $user = auth()->user();
+        $data = $request->all();
+        $data['business_id'] = $user->business_id;
+        $data['branch_id'] = $user->branch_id;
+
+        $transaction = Transaction::create($data);
         return response()->json($transaction, 201);
     }
 
@@ -131,7 +141,12 @@ class FinancialController extends Controller
      */
     public function invoices(Request $request)
     {
-        $query = Invoice::query();
+        $user = auth()->user();
+        $query = Invoice::where('business_id', $user->business_id);
+
+        if ($user->branch_id) {
+            $query->where('branch_id', $user->branch_id);
+        }
 
         if ($request->has('status')) {
             $query->where('status', $request->status);
@@ -183,7 +198,12 @@ class FinancialController extends Controller
             $request->merge(['invoice_number' => 'INV-' . str_pad($lastNumber + 1, 6, '0', STR_PAD_LEFT)]);
         }
 
-        $invoice = Invoice::create($request->all());
+        $user = auth()->user();
+        $data = $request->all();
+        $data['business_id'] = $user->business_id;
+        $data['branch_id'] = $user->branch_id;
+
+        $invoice = Invoice::create($data);
         return response()->json($invoice, 201);
     }
 }

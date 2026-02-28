@@ -7,10 +7,19 @@ use Illuminate\Database\Eloquent\Model;
 class Employee extends Model
 {
     protected $fillable = [
-        'first_name', 'last_name', 'email', 'phone', 'position',
-        'department', 'hire_date', 'salary', 'payment_frequency', 'status'
+        'user_id', 'branch_id', 'business_id',
+        'first_name', 'last_name', 'role',
+        'department', 'salary', 'allowances',
+        'bank_account', 'tax_id', 'status'
     ];
-    protected $casts = ['hire_date' => 'date'];
 
-    public function payrolls() { return $this->hasMany(Payroll::class); }
+    public function attendances()
+    {
+        return $this->hasMany(Attendance::class);
+    }
+
+    public function payrolls()
+    {
+        return $this->hasMany(Payroll::class);
+    }
 }

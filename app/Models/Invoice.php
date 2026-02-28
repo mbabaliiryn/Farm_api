@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Invoice extends Model
 {
     protected $fillable = [
-        'invoice_number', 'date', 'customer_name', 'customer_contact',
+        'business_id', 'branch_id', 'invoice_number', 'date', 'customer_name', 'customer_contact',
         'items', 'subtotal', 'tax', 'total', 'status',
         'payment_date', 'due_date'
     ];
@@ -17,4 +17,7 @@ class Invoice extends Model
         'due_date' => 'date',
         'items' => 'array'
     ];
+
+    public function business() { return $this->belongsTo(Business::class); }
+    public function branch() { return $this->belongsTo(Branch::class); }
 }

@@ -1,62 +1,79 @@
 <?php
 
-namespace App\Http\Controllers\API;
+namespace App\Http\Controllers;
 
-use App\Http\Controllers\Controller;
 use App\Models\Location;
-use App\Models\Livestock;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Routing\Controller;
+
 
 class LocationController extends Controller
 {
+    public function __construct() { $this->middleware('auth'); }
+
     public function index()
     {
-        $locations = Location::orderBy('name')->get();
+        $user = Auth::user();
+        $locations = Location::where('branch_id',$user->branch_id)
+            ->where('business_id',$user->business_id)
+            ->get();
         return response()->json($locations);
+    }
+
+    public function store(Request $request)
+    {
+        $request->validate([
+            'name'=>'required|string',
+            'type'=>'required|string',
+            'area_size'=>'nullable|numeric',
+            'gps_coordinates'=>'nullable|string'
+        ]);
+
+        $user = Auth::user();
+        $location = Location::create([
+            'user_id'=>$user->id,
+            'branch_id'=>$user->branch_id,
+            'business_id'=>$user->business_id,
+            'name'=>$request->name,
+            'type'=>$request->type,
+            'area_size'=>$request->area_size,
+            'gps_coordinates'=>$request->gps_coordinates
+        ]);
+
+        return response()->json($location,201);
     }
 
     public function show($id)
     {
-        $location = Location::findOrFail($id);
-        $animals = Livestock::where('location_id', $id)
-            ->where('status', 'active')
-            ->get();
-
-        return response()->json([
-            'location' => $location,
-            'animals' => $animals
-        ]);
+        $user = Auth::user();
+        $location = Location::where('id',$id)
+            ->where('branch_id',$user->branch_id)
+            ->where('business_id',$user->business_id)
+            ->firstOrFail();
+        return response()->json($location);
     }
 
-    public function assign(Request $request)
+    public function update(Request $request, $id)
     {
-        $request->validate([
-            'animal_ids' => 'required|array',
-            'location_id' => 'required|exists:locations,id'
-        ]);
+        $user = Auth::user();
+        $location = Location::where('id',$id)
+            ->where('branch_id',$user->branch_id)
+            ->where('business_id',$user->business_id)
+            ->firstOrFail();
 
-        Livestock::whereIn('id', $request->animal_ids)
-            ->update(['location_id' => $request->location_id]);
+        $location->update($request->only(['name','type','area_size','gps_coordinates']));
+        return response()->json($location);
+    }
 
-        $location = Location::find($request->location_id);
-        $location->current_occupancy = Livestock::where('location_id', $request->location_id)
-            ->where('status', 'active')
-            ->count();
-        $location->save();
-
-        return response()->json(['message' => 'Animals assigned successfully']);
+    public function destroy($id)
+    {
+        $user = Auth::user();
+        $location = Location::where('id',$id)
+            ->where('branch_id',$user->branch_id)
+            ->where('business_id',$user->business_id)
+            ->firstOrFail();
+        $location->delete();
+        return response()->json(['message'=>'Location deleted']);
     }
 }
-
-    // public function store(Request $request)
-    // {
-    //     $request->validate([
-    //         'name' => 'required|unique:locations',
-    //         'type' => 'required|in:pasture,pen,shelter',
-    //         'capacity' => 'required|integer|min:1',
-    //         'area' => 'nullable|numeric'
-    //     ]);
-
-    //     $location = Location::create($request->all());
-    //     return response()->json($location, 201);
-    // }

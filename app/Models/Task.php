@@ -3,37 +3,23 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Task extends Model
 {
-    use HasFactory;
-
     protected $fillable = [
-        'title',
-        'description',
-        'assigned_to',
-        'priority',
-        'status',
-        'due_date',
-        'category',
-        'related_entity_type',
-        'related_entity_id',
-        'completed_at',
-        'task_type',
-        'start_date',
-        'completed_at',
-    ];
-
-    protected $casts = [
-        'due_date' => 'date',
-        'completed_at' => 'datetime',
-        'related_entity_id' => 'integer',
+        'user_id', 'branch_id', 'business_id',
+        'title', 'description', 'assigned_to',
+        'location_id', 'priority', 'status',
+        'due_date', 'recurrence_rule'
     ];
 
     public function assignee()
     {
-        return $this->belongsTo(\App\Models\Staff::class, 'assigned_to')
-            ->select('id', 'first_name', 'last_name');
+        return $this->belongsTo(User::class, 'assigned_to');
+    }
+
+    public function location()
+    {
+        return $this->belongsTo(Location::class);
     }
 }
