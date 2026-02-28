@@ -18,6 +18,11 @@ class Business extends Model
     public function users(){
         return $this->hasMany(User::class, 'business_id', 'id');
     }
+    //Business → hasMany Branches
+    public function branches()
+    {
+        return $this->hasMany(Branch::class, 'business_id', 'id');
+    }
     // public function country()
     // {
     //     return $this->belongsTo(Country::class, 'country_id', 'id');

@@ -9,6 +9,9 @@ class AnimalSale extends Model
     protected $table = 'animal_sales';
 
     protected $fillable = [
+        'user_id',
+        'business_id',
+        'branch_id',
         'animal_id',
         'sale_date',
         'buyer_name',

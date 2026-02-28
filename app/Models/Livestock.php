@@ -9,6 +9,7 @@ class Livestock extends Model
     protected $table = 'livestocks';
 
     protected $fillable = [
+        'user_id',
         'business_id',
         'branch_id',
         'animal_code',
@@ -36,35 +37,78 @@ class Livestock extends Model
     ];
 
     // Relationships
-    public function mother() {
+    public function mother()
+    {
         return $this->belongsTo(Livestock::class, 'mother_id');
     }
 
-    public function father() {
+    public function father()
+    {
         return $this->belongsTo(Livestock::class, 'father_id');
     }
 
-    public function weights() {
+    public function weights()
+    {
         return $this->hasMany(AnimalWeight::class);
     }
 
-    public function reproductionRecords() {
+    public function reproductionRecords()
+    {
         return $this->hasMany(AnimalReproductionRecord::class, 'animal_id');
     }
 
-    public function healthRecords() {
+    public function healthRecords()
+    {
         return $this->hasMany(AnimalHealthRecord::class, 'animal_id');
     }
 
-    public function movements() {
+    public function treatments()
+    {
+        return $this->hasMany(Treatment::class, 'animal_id');
+    }
+
+    public function healthSchedules()
+    {
+        return $this->hasMany(HealthSchedule::class, 'animal_id');
+    }
+
+    public function movements()
+    {
         return $this->hasMany(AnimalMovement::class, 'animal_id');
     }
 
-    public function sales() {
+    public function sales()
+    {
         return $this->hasMany(AnimalSale::class, 'animal_id');
     }
 
-    public function batch() {
+    public function batch()
+    {
         return $this->belongsTo(Batch::class);
+    }
+
+    public function location()
+    {
+        return $this->belongsTo(Location::class);
+    }
+
+    public function branch()
+    {
+        return $this->belongsTo(Branch::class);
+    }
+
+    public function business()
+    {
+        return $this->belongsTo(Business::class);
+    }
+
+    public function feedAllocations()
+    {
+        return $this->hasMany(FeedAllocation::class, 'animal_id');
+    }
+
+    public function productions()
+    {
+        return $this->hasMany(Production::class, 'animal_id');
     }
 }

@@ -16,7 +16,16 @@ class Branch extends Model
         return $this->belongsTo(Business::class, 'business_id', 'id');
     }
     public function users(){
-        return $this->hasMany(User::class, 'business_id', 'id');
+        return $this->hasMany(User::class, 'branch_id', 'id');
+    }
+    public function livestock(){
+        return $this->hasMany(Livestock::class, 'branch_id', 'id');
+    }
+    public function employees(){
+        return $this->hasMany(Employee::class, 'branch_id', 'id');
+    }
+    public function inventory(){
+        return $this->hasMany(Inventory::class, 'branch_id', 'id');
     }
 
     // public function country()

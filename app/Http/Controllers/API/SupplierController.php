@@ -1,17 +1,15 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\API;
 
+use App\Http\Controllers\Controller;
 use App\Models\Supplier;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Routing\Controller;
 
 
 class SupplierController extends Controller
 {
-    public function __construct() { $this->middleware('auth'); }
-
     public function index() {
         $user = Auth::user();
         $suppliers = Supplier::where('branch_id',$user->branch_id)

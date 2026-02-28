@@ -10,16 +10,19 @@ use App\Http\Controllers\API\DashboardController;
 use App\Http\Controllers\API\LivestockController;
 use App\Http\Controllers\API\FeedController;
 use App\Http\Controllers\API\HealthController;
-use App\Http\Controllers\API\InventoryController;
-use App\Http\Controllers\API\LocationController;
-use App\Http\Controllers\API\TaskController;
-use App\Http\Controllers\API\EmployeeController;
+use App\Http\Controllers\InventoryController;
+use App\Http\Controllers\LocationController;
+use App\Http\Controllers\TaskController;
+use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\API\ReportController;
 use App\Http\Controllers\API\FinancialController;
 use App\Http\Controllers\API\SettingsController;
-use App\Http\Controllers\API\PayrollController;
-use App\Http\Controllers\API\StaffController;
+use App\Http\Controllers\API\ProductionController;
+use App\Http\Controllers\API\AnimalSaleController;
 use App\Http\Controllers\API\SupplierController;
+use App\Http\Controllers\PayrollController;
+use App\Http\Controllers\API\StaffController;
+use App\Http\Controllers\FeedInventoryController;
 
 // Authentication Routes (Public)
 Route::post('/auth/register', [AuthController::class, 'register']);
@@ -42,6 +45,28 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::delete('/livestock/{id}', [LivestockController::class, 'destroy']);
     Route::get('/livestock/{id}/records', [LivestockController::class, 'getRecords']);
     Route::post('/livestock/{id}/records', [LivestockController::class, 'storeRecord']);
+    
+    // Livestock Analytics & Reports
+    Route::get('/livestock/{id}/feed-consumption', [LivestockController::class, 'getFeedConsumptionSummary']);
+    Route::get('/livestock/{id}/feed-cost', [LivestockController::class, 'getFeedCostPerAnimal']);
+    Route::get('/livestock/{id}/fcr', [LivestockController::class, 'calculateFCR']);
+    Route::get('/livestock/{id}/lifetime-cost', [LivestockController::class, 'calculateLifetimeCost']);
+    Route::get('/livestock/{id}/lifetime-profit', [LivestockController::class, 'calculateLifetimeProfit']);
+    Route::post('/livestock/batch-profit', [LivestockController::class, 'calculateBatchProfit']);
+    
+    // Livestock Health Monitoring
+    Route::get('/livestock/{id}/vaccination-reminders', [LivestockController::class, 'getVaccinationReminders']);
+    Route::get('/livestock/{id}/overdue-vaccinations', [LivestockController::class, 'getOverdueVaccinations']);
+    Route::get('/livestock/{id}/withdrawal-status', [LivestockController::class, 'checkWithdrawalPeriod']);
+    Route::get('/livestock/{id}/withdrawal-details', [LivestockController::class, 'getWithdrawalPeriodDetails']);
+    Route::get('/livestock/{id}/health-summary', [LivestockController::class, 'getHealthSummary']);
+    Route::get('/livestock/disease-outbreak', [LivestockController::class, 'detectDiseaseOutbreak']);
+    
+    // Livestock Transactions
+    Route::post('/livestock/{id}/sale', [LivestockController::class, 'recordSale']);
+    Route::apiResource('production', ProductionController::class);
+    Route::apiResource('sales', AnimalSaleController::class);
+
 
     // Feed & Nutrition
     Route::get('/feed', [FeedController::class, 'index']);
@@ -66,8 +91,42 @@ Route::middleware('auth:sanctum')->group(function () {
     // Inventory
     Route::get('/inventory', [InventoryController::class, 'index']);
     Route::post('/inventory', [InventoryController::class, 'store']);
-    Route::put('/inventory/{id}', [InventoryController::class, 'updateInventory']);
+    Route::get('/inventory/{id}', [InventoryController::class, 'show']);
+    Route::put('/inventory/{id}', [InventoryController::class, 'update']);
     Route::delete('/inventory/{id}', [InventoryController::class, 'destroy']);
+    
+    // Inventory Valuation & Analytics
+    Route::get('/inventory/{id}/fifo-value', [InventoryController::class, 'calculateFIFOValue']);
+    Route::get('/inventory/{id}/lifo-value', [InventoryController::class, 'calculateLIFOValue']);
+    Route::get('/inventory/{id}/value', [InventoryController::class, 'getInventoryValue']);
+    
+    // Inventory Expiry Tracking
+    Route::get('/inventory/{id}/expiring-items', [InventoryController::class, 'getExpiringItems']);
+    Route::get('/inventory/{id}/expired-items', [InventoryController::class, 'getExpiredItems']);
+    Route::get('/inventory/{id}/expiry-summary', [InventoryController::class, 'getExpirySummary']);
+    
+    // Inventory Stock Status
+    Route::get('/inventory/{id}/low-stock-check', [InventoryController::class, 'checkLowStock']);
+    Route::get('/inventory/{id}/stock-status', [InventoryController::class, 'getStockStatus']);
+    
+    // Business-wide Inventory Reports
+    Route::get('/inventory-reports/expiring-items', [InventoryController::class, 'getAllExpiringItems']);
+    Route::get('/inventory-reports/low-stock-items', [InventoryController::class, 'getLowStockItems']);
+
+    // Feed Inventory
+    Route::get('/feed-inventory', [FeedInventoryController::class, 'index']);
+    Route::post('/feed-inventory', [FeedInventoryController::class, 'store']);
+    Route::get('/feed-inventory/{id}', [FeedInventoryController::class, 'show']);
+    Route::put('/feed-inventory/{id}', [FeedInventoryController::class, 'update']);
+    Route::delete('/feed-inventory/{id}', [FeedInventoryController::class, 'destroy']);
+    
+    // Feed Inventory Analytics
+    Route::get('/feed-inventory/{id}/total-allocated', [FeedInventoryController::class, 'getTotalAllocated']);
+    Route::get('/feed-inventory/{id}/remaining-quantity', [FeedInventoryController::class, 'getRemainingQuantity']);
+    Route::get('/feed-inventory/{id}/min-stock-check', [FeedInventoryController::class, 'checkMinStock']);
+    Route::get('/feed-inventory/{id}/allocation-cost', [FeedInventoryController::class, 'getAllocationCost']);
+    Route::get('/feed-inventory/{id}/value', [FeedInventoryController::class, 'getInventoryValue']);
+
 
     // Locations
     Route::get('/locations', [LocationController::class, 'index']);

@@ -85,4 +85,145 @@ class FeedInventoryController extends Controller
         $feed->delete();
         return response()->json(['message'=>'Feed deleted']);
     }
+
+    // FEED ALLOCATION & CONSUMPTION
+
+    public function getTotalAllocated($id, Request $request)
+    {
+        $user = Auth::user();
+        $feed = FeedInventory::where('id', $id)
+            ->where('business_id', $user->business_id)
+            ->firstOrFail();
+
+        $startDate = $request->get('start_date');
+        $endDate = $request->get('end_date');
+        
+        $query = $feed->allocations();
+        
+        if ($startDate) {
+            $query->where('date', '>=', $startDate);
+        }
+        
+        if ($endDate) {
+            $query->where('date', '<=', $endDate);
+        }
+        
+        $total = $query->sum('quantity');
+
+        return response()->json([
+            'total_allocated' => $total,
+            'period' => [
+                'start' => $startDate,
+                'end' => $endDate
+            ]
+        ]);
+    }
+
+    public function getRemainingQuantity($id, Request $request)
+    {
+        $user = Auth::user();
+        $feed = FeedInventory::where('id', $id)
+            ->where('business_id', $user->business_id)
+            ->firstOrFail();
+
+        $startDate = $request->get('start_date');
+        $endDate = $request->get('end_date');
+        
+        $query = $feed->allocations();
+        
+        if ($startDate) {
+            $query->where('date', '>=', $startDate);
+        }
+        
+        if ($endDate) {
+            $query->where('date', '<=', $endDate);
+        }
+        
+        $allocated = $query->sum('quantity');
+        $remaining = $feed->quantity - $allocated;
+
+        return response()->json([
+            'current_quantity' => $feed->quantity,
+            'allocated' => $allocated,
+            'remaining' => $remaining,
+            'period' => [
+                'start' => $startDate,
+                'end' => $endDate
+            ]
+        ]);
+    }
+
+    public function checkMinStock($id)
+    {
+        $user = Auth::user();
+        $feed = FeedInventory::where('id', $id)
+            ->where('business_id', $user->business_id)
+            ->firstOrFail();
+
+        if (!$feed->min_stock_alert) {
+            return response()->json([
+                'is_below_min_stock' => false,
+                'message' => 'No minimum stock alert set'
+            ]);
+        }
+        
+        $isBelowMin = $feed->quantity <= $feed->min_stock_alert;
+
+        return response()->json([
+            'is_below_min_stock' => $isBelowMin,
+            'current_quantity' => $feed->quantity,
+            'min_stock_alert' => $feed->min_stock_alert,
+            'shortage' => $isBelowMin ? ($feed->min_stock_alert - $feed->quantity) : 0
+        ]);
+    }
+
+    public function getAllocationCost($id, Request $request)
+    {
+        $user = Auth::user();
+        $feed = FeedInventory::where('id', $id)
+            ->where('business_id', $user->business_id)
+            ->firstOrFail();
+
+        $startDate = $request->get('start_date');
+        $endDate = $request->get('end_date');
+        
+        $query = $feed->allocations();
+        
+        if ($startDate) {
+            $query->where('date', '>=', $startDate);
+        }
+        
+        if ($endDate) {
+            $query->where('date', '<=', $endDate);
+        }
+        
+        $allocated = $query->sum('quantity');
+        $totalCost = $allocated * ($feed->cost_per_unit ?? 0);
+
+        return response()->json([
+            'allocated_quantity' => $allocated,
+            'cost_per_unit' => $feed->cost_per_unit,
+            'total_cost' => round($totalCost, 2),
+            'period' => [
+                'start' => $startDate,
+                'end' => $endDate
+            ]
+        ]);
+    }
+
+    public function getInventoryValue($id)
+    {
+        $user = Auth::user();
+        $feed = FeedInventory::where('id', $id)
+            ->where('business_id', $user->business_id)
+            ->firstOrFail();
+
+        $value = $feed->quantity * ($feed->cost_per_unit ?? 0);
+
+        return response()->json([
+            'quantity' => $feed->quantity,
+            'cost_per_unit' => $feed->cost_per_unit,
+            'inventory_value' => round($value, 2)
+        ]);
+    }
 }
