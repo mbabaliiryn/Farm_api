@@ -9,6 +9,9 @@ class AnimalReproductionRecord extends Model
     protected $table = 'animal_reproduction_records';
 
     protected $fillable = [
+        'user_id',
+        'business_id',
+        'branch_id',
         'animal_id',
         'breeding_date',
         'pregnancy_check_date',

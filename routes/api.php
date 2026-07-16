@@ -19,6 +19,7 @@ use App\Http\Controllers\API\FinancialController;
 use App\Http\Controllers\API\SettingsController;
 use App\Http\Controllers\API\ProductionController;
 use App\Http\Controllers\API\AnimalSaleController;
+use App\Http\Controllers\API\ReproductionController;
 use App\Http\Controllers\API\SupplierController;
 use App\Http\Controllers\PayrollController;
 use App\Http\Controllers\API\StaffController;
@@ -66,6 +67,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/livestock/{id}/sale', [LivestockController::class, 'recordSale']);
     Route::apiResource('production', ProductionController::class);
     Route::apiResource('sales', AnimalSaleController::class);
+    Route::apiResource('reproduction', ReproductionController::class);
 
 
     // Feed & Nutrition
