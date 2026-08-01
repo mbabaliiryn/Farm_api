@@ -10,10 +10,10 @@ use App\Http\Controllers\API\DashboardController;
 use App\Http\Controllers\API\LivestockController;
 use App\Http\Controllers\API\FeedController;
 use App\Http\Controllers\API\HealthController;
-use App\Http\Controllers\InventoryController;
-use App\Http\Controllers\LocationController;
-use App\Http\Controllers\TaskController;
-use App\Http\Controllers\EmployeeController;
+use App\Http\Controllers\API\InventoryController;
+use App\Http\Controllers\API\LocationController;
+use App\Http\Controllers\API\TaskController;
+use App\Http\Controllers\API\EmployeeController;
 use App\Http\Controllers\API\ReportController;
 use App\Http\Controllers\API\FinancialController;
 use App\Http\Controllers\API\SettingsController;
@@ -21,9 +21,9 @@ use App\Http\Controllers\API\ProductionController;
 use App\Http\Controllers\API\AnimalSaleController;
 use App\Http\Controllers\API\ReproductionController;
 use App\Http\Controllers\API\SupplierController;
-use App\Http\Controllers\PayrollController;
+use App\Http\Controllers\API\PayrollController;
 use App\Http\Controllers\API\StaffController;
-use App\Http\Controllers\FeedInventoryController;
+use App\Http\Controllers\API\FeedInventoryController;
 
 // Authentication Routes (Public)
 Route::post('/auth/register', [AuthController::class, 'register']);
@@ -133,6 +133,9 @@ Route::middleware('auth:sanctum')->group(function () {
     // Locations
     Route::get('/locations', [LocationController::class, 'index']);
     Route::get('/locations/{id}', [LocationController::class, 'show']);
+    Route::post('/locations', [LocationController::class, 'store']);
+    Route::put('/locations/{id}', [LocationController::class, 'update']);
+    Route::delete('/locations/{id}', [LocationController::class, 'destroy']);
     Route::post('/locations/assign', [LocationController::class, 'assign']);
 
     // Tasks

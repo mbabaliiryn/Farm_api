@@ -1,24 +1,22 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\API;
 
 use App\Models\Payroll;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Routing\Controller;
+use App\Http\Controllers\Controller;
 
 
 class PayrollController extends Controller
 {
-    public function __construct() { $this->middleware('auth'); }
-
     public function index()
     {
         $user = Auth::user();
-        $payrolls = Payroll::whereHas('employee', function($q) use ($user) {
+        $payrolls = Payroll::whereHas('staff', function($q) use ($user) {
             $q->where('branch_id',$user->branch_id)
               ->where('business_id',$user->business_id);
-        })->with('employee','generator')->get();
+        })->with('staff','generator')->get();
 
         return response()->json($payrolls);
     }
@@ -26,21 +24,23 @@ class PayrollController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'employee_id'=>'required|exists:employees,id',
+            'staff_id'=>'required|exists:staff,id',
             'period_start'=>'required|date',
             'period_end'=>'required|date',
-            'gross_salary'=>'required|numeric',
-            'deductions'=>'nullable|numeric',
+            'gross_pay'=>'nullable|numeric',
+            'payee'=>'nullable|numeric',
+            'nssf'=>'nullable|numeric',
             'net_salary'=>'required|numeric'
         ]);
 
         $user = Auth::user();
         $payroll = Payroll::create([
-            'employee_id'=>$request->employee_id,
+            'staff_id'=>$request->staff_id,
             'period_start'=>$request->period_start,
             'period_end'=>$request->period_end,
-            'gross_salary'=>$request->gross_salary,
-            'deductions'=>$request->deductions ?? 0,
+            'gross_pay'=>$request->gross_pay ?? 0,
+            'payee'=>$request->payee ?? 0,
+            'nssf'=>$request->nssf ?? 0,
             'net_salary'=>$request->net_salary,
             'generated_by'=>$user->id
         ]);
@@ -52,10 +52,10 @@ class PayrollController extends Controller
     {
         $user = Auth::user();
         $payroll = Payroll::where('id',$id)
-            ->whereHas('employee', function($q) use ($user) {
+            ->whereHas('staff', function($q) use ($user) {
                 $q->where('branch_id',$user->branch_id)
                   ->where('business_id',$user->business_id);
-            })->with('employee','generator')->firstOrFail();
+            })->with('staff','generator')->firstOrFail();
 
         return response()->json($payroll);
     }
@@ -64,12 +64,12 @@ class PayrollController extends Controller
     {
         $user = Auth::user();
         $payroll = Payroll::where('id',$id)
-            ->whereHas('employee', function($q) use ($user) {
+            ->whereHas('staff', function($q) use ($user) {
                 $q->where('branch_id',$user->branch_id)
                   ->where('business_id',$user->business_id);
             })->firstOrFail();
 
-        $payroll->update($request->only(['employee_id','period_start','period_end','gross_salary','deductions','net_salary']));
+        $payroll->update($request->only(['staff_id','period_start','period_end','gross_pay','payee','nssf','net_salary']));
         return response()->json($payroll);
     }
 
@@ -77,7 +77,7 @@ class PayrollController extends Controller
     {
         $user = Auth::user();
         $payroll = Payroll::where('id',$id)
-            ->whereHas('employee', function($q) use ($user) {
+            ->whereHas('staff', function($q) use ($user) {
                 $q->where('branch_id',$user->branch_id)
                   ->where('business_id',$user->business_id);
             })->firstOrFail();

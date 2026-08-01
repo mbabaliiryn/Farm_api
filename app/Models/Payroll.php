@@ -7,13 +7,13 @@ use Illuminate\Database\Eloquent\Model;
 class Payroll extends Model
 {
     protected $fillable = [
-        'employee_id', 'period_start', 'period_end',
-        'gross_salary', 'deductions', 'net_salary', 'generated_by'
+        'staff_id', 'period_start', 'period_end',
+        'gross_pay', 'payee', 'nssf', 'net_salary', 'generated_by'
     ];
 
-    public function employee()
+    public function staff()
     {
-        return $this->belongsTo(Employee::class);
+        return $this->belongsTo(Staff::class);
     }
 
     public function generator()

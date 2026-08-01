@@ -1,17 +1,15 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\API;
 
 use App\Models\Task;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Routing\Controller;
+use App\Http\Controllers\Controller;
 
 
 class TaskController extends Controller
 {
-    public function __construct() { $this->middleware('auth'); }
-
     public function index()
     {
         $user = Auth::user();

@@ -1,17 +1,16 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\API;
 
 use App\Models\Employee;
+use App\Models\StaffPosition;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Routing\Controller;
+use App\Http\Controllers\Controller;
 
 
 class EmployeeController extends Controller
 {
-    public function __construct() { $this->middleware('auth'); }
-
     public function index()
     {
         $user = Auth::user();
@@ -91,5 +90,62 @@ class EmployeeController extends Controller
 
         $employee->delete();
         return response()->json(['message'=>'Employee deleted']);
+    }
+    public function staffPositions()
+    {
+        $user = Auth::user();
+        $positions = StaffPosition::where('branch_id', $user->branch_id)
+            ->where('business_id', $user->business_id)
+            ->get();
+        return response()->json($positions);
+    }
+
+    public function createStaffPosition(Request $request)
+    {
+        $request->validate([
+            'title' => 'required|string',
+            'department' => 'nullable|string',
+            'description' => 'nullable|string',
+            'base_salary' => 'nullable|numeric',
+            'status' => 'nullable|string'
+        ]);
+
+        $user = Auth::user();
+        $position = StaffPosition::create([
+            'title' => $request->title,
+            'department' => $request->department,
+            'description' => $request->description,
+            'base_salary' => $request->base_salary,
+            'status' => $request->status ?? 'active',
+            'branch_id' => $user->branch_id,
+            'business_id' => $user->business_id,
+            'user_id' => $user->id
+        ]);
+
+        return response()->json($position, 201);
+    }
+
+    public function updateStaffPosition(Request $request, $id)
+    {
+        $user = Auth::user();
+        $position = StaffPosition::where('id', $id)
+            ->where('branch_id', $user->branch_id)
+            ->where('business_id', $user->business_id)
+            ->firstOrFail();
+
+        $position->update($request->only(['title', 'department', 'description', 'base_salary', 'status']));
+        return response()->json($position);
+    }
+
+    public function deleteStaffPosition($id)
+    {
+        $user = Auth::user();
+        $position = StaffPosition::where('id', $id)
+            ->where('branch_id', $user->branch_id)
+            ->where('business_id', $user->business_id)
+            ->firstOrFail();
+        
+        $position->delete();
+        return response()->json(['message' => 'Position deleted']);
     }
 }

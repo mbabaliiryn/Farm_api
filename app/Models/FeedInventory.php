@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class FeedInventory extends Model
 {
+    protected $table = 'feed_inventory';
+
     protected $fillable = [
         'user_id', 'branch_id', 'business_id',
         'feed_type', 'nutritional_info', 'quantity',

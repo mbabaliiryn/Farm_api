@@ -1,17 +1,15 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\API;
 
 use App\Models\Location;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Routing\Controller;
+use App\Http\Controllers\Controller;
 
 
 class LocationController extends Controller
 {
-    public function __construct() { $this->middleware('auth'); }
-
     public function index()
     {
         $user = Auth::user();
@@ -25,7 +23,7 @@ class LocationController extends Controller
     {
         $request->validate([
             'name'=>'required|string',
-            'type'=>'required|string',
+            'type'=>'nullable|string',
             'area_size'=>'nullable|numeric',
             'gps_coordinates'=>'nullable|string'
         ]);
