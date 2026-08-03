@@ -5,25 +5,25 @@
 // ============================================
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\API\AuthController;
-use App\Http\Controllers\API\DashboardController;
-use App\Http\Controllers\API\LivestockController;
-use App\Http\Controllers\API\FeedController;
-use App\Http\Controllers\API\HealthController;
-use App\Http\Controllers\API\InventoryController;
-use App\Http\Controllers\API\LocationController;
-use App\Http\Controllers\API\TaskController;
-use App\Http\Controllers\API\EmployeeController;
-use App\Http\Controllers\API\ReportController;
-use App\Http\Controllers\API\FinancialController;
-use App\Http\Controllers\API\SettingsController;
-use App\Http\Controllers\API\ProductionController;
-use App\Http\Controllers\API\AnimalSaleController;
-use App\Http\Controllers\API\ReproductionController;
-use App\Http\Controllers\API\SupplierController;
-use App\Http\Controllers\API\PayrollController;
-use App\Http\Controllers\API\StaffController;
-use App\Http\Controllers\API\FeedInventoryController;
+use App\Http\Controllers\API\Core\AuthController;
+use App\Http\Controllers\API\Core\DashboardController;
+use App\Http\Controllers\API\Livestock\LivestockController;
+use App\Http\Controllers\API\Livestock\FeedController;
+use App\Http\Controllers\API\Livestock\HealthController;
+use App\Http\Controllers\API\Core\InventoryController;
+use App\Http\Controllers\API\Core\LocationController;
+use App\Http\Controllers\API\Core\TaskController;
+use App\Http\Controllers\API\Core\EmployeeController;
+use App\Http\Controllers\API\Core\ReportController;
+use App\Http\Controllers\API\Core\FinancialController;
+use App\Http\Controllers\API\Core\SettingsController;
+use App\Http\Controllers\API\Livestock\ProductionController;
+use App\Http\Controllers\API\Livestock\AnimalSaleController;
+use App\Http\Controllers\API\Livestock\ReproductionController;
+use App\Http\Controllers\API\Core\SupplierController;
+use App\Http\Controllers\API\Core\PayrollController;
+use App\Http\Controllers\API\Core\StaffController;
+use App\Http\Controllers\API\Livestock\FeedInventoryController;
 
 // Authentication Routes (Public)
 Route::post('/auth/register', [AuthController::class, 'register']);
@@ -218,4 +218,23 @@ Route::middleware('auth:sanctum')->group(function () {
     // Settings
     Route::get('/settings', [SettingsController::class, 'show']);
     Route::put('/settings', [SettingsController::class, 'update']);
+});
+
+
+// Poultry Module Routes
+Route::prefix('poultry')->group(function () {
+    Route::apiResource('flocks', \App\Http\Controllers\API\Poultry\FlockController::class);
+    Route::apiResource('egg-collections', \App\Http\Controllers\API\Poultry\EggCollectionController::class);
+    Route::apiResource('mortalities', \App\Http\Controllers\API\Poultry\FlockMortalityController::class);
+    Route::apiResource('health-records', \App\Http\Controllers\API\Poultry\PoultryHealthRecordController::class);
+    Route::apiResource('feed-consumptions', \App\Http\Controllers\API\Poultry\FlockFeedConsumptionController::class);
+});
+
+// Crop Module Routes
+Route::prefix('crop')->group(function () {
+    Route::apiResource('fields', \App\Http\Controllers\API\Crop\FieldController::class);
+    Route::apiResource('cycles', \App\Http\Controllers\API\Crop\CropCycleController::class);
+    Route::apiResource('inputs', \App\Http\Controllers\API\Crop\FieldInputController::class);
+    Route::apiResource('harvests', \App\Http\Controllers\API\Crop\HarvestController::class);
+    Route::apiResource('scoutings', \App\Http\Controllers\API\Crop\CropScoutingController::class);
 });
