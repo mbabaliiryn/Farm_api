@@ -32,7 +32,15 @@ class Business extends Model
 
     public function getActiveEnterprisesAttribute()
     {
-        return $this->enterprises()->where('is_active', true)->pluck('enterprise_type')->toArray();
+        $enterprises = $this->relationLoaded('enterprises')
+            ? $this->getRelation('enterprises')
+            : $this->enterprises()->where('is_active', true)->get();
+
+        return $enterprises
+            ->where('is_active', true)
+            ->pluck('enterprise_type')
+            ->values()
+            ->toArray();
     }
     // public function country()
     // {

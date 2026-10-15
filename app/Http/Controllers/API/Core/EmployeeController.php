@@ -16,7 +16,7 @@ class EmployeeController extends Controller
         $user = Auth::user();
         $employees = Employee::where('branch_id', $user->branch_id)
             ->where('business_id', $user->business_id)
-            ->with(['attendances','payrolls'])
+            ->latest()
             ->get();
         return response()->json($employees);
     }

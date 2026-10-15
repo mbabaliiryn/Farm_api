@@ -158,7 +158,7 @@ class AuthController extends Controller
         'password' => 'required',
     ]);
 
-    $user = User::with(['business', 'branch'])
+    $user = User::with(['branch', 'business.enterprises'])
                 ->where('email', $request->email)
                 ->first();
 
