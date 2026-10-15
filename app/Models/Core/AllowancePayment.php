@@ -11,7 +11,10 @@ class AllowancePayment extends Model
         'amount_disbursed',
         'month_year',
         'disbursed_on',
-        'payment_method'
+        'payment_method',
+        'business_id',
+        'branch_id',
+        'user_id'
     ];
 
     protected $casts = [

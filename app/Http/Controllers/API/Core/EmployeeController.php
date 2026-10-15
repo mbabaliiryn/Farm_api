@@ -148,4 +148,121 @@ class EmployeeController extends Controller
         $position->delete();
         return response()->json(['message' => 'Position deleted']);
     }
+
+    // Staff Advances
+    public function staffAdvances()
+    {
+        $user = Auth::user();
+        $advances = \App\Models\Core\StaffAdvance::with('staff')->whereHas('staff', function ($q) use ($user) {
+            $q->where('branch_id', $user->branch_id)->where('business_id', $user->business_id);
+        })->get();
+        return response()->json($advances);
+    }
+
+    public function createStaffAdvance(Request $request)
+    {
+        $request->validate([
+            'staff_id' => 'required',
+            'amount' => 'required',
+        ]);
+        
+        $user = Auth::user();
+        $advance = \App\Models\Core\StaffAdvance::create([
+            'staff_id' => $request->employeeId ?? $request->staff_id,
+            'amount' => str_replace(',', '', $request->amount),
+            'advance_date' => $request->advance_date ?? now()->toDateString(),
+            'reason' => $request->reason,
+            'repayment_months' => $request->repayment_months ?? 1,
+            'monthly_deduction' => $request->monthly_deduction ?? str_replace(',', '', $request->amount),
+            'status' => $request->status ?? 'active',
+            'business_id' => $user->business_id,
+            'branch_id' => $user->branch_id,
+            'user_id' => $user->id,
+        ]);
+        
+        return response()->json($advance, 201);
+    }
+
+    public function updateStaffAdvance(Request $request, $id)
+    {
+        $advance = \App\Models\Core\StaffAdvance::findOrFail($id);
+        
+        $data = $request->all();
+        if(isset($data['amount'])) $data['amount'] = str_replace(',', '', $data['amount']);
+        if(isset($data['monthly_deduction'])) $data['monthly_deduction'] = str_replace(',', '', $data['monthly_deduction']);
+        if(isset($data['employeeId'])) $data['staff_id'] = $data['employeeId'];
+
+        $advance->update($data);
+        
+        return response()->json($advance);
+    }
+
+    public function deleteStaffAdvance($id)
+    {
+        \App\Models\Core\StaffAdvance::findOrFail($id)->delete();
+        return response()->json(['message' => 'Deleted successfully']);
+    }
+
+    // Allowance Payments
+    public function allowancePayments()
+    {
+        $user = Auth::user();
+        $allowances = \App\Models\Core\AllowancePayment::with('staff')->whereHas('staff', function ($q) use ($user) {
+            $q->where('branch_id', $user->branch_id)->where('business_id', $user->business_id);
+        })->get();
+        return response()->json($allowances);
+    }
+
+    public function createAllowancePayment(Request $request)
+    {
+        $request->validate([
+            'staff_id' => 'required',
+            'amount_disbursed' => 'required',
+        ]);
+        
+        $user = Auth::user();
+        $monthYear = $request->type ?? $request->month_year ?? date('Y-m-01');
+        if (strlen($monthYear) == 7) {
+            $monthYear = $monthYear . '-01';
+        }
+
+        $allowance = \App\Models\Core\AllowancePayment::create([
+            'staff_id' => $request->employeeId ?? $request->staff_id,
+            'amount_disbursed' => str_replace(',', '', $request->amount ?? $request->amount_disbursed),
+            'month_year' => $monthYear,
+            'disbursed_on' => $request->disbursed_on ?? now()->toDateString(),
+            'payment_method' => $request->payment_method ?? 'Cash',
+            'business_id' => $user->business_id,
+            'branch_id' => $user->branch_id,
+            'user_id' => $user->id,
+        ]);
+        
+        return response()->json($allowance, 201);
+    }
+
+    public function updateAllowancePayment(Request $request, $id)
+    {
+        $allowance = \App\Models\Core\AllowancePayment::findOrFail($id);
+        
+        $data = $request->all();
+        if(isset($data['amount'])) {
+            $data['amount_disbursed'] = str_replace(',', '', $data['amount']);
+        }
+        if(isset($data['type'])) {
+            $monthYear = $data['type'];
+            if (strlen($monthYear) == 7) $monthYear = $monthYear . '-01';
+            $data['month_year'] = $monthYear;
+        }
+        if(isset($data['employeeId'])) $data['staff_id'] = $data['employeeId'];
+        
+        $allowance->update($data);
+        
+        return response()->json($allowance);
+    }
+
+    public function deleteAllowancePayment($id)
+    {
+        \App\Models\Core\AllowancePayment::findOrFail($id)->delete();
+        return response()->json(['message' => 'Deleted successfully']);
+    }
 }

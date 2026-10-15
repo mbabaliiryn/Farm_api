@@ -1,9 +1,5 @@
 <?php
 
-// ============================================
-// ROUTES - routes/api.php
-// ============================================
-
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\API\Core\AuthController;
 use App\Http\Controllers\API\Core\DashboardController;
@@ -177,6 +173,8 @@ Route::middleware('auth:sanctum')->group(function () {
     // Staff Advances
     Route::get('/staff-advances', [EmployeeController::class, 'staffAdvances']);
     Route::post('/staff-advances', [EmployeeController::class, 'createStaffAdvance']);
+    Route::put('/staff-advances/{id}', [EmployeeController::class, 'updateStaffAdvance']);
+    Route::delete('/staff-advances/{id}', [EmployeeController::class, 'deleteStaffAdvance']);
 
     // Staff Payroll
     // Route::post('/staff-payroll/process', [EmployeeController::class, 'processStaffPayroll']);
