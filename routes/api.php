@@ -65,7 +65,6 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::apiResource('sales', AnimalSaleController::class);
     Route::apiResource('reproduction', ReproductionController::class);
 
-
     // Feed & Nutrition
     Route::get('/feed', [FeedController::class, 'index']);
     Route::post('/feed', [FeedController::class, 'store']);
@@ -76,7 +75,6 @@ Route::middleware('auth:sanctum')->group(function () {
     // Suppliers
     Route::apiResource('suppliers', SupplierController::class);
 
-
     // Health Management
     Route::get('/health/schedules', [HealthController::class, 'schedules']);
     Route::post('/health/schedules', [HealthController::class, 'storeSchedule']);
@@ -84,7 +82,6 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/health/treatments', [HealthController::class, 'storeTreatment']);
     Route::put('/health/treatments/{id}', [HealthController::class, 'updateTreatment']);
     Route::delete('/health/treatments/{id}', [HealthController::class, 'destroyTreatment']);
-
 
     // Inventory
     Route::get('/inventory', [InventoryController::class, 'index']);
@@ -125,7 +122,6 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/feed-inventory/{id}/allocation-cost', [FeedInventoryController::class, 'getAllocationCost']);
     Route::get('/feed-inventory/{id}/value', [FeedInventoryController::class, 'getInventoryValue']);
 
-
     // Locations
     Route::get('/locations', [LocationController::class, 'index']);
     Route::get('/locations/{id}', [LocationController::class, 'show']);
@@ -154,7 +150,6 @@ Route::middleware('auth:sanctum')->group(function () {
     // Route::put('/staff/{id}', [EmployeeController::class, 'updateStaff']);
     // Route::delete('/staff/{id}', [EmployeeController::class, 'deleteStaff']);
 
-
     // Staff Positions
     Route::resource('staff', StaffController::class);
     Route::get('/staff-positions', [EmployeeController::class, 'staffPositions']);
@@ -162,9 +157,6 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::put('/staff-positions/{id}', [EmployeeController::class, 'updateStaffPosition']);
     Route::delete('/staff-positions/{id}', [EmployeeController::class, 'deleteStaffPosition']);
     Route::resource('staff_payroll', PayrollController::class);
-
-
-
 
     // Staff Salaries
     Route::get('/staff-salaries', [EmployeeController::class, 'staffSalaries']);
@@ -217,7 +209,6 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/settings', [SettingsController::class, 'show']);
     Route::put('/settings', [SettingsController::class, 'update']);
 });
-
 
 // Poultry Module Routes
 Route::prefix('poultry')->group(function () {

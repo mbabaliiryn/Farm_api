@@ -124,19 +124,21 @@ class AuthController extends Controller
 
         return response()->json([
             'message' => 'User registered successfully',
-            'token'   => $token,
-            'user'    => [
-                'id'          => $user->id,
-                'first_name'  => $user->first_name,
-                'last_name'   => $user->last_name,
-                'email'       => $user->email,
-                'role'        => $user->role,
-                'status'      => $user->status,
-                'business_id' => $user->business_id,
-                'branch_id'   => $user->branch_id,
-                'active_enterprises' => optional($user->business)->active_enterprises ?? [],
-                'roles'       => $user->getRoleNames(),
-                'permissions' => $user->getAllPermissions()->pluck('name'),
+            'token' => $token,
+        'user' => [
+            'id' => $user->id,
+            'first_name' => $user->first_name,
+            'last_name' => $user->last_name,
+            'email' => $user->email,
+            'role' => $user->role,
+            'status' => $user->status,
+            'business_id' => $user->business_id,
+            'branch_id' => $user->branch_id,
+            'farm_name' => optional($user->business)->name,
+            'branch_name' => optional($user->branch)->name,
+            'active_enterprises' => optional($user->business)->active_enterprises ?? [],
+            'roles' => $user->roles->pluck('name')->values(),
+            'permissions' => $user->getAllPermissions()->pluck('name')->values(),
             ]
         ], 201);
 
