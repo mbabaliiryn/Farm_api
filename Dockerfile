@@ -34,6 +34,7 @@ RUN rm -f bootstrap/cache/*.php \
 
 ENV APP_ENV=production \
     APP_DEBUG=false \
+    SESSION_DRIVER=file \
     LOG_CHANNEL=stderr
 
 EXPOSE 10000
