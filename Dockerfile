@@ -2,7 +2,7 @@
 FROM php:8.4-cli-bookworm
 
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends libicu-dev libzip-dev libsqlite3-dev unzip \
+    && apt-get install -y --no-install-recommends ca-certificates libicu-dev libzip-dev libsqlite3-dev unzip \
     && docker-php-ext-install -j"$(nproc)" intl zip bcmath pdo_mysql \
     && rm -rf /var/lib/apt/lists/*
 
