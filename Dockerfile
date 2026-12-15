@@ -1,3 +1,4 @@
+
 FROM php:8.4-cli-bookworm
 
 RUN apt-get update \
@@ -10,11 +11,24 @@ COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 WORKDIR /var/www/html
 
 COPY composer.json composer.lock ./
-RUN composer install --no-dev --no-scripts --no-autoloader --prefer-dist --no-interaction
+
+RUN composer install \
+    --no-dev \
+    --no-scripts \
+    --no-autoloader \
+    --prefer-dist \
+    --no-interaction
 
 COPY . .
-RUN composer dump-autoload --optimize --no-dev \
-    && mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache \
+
+RUN composer dump-autoload --optimize --no-dev --no-scripts \
+    && php artisan package:discover --ansi \
+    && mkdir -p storage/framework/cache/data \
+       storage/framework/sessions \
+       storage/framework/views \
+       storage/logs \
+       bootstrap/cache \
+    && chmod -R 775 storage bootstrap/cache \
     && chmod +x docker/entrypoint.sh
 
 ENV APP_ENV=production \
