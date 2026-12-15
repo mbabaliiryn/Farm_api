@@ -29,7 +29,6 @@ class SuperAdminController extends Controller
 
         if (Auth::attempt($credentials)) {
             $user = Auth::user();
-            \Illuminate\Support\Facades\Log::info('Auth successful for: ' . $user->email . ' HasRole: ' . ($user->hasRole('Super Admin') ? 'yes' : 'no'));
             if ($user->hasRole('Super Admin')) {
                 $request->session()->regenerate();
                 return redirect()->intended('/superadmin/dashboard');
@@ -37,8 +36,6 @@ class SuperAdminController extends Controller
             Auth::logout();
             return back()->withErrors(['email' => 'Unauthorized.']);
         }
-        
-        \Illuminate\Support\Facades\Log::info('Auth failed for credentials: ' . json_encode($credentials));
 
         return back()->withErrors(['email' => 'Invalid credentials.']);
     }

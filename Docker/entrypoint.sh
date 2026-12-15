@@ -9,8 +9,8 @@ php artisan storage:link --force --no-interaction
 echo "Running database migrations..."
 php artisan migrate --force --no-interaction
 
-echo "Seeding database..."
-php artisan db:seed --class=ContentSeeder --force --no-interaction
+echo "Seeding roles and permissions..."
+php artisan db:seed --class=RolesAndPermissionsSeeder --force --no-interaction
 
 echo "Creating admin account..."
 php artisan db:seed --class=AdminUserSeeder --force --no-interaction
