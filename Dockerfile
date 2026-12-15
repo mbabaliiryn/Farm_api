@@ -21,7 +21,8 @@ RUN composer install \
 
 COPY . .
 
-RUN composer dump-autoload --optimize --no-dev --no-scripts \
+RUN rm -f bootstrap/cache/*.php \
+    && composer dump-autoload --optimize --no-dev --no-scripts \
     && php artisan package:discover --ansi \
     && mkdir -p storage/framework/cache/data \
        storage/framework/sessions \
@@ -29,7 +30,7 @@ RUN composer dump-autoload --optimize --no-dev --no-scripts \
        storage/logs \
        bootstrap/cache \
     && chmod -R 775 storage bootstrap/cache \
-    && chmod +x docker/entrypoint.sh
+    && chmod +x Docker/entrypoint.sh
 
 ENV APP_ENV=production \
     APP_DEBUG=false \
@@ -37,4 +38,4 @@ ENV APP_ENV=production \
 
 EXPOSE 10000
 
-ENTRYPOINT ["docker/entrypoint.sh"]
+ENTRYPOINT ["Docker/entrypoint.sh"]
